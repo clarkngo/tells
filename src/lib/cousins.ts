@@ -214,9 +214,13 @@ const GROUPS: [string, string[]][] = [
   ['Every action gets a satisfying response.',
     ['play-basics/feedback-juice', 'game-design/juice']],
   ['Hard enough to matter, easy enough to keep going.',
-    ['play-basics/difficulty-curve', 'game-design/difficulty-tuning']],
+    ['play-basics/difficulty-curve', 'game-design/difficulty-tuning', 'player-psychology/flow']],
   ['Luck that feels fair.',
     ['play-basics/fair-randomness', 'game-design/controlled-randomness']],
+  ['People copy what others seem to be doing.',
+    ['negotiation/social-proof', 'player-psychology/social-proof']],
+  ['Past spending is gone; only what comes next should count.',
+    ['thinking-basics/sunk-cost-pull', 'player-psychology/sunk-cost']],
 ];
 
 export interface CousinLink { track: string; short: string; slug: string; name: string; hue: number; live: boolean }

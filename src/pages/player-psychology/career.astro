@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import CareerFit from '../../components/CareerFit';
+
+const base = import.meta.env.BASE_URL;
+const drill = `${base}player-psychology/drill/`;
+
+const roles = [
+  {
+    id: 'gur', hue: 15, name: 'Games user researcher',
+    license: 'No license',
+    day: 'Plan studies, run playtests and interviews, write surveys, read telemetry, and tell the team what players actually experience and why.',
+    needs: 'Usually a degree in psychology, human–computer interaction or similar. A master’s is common but not required. A portfolio of research studies matters most.',
+    note: 'The job that uses psychology in games most directly. There are not many of these jobs, and most are at bigger studios. Many people start in UX research elsewhere, in playtest teams or in QA.',
+  },
+  {
+    id: 'analyst', hue: 200, name: 'Player data analyst',
+    license: 'No license',
+    day: 'Turn play data into answers: where players quit, which changes helped, A/B tests, retention and spending reports.',
+    needs: 'SQL, spreadsheets, basic statistics and clear charts. People often get in through self-study or a bootcamp plus portfolio projects.',
+    note: 'Pairs well with research: data shows what players do, and research explains why.',
+  },
+  {
+    id: 'ux', hue: 160, name: 'Player experience (UX) designer',
+    license: 'No license',
+    day: 'Design menus, HUDs, tutorials and onboarding so players understand the game without effort, using what is known about attention and memory.',
+    needs: 'A design portfolio, prototyping tools, and comfort with being tested and proven wrong.',
+    note: 'Cognitive load and the say–do gap are everyday work here.',
+  },
+  {
+    id: 'safety', hue: 330, name: 'Player wellbeing / trust and safety',
+    license: 'No license',
+    day: 'Fight toxicity and harassment, write community rules, review reports, and push for healthy design such as spending limits and play-time tools.',
+    needs: 'Backgrounds vary: moderation, community management, policy, social work or psychology. Steady judgment under pressure counts a lot.',
+    note: 'Emotionally heavy. Good teams rotate people and offer support.',
+  },
+  {
+    id: 'clinician', hue: 270, name: 'Licensed clinician who works with gamers',
+    license: 'License required',
+    day: 'Assess and treat people whose gaming has become a problem, or use games in therapy. Some also advise studios on player wellbeing.',
+    needs: 'Psychiatrist: medical school, then a psychiatry residency, roughly 12 years after high school. Clinical psychologist: a doctorate plus supervised practice. Counselor or clinical social worker: a master’s plus about two years of supervised practice, the shortest licensed path.',
+    note: 'Only licensed clinicians may diagnose or treat. If this keeps pulling at you, a counseling master’s is the realistic starting point.',
+  },
+];
+
+const plan = [
+  { week: 'Week 1', title: 'Learn the words', items: [
+    'Do one 10-question player psychology drill a day. Read the reveal even when you get it right.',
+    'Read the first chapters of The Gamer’s Brain (Celia Hodent), on perception, memory and attention.',
+  ] },
+  { week: 'Week 2', title: 'Watch people play', items: [
+    'Ask 2 or 3 friends to play a game new to them while thinking out loud. Don’t help. Write down every moment they get stuck or confused.',
+    'Name the pattern behind each moment, using this track’s vocabulary.',
+  ] },
+  { week: 'Week 3', title: 'Compare what people say with what they do', items: [
+    'Write a 5-question survey about the same game and give it to the same friends.',
+    'Compare their answers with your notes. Where do they differ? That is the say–do gap.',
+    'Read some of Getting Gamers (Jamie Madigan) on rewards and biases.',
+  ] },
+  { week: 'Week 4', title: 'Write it up', items: [
+    'Write a one-page report: 3 findings, the evidence for each, and one change you would recommend.',
+    'That page is the first piece of a research portfolio. Look up the IGDA Games Research and User Experience group to see what working researchers talk about.',
+  ] },
+];
+---
+<Base title="Player psychology: is it for me?" description="Real game-industry jobs that use psychology, a quick self-check, and a 30-day plan to find out if you like the work.">
+  <section class="page-head">
+    <p class="eyebrow">Player psychology</p>
+    <h1>Is this for me?</h1>
+    <p class="muted">
+      <a href={drill}>Drill</a> · <a href={`${base}player-psychology/patterns/`}>Building blocks</a>
+    </p>
+  </section>
+
+  <aside class="fit-honest">
+    <h2>First, an honest note</h2>
+    <p>
+      A <strong>psychiatrist</strong> is a medical doctor with a license, and only licensed clinicians may diagnose or treat
+      anyone. This site can’t make you one, and nothing here diagnoses anyone. The good news: most of the
+      psychology work in games doesn’t need a license. Below are the real jobs, what they look like day to day, and how to
+      find out cheaply whether you enjoy the work.
+    </p>
+  </aside>
+
+  <CareerFit client:only="preact" drillHref={drill}>
+    <div slot="fallback" class="drill skeleton">Loading…</div>
+  </CareerFit>
+
+  <section class="fit-block">
+    <h2>The real roles</h2>
+    <div class="grid">
+      {roles.map((r) => (
+        <article id={`role-${r.id}`} class="card fit-role" style={`--h:${r.hue}`}>
+          <div class="card-top">
+            <h3 class="pname">{r.name}</h3>
+            <span class="badge">{r.license}</span>
+          </div>
+          <p><strong>Day to day.</strong> {r.day}</p>
+          <p><strong>Usually needs.</strong> {r.needs}</p>
+          <p class="fit-note">{r.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="fit-block">
+    <h2>A 30-day try-it plan</h2>
+    <p class="muted">About 20 minutes a day. The point is to do a small version of the real work and see how it feels.</p>
+    <ol class="fit-plan">
+      {plan.map((w) => (
+        <li>
+          <p class="eyebrow">{w.week}</p>
+          <h3>{w.title}</h3>
+          <ul>{w.items.map((i) => <li>{i}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="fit-block fit-signs">
+    <div>
+      <h2>Signs you’re into it</h2>
+      <ul>
+        <li>You kept watching friends play even when it got boring.</li>
+        <li>You started noticing tells in every game you open.</li>
+        <li>Writing the one-page report felt satisfying, not like homework.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Signs it may not be</h2>
+      <ul>
+        <li>You liked the ideas but dreaded the watching and writing.</li>
+        <li>You mostly wanted to help one person at a time. Look at counseling instead.</li>
+        <li>You mostly wanted to make games. Try the <a href={`${base}game-design/drill/`}>game design</a> track.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fit-block">
+    <h2>Good next reads</h2>
+    <ul class="fit-reads">
+      <li><em>The Gamer’s Brain</em> by Celia Hodent: how perception, memory and attention shape play and UX.</li>
+      <li><em>Getting Gamers</em> by Jamie Madigan: the psychology behind rewards, biases and social play.</li>
+      <li><em>Glued to Games</em> by Scott Rigby and Richard Ryan: competence, autonomy and relatedness in games.</li>
+      <li><em>Games User Research</em>, edited by Anders Drachen, Pejman Mirza-Babaei and Lennart Nacke: the methods of the job.</li>
+    </ul>
+  </section>
+</Base>

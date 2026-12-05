@@ -6,7 +6,7 @@ import { tracks } from '../lib/tracks';
 // from the cache so the site works offline. Music is left out (too big).
 const base = import.meta.env.BASE_URL;
 const pages = [
-  '', 'map/', 'review/', 'gallery/', 'sync/',
+  '', 'map/', 'review/', 'gallery/', 'sync/', 'player-psychology/career/',
   ...tracks.flatMap((t) => [`${t.slug}/drill/`, `${t.slug}/patterns/`, `review/${t.slug}.json`]),
 ].map((p) => base + p);
 const statics = ['favicon.svg', 'app-icon.svg', 'icon-192.png', 'manifest.webmanifest'].map((p) => base + p);

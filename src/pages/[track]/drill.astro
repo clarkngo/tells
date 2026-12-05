@@ -30,6 +30,7 @@ const suggest: Suggest = {
     <p class="muted">
       {t.problems.length} {t.slug === 'dsa' ? 'problems' : 'scenarios'}<span class="kb-hint"> · keys 1–4 answer, Enter continues</span> · hold a choice to see what it means ·
       <a href={`${base}${t.slug}/patterns/`}>see all patterns</a>
+      {t.slug === 'player-psychology' && <> · <a href={`${base}player-psychology/career/`}>is this for me?</a></>}
     </p>
   </section>
   <Drill client:only="preact" track={t.slug} patterns={t.patterns} problems={t.problems} glossary={t.glossary} suggest={suggest} cousins={cousinsFor(t.slug)} setup>
