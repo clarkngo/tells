@@ -16,7 +16,7 @@ export const AREAS: Area[] = [
   { id: 'data', name: 'Data', tracks: ['data-science', 'stats-basics', 'garch', 'time-series-basics'] },
   { id: 'thinking', name: 'Thinking', tracks: ['first-principles', 'thinking-basics', 'spec-driven', 'requirements-basics', 'product-thinking'] },
   { id: 'people', name: 'People', tracks: ['disc', 'listening-basics', 'hard-conversations', 'negotiation', 'sociomateriality', 'tech-org-basics'] },
-  { id: 'play', name: 'Play', tracks: ['game-design', 'play-basics'] },
+  { id: 'play', name: 'Play', tracks: ['game-design', 'player-psychology', 'play-basics'] },
 ];
 
 /** Areas holding the given tracks, in area order, with leftovers in "More". */

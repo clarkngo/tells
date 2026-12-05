@@ -20,6 +20,9 @@ const noun = t.slug === 'dsa' ? 'problems' : 'scenarios';
     <p class="eyebrow">{t.name}</p>
     <h1>{t.slug === 'dsa' ? 'Patterns' : 'Building blocks'}</h1>
     <p class="muted">The signals to listen for. Live ones have drills; the rest are on the way.</p>
+    {t.slug === 'player-psychology' && (
+      <p><a class="pill" style="--h:15" href={`${base}player-psychology/career/`}><span class="dot" />Thinking of working on this? See the real jobs and a 30-day plan →</a></p>
+    )}
   </section>
   <div class="grid">
     {t.patterns.map((p) => (

@@ -55,6 +55,8 @@ import { patterns as lsbPatterns } from '../data/tracks/listening-basics/pattern
 import { glossary as lsbGlossary } from '../data/tracks/listening-basics/glossary';
 import { patterns as plbPatterns } from '../data/tracks/play-basics/patterns';
 import { glossary as plbGlossary } from '../data/tracks/play-basics/glossary';
+import { patterns as ppPatterns } from '../data/tracks/player-psychology/patterns';
+import { glossary as ppGlossary } from '../data/tracks/player-psychology/glossary';
 import { patterns as secPatterns } from '../data/tracks/security/patterns';
 import { glossary as secGlossary } from '../data/tracks/security/glossary';
 import { patterns as dbsPatterns } from '../data/tracks/databases/patterns';
@@ -373,6 +375,14 @@ export const playBasics = makeTrack(
   plbGlossary,
 );
 
+export const playerPsychology = makeTrack(
+  { slug: 'player-psychology', name: 'Player psychology', short: 'Player psych',
+    tagline: 'Read what players do, or what a game does to them, and name the psychology: motivation, rewards, biases, social behavior and wellbeing.' },
+  ppPatterns,
+  import.meta.glob('../data/tracks/player-psychology/problems/*.json', { eager: true, import: 'default' }),
+  ppGlossary,
+);
+
 export const security = makeTrack(
   { slug: 'security', name: 'Security', short: 'Security',
     tagline: 'Spot the weakness or the defence: injection, XSS, CSRF, broken access control, leaked secrets and least privilege.' },
@@ -415,7 +425,7 @@ export const negotiation = makeTrack(
 
 export const tracks: Track[] = [
   dsa, systemDesign, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
-  dataScience, garch, ai901, disc, gameDesign, engineeringJudgment, hardConversations, sociomateriality, debugging, firstPrinciples,
+  dataScience, garch, ai901, disc, gameDesign, playerPsychology, engineeringJudgment, hardConversations, sociomateriality, debugging, firstPrinciples,
   security, databases, cloudDevops, productThinking, negotiation,
   dsaBasics, statsBasics, mlBasics, devWorkflowBasics, techOrgBasics,
   llmBasics, webBasics, webPageBasics, debuggingBasics, thinkingBasics, requirementsBasics, timeSeriesBasics, listeningBasics, playBasics,
