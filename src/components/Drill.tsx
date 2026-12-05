@@ -7,6 +7,7 @@ import { sfx, buzz } from '../lib/sfx';
 import { addXp, submitBest, titleOf } from '../lib/profile';
 import { burst, centerOf, confetti, floatText, shake, toast } from '../lib/fx';
 import Glyph from './Glyph';
+import Flow, { hasFlow } from './Flow';
 import TellApart from './TellApart';
 import { SIZES, applySize, loadSize } from '../lib/textsize';
 import { LOW_SCORE, type Basics } from '../lib/related';
@@ -898,6 +899,10 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
               <p>{p.why}</p>
             </div>
           </div>
+          {(() => {
+            const [tk, sl] = unpack(ans.slug, track);
+            return tk === 'system-design' && hasFlow(sl) && <Flow key={p.id} slug={sl} hue={ans.hue} />;
+          })()}
           <p class="trap"><span class="label">Trap</span>{p.trap}</p>
           {cousins?.[p.answer] && <CousinRow c={cousins[p.answer]} />}
           {mixed && (
