@@ -2,7 +2,8 @@ import type { Pattern } from '../../../lib/types';
 
 // Exam prep for Microsoft Azure AI Fundamentals (AI-901, skills as of April 15, 2026).
 // Each pattern is something the exam asks you to name from a scenario; the
-// explanation after each answer names the Foundry tool that does it.
+// explanation after each answer names the Foundry tool that does it. The last section
+// covers the code half of the exam: short Python snippets to read and name.
 export const patterns: Pattern[] = [
   // Responsible AI
   { slug: 'fairness', name: 'Fairness', hue: 10, live: true,
@@ -135,4 +136,37 @@ export const patterns: Pattern[] = [
   { slug: 'av-extraction', name: 'Audio and video extraction', hue: 340, live: true,
     blurb: 'Content Understanding turns recordings and video into structured data: transcripts, scenes, summaries and fields.',
     signals: ['video library', 'meeting recordings', 'scenes and chapters', 'structured output from media'] },
+
+  // Foundry code: read a short Python snippet and name what it does
+  // (azure-ai-projects 2.x, Responses API; checked against Microsoft Learn, December 2026).
+  { slug: 'code-responses', name: 'Model call (responses.create)', hue: 205, live: true,
+    blurb: "openai.responses.create(model=..., input=...) sends one request to a deployed model. The reply text is response.output_text.",
+    signals: ['responses.create', 'model= is the deployment', 'output_text', 'get_openai_client()'] },
+  { slug: 'code-conversation', name: 'Conversation (conversations.create)', hue: 225, live: true,
+    blurb: 'Create a conversation once and pass conversation=conversation.id on each call, so the service keeps the history for follow-ups.',
+    signals: ['conversations.create()', 'conversation=conversation.id', 'follow-up in the same chat', 'new chat'] },
+  { slug: 'code-agent-version', name: 'Define an agent (create_version)', hue: 25, live: true,
+    blurb: 'project.agents.create_version(agent_name=..., definition=PromptAgentDefinition(model=..., instructions=...)) creates an agent, or a new version of it.',
+    signals: ['create_version', 'PromptAgentDefinition', 'instructions=', 'agent.version'] },
+  { slug: 'code-agent-client', name: 'Agent client (agent_name=)', hue: 45, live: true,
+    blurb: 'project.get_openai_client(agent_name=...) returns a client bound to an existing agent, so responses.create talks to the agent, not a bare model.',
+    signals: ['get_openai_client(agent_name=...)', 'existing agent', 'no model= in the call'] },
+  { slug: 'code-image-input', name: 'Image in the input (input_image)', hue: 265, live: true,
+    blurb: "Send a picture to a multimodal deployment by putting an 'input_image' part next to an 'input_text' part in one user message.",
+    signals: ["'type': 'input_image'", 'image_url', 'photo plus a question'] },
+  { slug: 'code-images-generate', name: 'Generate an image (images.generate)', hue: 285, live: true,
+    blurb: 'client.images.generate(model=..., prompt=..., n=..., size=...) creates new images and returns them as base64 (b64_json) to decode and save.',
+    signals: ['images.generate', 'b64_json', "size='1024x1024'", 'n='] },
+  { slug: 'code-text-analytics', name: 'Language client (TextAnalyticsClient)', hue: 150, live: true,
+    blurb: 'TextAnalyticsClient(endpoint, AzureKeyCredential(key)) calls Azure Language: recognize_pii_entities, analyze_sentiment, extract_key_phrases, recognize_entities.',
+    signals: ['azure.ai.textanalytics', 'recognize_pii_entities', 'redacted_text', 'list of documents'] },
+  { slug: 'code-speech-sdk', name: 'Speech SDK (recognize or speak)', hue: 70, live: true,
+    blurb: 'The Azure Speech SDK: SpeechConfig with key and region, SpeechRecognizer for speech to text, SpeechSynthesizer with a voice name for text to speech.',
+    signals: ['speechsdk.SpeechConfig', 'recognize_once_async', 'speak_text_async', 'speech_synthesis_voice_name'] },
+  { slug: 'code-voice-live', name: 'Voice Live session', hue: 90, live: true,
+    blurb: 'Voice Live keeps a real-time spoken session with a model like gpt-realtime: stream microphone audio in, get speech back, with turn detection and interruptions.',
+    signals: ['connect(... model=gpt-realtime)', 'RequestSession', 'input_audio_buffer.append', 'ServerVad'] },
+  { slug: 'code-cu-analyze', name: 'Content Understanding (begin_analyze)', hue: 325, live: true,
+    blurb: "ContentUnderstandingClient.begin_analyze(analyzer_id=..., inputs=[AnalysisInput(url=...)]) runs an analyzer over a file; poller.result() returns the fields.",
+    signals: ["analyzer_id='prebuilt-receipt'", 'begin_analyze', 'poller.result()', 'AnalysisInput'] },
 ];
