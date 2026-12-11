@@ -1,0 +1,333 @@
+[
+  {
+    "id": "close-duplicate-list",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "sliding-window",
+    "prompt": "Is there a repeated value within k positions of itself? The code is correct. What does it cost in time?",
+    "tells": [
+      "within k positions"
+    ],
+    "code": [
+      {
+        "src": "def has_close_duplicate(nums, k):\n    seen = []\n    for x in nums:\n        if x in seen:\n            return True\n        seen.append(x)\n        if len(seen) > k:\n            seen.pop(0)\n    return False",
+        "mark": [
+          4,
+          8
+        ]
+      }
+    ],
+    "answer": "hidden-quadratic",
+    "decoys": [
+      "linear-really",
+      "sort-cost",
+      "hidden-space"
+    ],
+    "labels": {
+      "hidden-quadratic": "O(n·k): x in seen and pop(0) each walk a list of up to k items.",
+      "linear-really": "O(n): one loop with a few simple steps inside.",
+      "sort-cost": "O(n log n): it keeps seen in order.",
+      "hidden-space": "O(n) time, but O(n²) extra memory."
+    },
+    "why": "A list membership test scans the list, and pop(0) shifts every item left. Both are O(k), inside a loop of n. A set for lookups plus a deque (or removing nums[i - k] from the set) makes it O(n).",
+    "trap": "“One loop” isn’t the same as O(n). Ask what each line inside the loop costs."
+  },
+  {
+    "id": "bfs-list-queue",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "bfs",
+    "prompt": "Fewest edges from start to goal in an unweighted graph given as adjacency lists. The answers are right. What does it cost for V nodes and E edges?",
+    "tells": [
+      "Fewest edges",
+      "unweighted graph"
+    ],
+    "code": [
+      {
+        "src": "def fewest_edges(graph, start, goal):\n    queue = [(start, 0)]\n    seen = {start}\n    while queue:\n        node, dist = queue.pop(0)\n        if node == goal:\n            return dist\n        for nxt in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                queue.append((nxt, dist + 1))\n    return -1",
+        "mark": [
+          5
+        ]
+      }
+    ],
+    "answer": "hidden-quadratic",
+    "decoys": [
+      "linear-really",
+      "sort-cost",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "hidden-quadratic": "O(V² + E): queue.pop(0) shifts the whole list every time a node comes off.",
+      "linear-really": "O(V + E): each node and edge is handled once, as BFS should be.",
+      "sort-cost": "O((V + E) log V), like Dijkstra.",
+      "exponential-blowup": "Exponential: it explores every path."
+    },
+    "why": "The BFS logic is right and visits each node once, but list.pop(0) is O(length of the queue). With up to V items queued that adds O(V²). collections.deque with popleft() brings it back to O(V + E).",
+    "trap": "The seen set does its job, so this isn’t exploring every path. The cost hides in one list method."
+  },
+  {
+    "id": "pair-sum-slice",
+    "kind": "complexity",
+    "difficulty": 1,
+    "uses": "prefix-sum",
+    "prompt": "Do any two different numbers in the list add up to the target? The answers are right. What does it cost in time?",
+    "tells": [
+      "add up to the target"
+    ],
+    "code": [
+      {
+        "src": "def has_pair(nums, target):\n    for i, x in enumerate(nums):\n        if target - x in nums[i + 1:]:\n            return True\n    return False",
+        "mark": [
+          3
+        ]
+      }
+    ],
+    "answer": "hidden-quadratic",
+    "decoys": [
+      "linear-really",
+      "sort-cost",
+      "stop-early"
+    ],
+    "labels": {
+      "hidden-quadratic": "O(n²): nums[i + 1:] copies the rest of the list and in scans it, every time round the loop.",
+      "linear-really": "O(n): one loop, and in is a single check.",
+      "sort-cost": "O(n log n): the slice keeps the numbers in order.",
+      "stop-early": "O(1): it returns as soon as it finds a pair."
+    },
+    "why": "The slice makes a new list of n - i - 1 items and the in check walks it, so the total is about n²/2 steps when there is no pair. Keep a set of numbers seen so far and check target - x in the set: O(n).",
+    "trap": "Returning early only helps when a pair exists. Complexity is about the worst case, when it doesn’t."
+  },
+  {
+    "id": "lcs-plain-recursion",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "dp-2d",
+    "prompt": "Length of the longest common subsequence of two strings of lengths m and n. The answers are right. What does it cost in time?",
+    "tells": [
+      "longest common subsequence"
+    ],
+    "code": [
+      {
+        "src": "def lcs(a, b):\n    if not a or not b:\n        return 0\n    if a[0] == b[0]:\n        return 1 + lcs(a[1:], b[1:])\n    return max(lcs(a[1:], b), lcs(a, b[1:]))",
+        "mark": [
+          6
+        ]
+      }
+    ],
+    "answer": "exponential-blowup",
+    "decoys": [
+      "hidden-quadratic",
+      "linear-really",
+      "sort-cost"
+    ],
+    "labels": {
+      "exponential-blowup": "Up to O(2^(m+n)): on a mismatch it makes two calls, and the same suffix pairs get solved again and again.",
+      "hidden-quadratic": "O(m·n): one call per pair of positions.",
+      "linear-really": "O(m + n): each call drops a character.",
+      "sort-cost": "O((m + n) log(m + n))."
+    },
+    "why": "Two strings with no characters in common branch twice at every step. Only m·n different (i, j) suffix pairs exist, so caching by index, or a table, makes it O(m·n). Here the 12-and-12 case already takes about 5.4 million calls.",
+    "trap": "O(m·n) is what the memoized version costs. Without the memo, nothing stops repeated work."
+  },
+  {
+    "id": "jump-plain-recursion",
+    "kind": "complexity",
+    "difficulty": 3,
+    "uses": "greedy",
+    "prompt": "Each number says how many steps forward you may jump from there. Can you reach the last index? The answers are right. What does it cost in time?",
+    "tells": [
+      "how many steps forward you may jump"
+    ],
+    "code": [
+      {
+        "src": "def can_reach_end(jumps, i=0):\n    if i >= len(jumps) - 1:\n        return True\n    for step in range(1, jumps[i] + 1):\n        if can_reach_end(jumps, i + step):\n            return True\n    return False",
+        "mark": [
+          4,
+          5
+        ]
+      }
+    ],
+    "answer": "exponential-blowup",
+    "decoys": [
+      "hidden-quadratic",
+      "linear-really",
+      "hidden-space"
+    ],
+    "labels": {
+      "exponential-blowup": "Exponential: with no memory of dead ends, the same index is retried from every path that reaches it.",
+      "hidden-quadratic": "O(n²): up to n jumps tried from each of n indexes.",
+      "linear-really": "O(n): it returns as soon as one path works.",
+      "hidden-space": "O(n) time, but the recursion uses O(2ⁿ) memory."
+    },
+    "why": "On [n, n - 1, …, 1, 0, 1] every path ends at the 0, and each index is explored once per way of reaching it, so the calls double with each extra number (about 1 million calls for n = 20). A greedy pass that tracks the farthest reachable index is O(n).",
+    "trap": "O(n²) would be right if it remembered failed indexes. Without that memory, the paths multiply."
+  },
+  {
+    "id": "k-smallest-push-all",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "heap-top-k",
+    "prompt": "Return the k smallest of n numbers, smallest first. The answers are right. What does it cost in time?",
+    "tells": [
+      "k smallest of n numbers"
+    ],
+    "code": [
+      {
+        "src": "import heapq\n\ndef k_smallest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n    return [heapq.heappop(heap) for _ in range(k)]",
+        "mark": [
+          6
+        ]
+      }
+    ],
+    "answer": "sort-cost",
+    "decoys": [
+      "linear-really",
+      "hidden-quadratic",
+      "hidden-space"
+    ],
+    "labels": {
+      "sort-cost": "O(n log n): n pushes onto a heap that grows to n items, then k log n for the pops.",
+      "linear-really": "O(n + k): one pass, then k pops.",
+      "hidden-quadratic": "O(n·k): each push compares against k items.",
+      "hidden-space": "O(k log n) time with O(1) memory."
+    },
+    "why": "Each push costs O(log of the heap size), and the heap ends up holding all n numbers. heapq.heapify(list(nums)) builds the heap in O(n), making it O(n + k log n). heapq.nsmallest(k, nums) keeps only k items: O(n log k).",
+    "trap": "Pops are cheap here because there are only k of them. The cost is in the n pushes."
+  },
+  {
+    "id": "merge-intervals-cost",
+    "kind": "complexity",
+    "difficulty": 1,
+    "uses": "intervals",
+    "prompt": "Merge overlapping [start, end] intervals, given in any order. The answers are right. What does it cost in time?",
+    "tells": [
+      "given in any order"
+    ],
+    "code": [
+      {
+        "src": "def merge(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out",
+        "mark": [
+          3
+        ]
+      }
+    ],
+    "answer": "sort-cost",
+    "decoys": [
+      "linear-really",
+      "hidden-quadratic",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "sort-cost": "O(n log n): sorting dominates; the loop after it is one pass.",
+      "linear-really": "O(n): a single loop with constant work per interval.",
+      "hidden-quadratic": "O(n²): each interval is compared with every merged one.",
+      "exponential-blowup": "Exponential: every overlap creates new combinations."
+    },
+    "why": "The loop only ever looks at out[-1], so it is O(n). sorted() is O(n log n), and that is the total. If the intervals already arrived sorted, the merge would be O(n).",
+    "trap": "Don’t forget the cost hiding in the loop header: sorted() runs before the first iteration."
+  },
+  {
+    "id": "next-warmer-stack",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "monotonic-stack",
+    "prompt": "For each day, how many days until a warmer temperature (0 if never)? There is a while loop inside the for loop. What does it cost in time?",
+    "tells": [
+      "days until a warmer temperature"
+    ],
+    "code": [
+      {
+        "src": "def days_until_warmer(temps):\n    answer = [0] * len(temps)\n    stack = []  # indexes still waiting for a warmer day\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            answer[j] = i - j\n        stack.append(i)\n    return answer",
+        "mark": [
+          5,
+          6,
+          8
+        ]
+      }
+    ],
+    "answer": "linear-really",
+    "decoys": [
+      "hidden-quadratic",
+      "sort-cost",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "linear-really": "O(n): each index is pushed once and popped at most once, so the inner loop runs at most n times in total.",
+      "hidden-quadratic": "O(n²): a loop inside a loop.",
+      "sort-cost": "O(n log n): the stack keeps temperatures sorted.",
+      "exponential-blowup": "Exponential when temperatures keep falling."
+    },
+    "why": "Count pops, not loop nesting. Every index goes onto the stack exactly once and can come off once, so all the while loops together do at most n pops. This is amortized O(n).",
+    "trap": "Nested loops suggest O(n²), but the inner loop is limited by a shared budget: the stack can’t pop more than was pushed."
+  },
+  {
+    "id": "longest-unique-window",
+    "kind": "complexity",
+    "difficulty": 2,
+    "uses": "sliding-window",
+    "prompt": "Length of the longest stretch of a string with no repeated characters. The answers are right, and there is a while inside the for. What does it cost in time?",
+    "tells": [
+      "longest stretch",
+      "no repeated characters"
+    ],
+    "code": [
+      {
+        "src": "def longest_unique(s):\n    inside = set()\n    left = best = 0\n    for right, ch in enumerate(s):\n        while ch in inside:\n            inside.remove(s[left])\n            left += 1\n        inside.add(ch)\n        best = max(best, right - left + 1)\n    return best",
+        "mark": [
+          5,
+          7
+        ]
+      }
+    ],
+    "answer": "linear-really",
+    "decoys": [
+      "hidden-quadratic",
+      "sort-cost",
+      "hidden-space"
+    ],
+    "labels": {
+      "linear-really": "O(n): left only moves forward, so across the whole run the while loop removes each character at most once.",
+      "hidden-quadratic": "O(n²): the window can shrink by up to n each time.",
+      "sort-cost": "O(n log n): the set keeps characters ordered.",
+      "hidden-space": "O(n) time, but O(n²) memory for the set."
+    },
+    "why": "right moves n times and left moves at most n times in total, and set operations are O(1) on average. So the whole thing is O(n), however the work is spread between iterations.",
+    "trap": "One step can shrink the window a lot, but that only happens because earlier steps grew it. Add up the total movement of each pointer."
+  },
+  {
+    "id": "flood-fill-depth",
+    "kind": "complexity",
+    "difficulty": 3,
+    "uses": "dfs",
+    "prompt": "Flood fill: recolor the region connected to (r, c), changing the grid in place as the caller asked. Time is O(cells). What about extra memory?",
+    "tells": [
+      "changing the grid in place",
+      "extra memory"
+    ],
+    "code": [
+      {
+        "src": "def flood_fill(grid, r, c, new):\n    old = grid[r][c]\n    if old == new:\n        return\n\n    def paint(r, c):\n        if 0 <= r < len(grid) and 0 <= c < len(grid[0]) \\\n                and grid[r][c] == old:\n            grid[r][c] = new\n            paint(r + 1, c)\n            paint(r - 1, c)\n            paint(r, c + 1)\n            paint(r, c - 1)\n\n    paint(r, c)",
+        "mark": [
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "answer": "hidden-space",
+    "decoys": [
+      "linear-really",
+      "mutates-input",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "hidden-space": "O(cells) on the call stack: recursion can go as deep as the region is large.",
+      "linear-really": "O(1): it paints in place and builds no new structures.",
+      "mutates-input": "The real cost is that it changes the grid.",
+      "exponential-blowup": "Exponential: four recursive calls per cell."
+    },
+    "why": "Each paint call waits for its neighbours to finish, so a snake-shaped or full region makes the recursion as deep as the region. In Python a 40×40 region already passes the default limit of 1,000 frames and raises RecursionError. An explicit stack or queue moves that memory to the heap.",
+    "trap": "Changing the grid in place is what the caller asked for here, and it doubles as the visited mark, so each cell is painted once. That isn’t exponential."
+  }
+]

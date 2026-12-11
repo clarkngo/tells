@@ -20,6 +20,10 @@ export const related: Record<string, Related> = {
     easier: [],
     basics: { slug: 'dsa-basics', title: 'Data structures basics', about: 'arrays, hash maps, stacks, queues, trees and Big-O in plain words' },
   },
+  'code-review': {
+    easier: ['dsa'],
+    basics: { slug: 'dsa-basics', title: 'Data structures basics', about: 'arrays, hash maps, stacks, queues, trees and Big-O in plain words' },
+  },
   'system-design': {
     easier: ['backend'],
     basics: { slug: 'web-basics', title: 'How the web works', about: 'clients, servers, DNS, HTTP, databases and caches before scaling them' },

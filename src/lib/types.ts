@@ -18,6 +18,23 @@ export interface Problem {
   trap: string;
   difficulty: 1 | 2 | 3;
   leetcode?: string;
+  /** Code review questions: what kind of review question this is (shown as its header). */
+  kind?: ProblemKind;
+  /** The code to read: one block, or two side by side for 'better'. */
+  code?: CodeBlock[];
+  /** Question-specific text for each choice, keyed by pattern slug. */
+  labels?: Record<string, string>;
+  /** The DSA pattern the code uses, linked from the reveal. */
+  uses?: string;
+}
+
+export type ProblemKind = 'bug' | 'complexity' | 'better' | 'comment';
+
+export interface CodeBlock {
+  label?: string;
+  src: string;
+  /** 1-based lines to highlight on the reveal. */
+  mark?: number[];
 }
 
 // A glossary entry: tapping the term (or an alias) in a prompt shows the definition.

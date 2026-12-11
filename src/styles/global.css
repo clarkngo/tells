@@ -976,3 +976,38 @@ body { padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(saf
   .fit-bar { grid-template-columns: 1fr 3rem; }
   .fit-bar .fit-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ---- code review questions: code to read, labelled choices ---- */
+.kind-chip { color: var(--accent); }
+.code-set { display: grid; gap: 12px; margin: 0 0 18px; min-width: 0; }
+@media (min-width: 900px) { .code-set.pair { grid-template-columns: 1fr 1fr; } }
+.code { margin: 0; min-width: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.code figcaption {
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+  padding: 5px 12px; border-bottom: 1px solid var(--border); color: var(--accent); background: var(--surface-2);
+}
+.code pre {
+  margin: 0; padding: 10px 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  font-family: var(--mono); font-size: 0.82em; line-height: 1.55; tab-size: 4;
+}
+.code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.code code { display: block; min-width: max-content; }
+.code .ln { display: block; padding: 0 14px 0 0; white-space: pre; }
+.code .ln-no {
+  display: inline-block; width: 2.6em; padding-right: 0.9em; text-align: right;
+  color: var(--muted); opacity: 0.55; user-select: none;
+}
+.code .ln.hit {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  animation: tell-in 0.4s ease-out both;
+}
+.code .ln.hit .ln-no { color: var(--accent); opacity: 1; }
+.choices.labelled { grid-template-columns: 1fr; }
+.choices.labelled .choice { align-items: flex-start; }
+.choices.labelled .dot { margin-top: 0.45em; flex: none; }
+.choices.labelled kbd { margin-top: 0.1em; }
+.choice-text { display: flex; flex-direction: column; gap: 3px; line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+.choice-text small { font-family: var(--mono); font-size: 0.72em; color: var(--muted); text-decoration: none; }
+.uses { margin: 14px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.uses .label { color: var(--accent); }

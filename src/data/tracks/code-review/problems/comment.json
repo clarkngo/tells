@@ -1,0 +1,334 @@
+[
+  {
+    "id": "bfs-seen-never-added",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "bfs",
+    "prompt": "A teammate’s pull request: fewest steps from start to exit in a grid where \".\" is open and \"#\" is a wall, or -1 if the exit can’t be reached. Which comment would a senior reviewer leave?",
+    "tells": [
+      "or -1 if the exit can’t be reached"
+    ],
+    "code": [
+      {
+        "src": "from collections import deque\n\ndef steps_to_exit(grid, start, exit):\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        (r, c), d = q.popleft()\n        if (r, c) == exit:\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if (0 <= nr < len(grid) and 0 <= nc < len(grid[0])\n                    and grid[nr][nc] == '.' and (nr, nc) not in seen):\n                q.append(((nr, nc), d + 1))\n    return -1",
+        "mark": [
+          13,
+          14
+        ]
+      }
+    ],
+    "answer": "missing-visited",
+    "decoys": [
+      "clearer-wins",
+      "hidden-quadratic",
+      "approve-it"
+    ],
+    "labels": {
+      "missing-visited": "“seen is checked but never added to, so cells are queued again and again, and if the exit is unreachable this never returns. Add seen.add((nr, nc)) before the append.”",
+      "clearer-wins": "“exit shadows a built-in. Please rename it to goal.”",
+      "hidden-quadratic": "“The loop inside the while makes this O(n²). Can we do better?”",
+      "approve-it": "“LGTM, nice use of deque.”"
+    },
+    "why": "Reachable exits still come back with the right answer, just slowly, so happy-path tests pass. When the exit is walled off the queue never empties. That is the blocking issue, so it’s the comment that matters.",
+    "trap": "Renaming exit is fair, but it’s a nitpick. A review that only leaves the nitpick lets the hang ship."
+  },
+  {
+    "id": "last-at-most-stuck",
+    "kind": "comment",
+    "difficulty": 3,
+    "uses": "binary-search",
+    "prompt": "Pull request: return the index of the last value that is at most the target in a sorted list. The caller guarantees nums[0] <= target. Which comment would a senior reviewer leave?",
+    "tells": [
+      "last value that is at most the target"
+    ],
+    "code": [
+      {
+        "src": "def last_at_most(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] <= target:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo",
+        "mark": [
+          4,
+          6
+        ]
+      }
+    ],
+    "answer": "stuck-loop",
+    "decoys": [
+      "off-by-one",
+      "approve-it",
+      "clearer-wins"
+    ],
+    "labels": {
+      "stuck-loop": "“When hi = lo + 1, mid equals lo, and lo = mid doesn’t move, so this loops forever. Round mid up: (lo + hi + 1) // 2.”",
+      "off-by-one": "“hi should start at len(nums), not len(nums) - 1.”",
+      "approve-it": "“LGTM, the invariant looks right.”",
+      "clearer-wins": "“Could we use bisect here? It reads better.” (and approve)"
+    },
+    "why": "Rounding down plus lo = mid stalls whenever the range is two wide and nums[lo] fits: [1, 3, 5] with target 4 never returns. A search that sets lo = mid has to round mid up.",
+    "trap": "Suggesting bisect_right(nums, target) - 1 is a good idea, but approving with it as an optional note misses that the current code hangs."
+  },
+  {
+    "id": "pair-sum-approve",
+    "kind": "comment",
+    "difficulty": 1,
+    "uses": "two-pointers",
+    "prompt": "Pull request: the list is sorted. Return indexes i < j with nums[i] + nums[j] equal to the target, or None. Which comment would a senior reviewer leave?",
+    "tells": [
+      "the list is sorted"
+    ],
+    "code": [
+      {
+        "src": "def pair_with_sum(nums, target):\n    i, j = 0, len(nums) - 1\n    while i < j:\n        total = nums[i] + nums[j]\n        if total == target:\n            return i, j\n        if total < target:\n            i += 1\n        else:\n            j -= 1\n    return None",
+        "mark": [
+          7,
+          8,
+          10
+        ]
+      }
+    ],
+    "answer": "approve-it",
+    "decoys": [
+      "off-by-one",
+      "hidden-quadratic",
+      "right-structure"
+    ],
+    "labels": {
+      "approve-it": "“Correct, O(n) time and O(1) memory, and it uses the sorted order well. Approving.”",
+      "off-by-one": "“while i < j skips the middle element. It should be i <= j.”",
+      "hidden-quadratic": "“Two pointers moving through the list makes this O(n²).”",
+      "right-structure": "“Please switch to a dict of seen values; that’s the standard way.”"
+    },
+    "why": "Too small a sum can only be fixed by moving i right, and too big a sum only by moving j left, so no pair is skipped. Each step moves one pointer, so it is O(n).",
+    "trap": "i <= j would let an element pair with itself. A dict also works, but here it would trade O(1) memory for nothing."
+  },
+  {
+    "id": "kahn-approve",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "topo-sort",
+    "prompt": "Pull request: given courses numbered 0 to n - 1 and pairs (before, after), return an order to take them all, or [] if a cycle makes it impossible. Which comment would a senior reviewer leave?",
+    "tells": [
+      "or [] if a cycle makes it impossible"
+    ],
+    "code": [
+      {
+        "src": "from collections import deque\n\ndef course_order(n, pairs):\n    after = [[] for _ in range(n)]\n    waiting = [0] * n\n    for before, nxt in pairs:\n        after[before].append(nxt)\n        waiting[nxt] += 1\n    ready = deque(c for c in range(n) if waiting[c] == 0)\n    order = []\n    while ready:\n        c = ready.popleft()\n        order.append(c)\n        for nxt in after[c]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                ready.append(nxt)\n    return order if len(order) == n else []",
+        "mark": [
+          15,
+          16,
+          18
+        ]
+      }
+    ],
+    "answer": "approve-it",
+    "decoys": [
+      "missing-visited",
+      "hidden-quadratic",
+      "wrong-base-case"
+    ],
+    "labels": {
+      "approve-it": "“Looks correct and O(n + pairs). The length check catches cycles. Approving.”",
+      "missing-visited": "“There’s no visited set, so a cycle will make this loop forever.”",
+      "hidden-quadratic": "“The nested loop makes this O(n²) when there are many pairs.”",
+      "wrong-base-case": "“With no pairs at all it returns [], which is wrong.”"
+    },
+    "why": "A course becomes ready only when its waiting count hits zero, and that happens once, so nothing is processed twice and cycles can’t loop. Courses on a cycle never reach zero, so the final length check returns [].",
+    "trap": "The waiting counts do the job of a visited set. With no pairs every course is ready at once, and it returns all of them."
+  },
+  {
+    "id": "union-find-approve",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "union-find",
+    "prompt": "Pull request: count the connected groups among n computers, given a list of cables joining pairs. Which comment would a senior reviewer leave?",
+    "tells": [
+      "count the connected groups"
+    ],
+    "code": [
+      {
+        "src": "def count_groups(n, cables):\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    groups = n\n    for a, b in cables:\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n            groups -= 1\n    return groups",
+        "mark": [
+          6,
+          13,
+          15
+        ]
+      }
+    ],
+    "answer": "approve-it",
+    "decoys": [
+      "stuck-loop",
+      "hidden-quadratic",
+      "mutates-input"
+    ],
+    "labels": {
+      "approve-it": "“Correct, and path halving keeps find fast. Approving. (Union by size would be a nice extra, not a blocker.)”",
+      "stuck-loop": "“while parent[x] != x can loop forever if there is a cycle of cables.”",
+      "hidden-quadratic": "“find can walk the whole list each time, so this is O(n²). Please rewrite.”",
+      "mutates-input": "“find changes parent while reading it, which is a side effect.”"
+    },
+    "why": "Each cable either joins two different groups (one fewer group) or is skipped. Roots point to themselves, so find always ends. Path halving flattens chains as it goes, which keeps the total close to linear in practice.",
+    "trap": "Cycles in the cables don’t create cycles in parent: a cable inside one group is skipped by the ra != rb check."
+  },
+  {
+    "id": "unique-in-order-list",
+    "kind": "comment",
+    "difficulty": 1,
+    "uses": "prefix-sum",
+    "prompt": "Pull request: remove repeated items, keeping the first time each one appears, in order. It runs on lists of a million log lines. Which comment would a senior reviewer leave?",
+    "tells": [
+      "keeping the first time each one appears",
+      "a million log lines"
+    ],
+    "code": [
+      {
+        "src": "def unique_in_order(items):\n    out = []\n    for x in items:\n        if x not in out:\n            out.append(x)\n    return out",
+        "mark": [
+          4
+        ]
+      }
+    ],
+    "answer": "hidden-quadratic",
+    "decoys": [
+      "clearer-wins",
+      "approve-it",
+      "mutates-input"
+    ],
+    "labels": {
+      "hidden-quadratic": "“x not in out scans the whole list, so this is O(n²) on a million lines. Keep a set of seen items next to out (or use dict.fromkeys).”",
+      "clearer-wins": "“Simpler: return list(set(items)).”",
+      "approve-it": "“LGTM. Short and clear.”",
+      "mutates-input": "“This modifies items in place; please copy it first.”"
+    },
+    "why": "Each membership test walks out, which can grow to n items, so it is up to n²/2 comparisons. A set makes each check O(1). list(dict.fromkeys(items)) does the whole job in O(n) and keeps the order.",
+    "trap": "list(set(items)) is O(n) but loses the order the task asks for."
+  },
+  {
+    "id": "profit-lowest-zero",
+    "kind": "comment",
+    "difficulty": 1,
+    "uses": "greedy",
+    "prompt": "Pull request: given daily prices, return the most you could make buying on one day and selling on a later day (0 if prices only fall). Which comment would a senior reviewer leave?",
+    "tells": [
+      "buying on one day and selling on a later day"
+    ],
+    "code": [
+      {
+        "src": "def best_profit(prices):\n    lowest = 0\n    best = 0\n    for p in prices:\n        lowest = min(lowest, p)\n        best = max(best, p - lowest)\n    return best",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "bad-starting-value",
+    "decoys": [
+      "wrong-base-case",
+      "off-by-one",
+      "approve-it"
+    ],
+    "labels": {
+      "bad-starting-value": "“lowest starts at 0, so no real price ever replaces it and the answer becomes the highest price. Start it at float('inf').”",
+      "wrong-base-case": "“An empty prices list should raise an error instead of returning 0.”",
+      "off-by-one": "“You can’t sell on the day you buy, so the loop needs to start at day 2.”",
+      "approve-it": "“LGTM, a clean single pass.”"
+    },
+    "why": "Prices are positive, so min(0, p) is always 0, and for [7, 1, 5] it returns 7 instead of 4. Starting lowest at infinity (or prices[0]) makes it the cheapest price seen so far.",
+    "trap": "Selling on the buying day only ever adds a profit of 0, which is already the floor, so the loop doesn’t need to skip day one."
+  },
+  {
+    "id": "install-order-deep",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "dfs",
+    "prompt": "Pull request: list the packages to install before root, dependencies first. Some real dependency chains are 50,000 packages long. Which comment would a senior reviewer leave?",
+    "tells": [
+      "50,000 packages long"
+    ],
+    "code": [
+      {
+        "src": "def install_order(deps, root):\n    order, done = [], set()\n\n    def visit(p):\n        if p in done:\n            return\n        done.add(p)\n        for d in deps.get(p, []):\n            visit(d)\n        order.append(p)\n\n    visit(root)\n    return order",
+        "mark": [
+          9
+        ]
+      }
+    ],
+    "answer": "hidden-space",
+    "decoys": [
+      "missing-visited",
+      "hidden-quadratic",
+      "approve-it"
+    ],
+    "labels": {
+      "hidden-space": "“Recursion goes one level deeper per package, so a 50,000-long chain overflows the call stack (Python stops at about 1,000). Please use an explicit stack.”",
+      "missing-visited": "“Without a visited set, shared dependencies get installed twice.”",
+      "hidden-quadratic": "“Appending to order inside recursion makes this O(n²).”",
+      "approve-it": "“LGTM, a textbook post-order DFS.”"
+    },
+    "why": "The logic is a correct post-order DFS, and done stops repeats. But every package in a chain adds a stack frame, so a chain of a few thousand already raises RecursionError. An explicit stack keeps that memory on the heap.",
+    "trap": "done is the visited set, and append is O(1). The problem only shows at real input sizes."
+  },
+  {
+    "id": "coin-ways-zero",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "knapsack",
+    "prompt": "Pull request: count the ways to make an amount from unlimited coins, where order doesn’t matter. Which comment would a senior reviewer leave?",
+    "tells": [
+      "count the ways to make an amount",
+      "order doesn’t matter"
+    ],
+    "code": [
+      {
+        "src": "def count_ways(coins, amount):\n    ways = [0] * (amount + 1)\n    for c in coins:\n        for a in range(c, amount + 1):\n            ways[a] += ways[a - c]\n    return ways[amount]",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "wrong-base-case",
+    "decoys": [
+      "off-by-one",
+      "approve-it",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "wrong-base-case": "“ways[0] has to be 1 (one way to make 0: no coins). As written every entry stays 0, so it always returns 0.”",
+      "off-by-one": "“The inner loop should start at c + 1, or each coin gets counted twice.”",
+      "approve-it": "“LGTM. Looping coins on the outside correctly avoids counting orders twice.”",
+      "exponential-blowup": "“Two nested loops over coins and amounts blow up; please memoize.”"
+    },
+    "why": "Every count is built by adding ways[a - c], and all of them trace back to ways[0]. With it at 0 there is nothing to add, so count_ways([1, 2, 5], 5) returns 0 instead of 4.",
+    "trap": "Looping over coins in the outer loop is right: it counts combinations, not orderings. That part deserves praise, but the PR can’t be approved with the base case missing."
+  },
+  {
+    "id": "prefix-scan-per-keystroke",
+    "kind": "comment",
+    "difficulty": 2,
+    "uses": "trie",
+    "prompt": "Pull request: autocomplete calls this on every keystroke to check whether any of 100,000 product names starts with what the user typed. The names rarely change. Which comment would a senior reviewer leave?",
+    "tells": [
+      "on every keystroke",
+      "rarely change"
+    ],
+    "code": [
+      {
+        "src": "def has_prefix(names, typed):\n    for name in names:\n        if name.startswith(typed):\n            return True\n    return False",
+        "mark": [
+          2,
+          3
+        ]
+      }
+    ],
+    "answer": "right-structure",
+    "decoys": [
+      "clearer-wins",
+      "hidden-quadratic",
+      "approve-it"
+    ],
+    "labels": {
+      "right-structure": "“This scans all 100,000 names on every keystroke. Since they rarely change, build a trie (or a sorted list with bisect) once, so each check costs about the length of what was typed.”",
+      "clearer-wins": "“Nit: return any(n.startswith(typed) for n in names) is shorter.”",
+      "hidden-quadratic": "“startswith copies each name, so this is O(n²).”",
+      "approve-it": "“LGTM, it stops at the first match.”"
+    },
+    "why": "Each call is O(total characters checked), up to every name, and it runs per keystroke. Prefix lookups over a fixed set of words are what a trie is for: build it once, then each check walks only the typed characters.",
+    "trap": "Stopping at the first match only helps when there is one. Misses, like a typo, scan everything."
+  }
+]

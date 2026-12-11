@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Pattern, Problem, Term } from '../lib/types';
+import type { CodeBlock, Pattern, Problem, ProblemKind, Term } from '../lib/types';
+import { patterns as dsaPatterns } from '../data/tracks/dsa/patterns';
 import { findTerms, makeMatcher, type TermHit } from '../lib/glossary';
 import { chooseRound, type Slot } from '../lib/schedule';
 import { loadAttempts, repeatWeight, saveAttempt, waitingMisses, type Attempt } from '../lib/storage';
@@ -246,7 +247,7 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
 
   // The immersive phone layout: the drill page and the fix-my-misses page.
   const full = setup || !!review;
-  const limit = review ? 0 : setup ? (MODES[mode].timed ? 20 : 0) : seconds;
+  const baseLimit = review ? 0 : setup ? (MODES[mode].timed ? 20 : 0) : seconds;
   const marking = setup && !review && mode === 'focus';
 
   /** The easiest questions whose answer is one of `pats`: difficulty 1, topped up with 2s. */
@@ -331,6 +332,8 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
   }, []);
 
   const round = rounds[idx];
+  // Reading code takes longer than reading a sentence.
+  const limit = baseLimit && round?.problem.code ? Math.max(baseLimit, CODE_SECONDS) : baseLimit;
   const tokens = useMemo(() => (round ? tokenize(round.problem.prompt, round.problem.tells) : []), [round]);
   const hits = useMemo(() => (round ? findTerms(round.problem.prompt, matcher) : []), [round, matcher]);
 
@@ -765,6 +768,7 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
       <div class="drill-head">
         <span class="qhead">
           <span class="mono">Q{idx + 1}<span class="muted">/{rounds.length}</span></span>
+          {p.kind && <span class="fresh kind-chip">{KIND_LABEL[p.kind]}</span>}
           {review && (!mix || answered) && <span class="fresh track-chip">{review[unpack(p.id, track)[0]] ?? unpack(p.id, track)[0]}</span>}
           {round.slot === 'retry'
             ? <span class="fresh retry" title="You missed or peeked at this one last time. It comes back until you get it right.">Missed last time</span>
@@ -813,6 +817,7 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
           <button type="button" class="term-close" aria-label="Close definition" onClick={() => setOpenTerm(null)}>×</button>
         </div>
       )}
+      {p.code && <Code blocks={p.code} revealed={revealed} />}
       {p.constraints && <p class="chip mono">{p.constraints}</p>}
 
       {hidden ? (
@@ -824,9 +829,10 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
           </div>
         </div>
       ) : (
-      <div class="choices">
+      <div class={`choices ${p.labels ? 'labelled' : ''}`}>
         {round.choices.map((slug, i) => {
           const pat = bySlug.get(slug)!;
+          const label = p.labels?.[unpack(slug, track)[1]];
           const state = !answered ? '' : slug === p.answer ? 'right' : slug === picked ? 'wrong' : 'dim';
           return (
             <button type="button" class={`choice ${state}`} style={{ '--h': pat.hue }}
@@ -855,7 +861,7 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
               }}>
               <kbd>{i + 1}</kbd>
               <span class="dot" />
-              {pat.name}
+              {label ? <span class="choice-text">{label}<small>{pat.name}</small></span> : pat.name}
             </button>
           );
         })}
@@ -903,6 +909,7 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
             const [tk, sl] = unpack(ans.slug, track);
             return tk === 'system-design' && hasFlow(sl) && <Flow key={p.id} slug={sl} hue={ans.hue} />;
           })()}
+          {p.uses && <UsesLink slug={p.uses} />}
           <p class="trap"><span class="label">Trap</span>{p.trap}</p>
           {cousins?.[p.answer] && <CousinRow c={cousins[p.answer]} />}
           {mixed && (
@@ -939,6 +946,51 @@ export default function Drill({ track, patterns, problems, glossary = [], count 
         </div>
       )}
     </div>
+  );
+}
+
+// ---- code review questions ----
+const CODE_SECONDS = 75;
+const KIND_LABEL: Record<ProblemKind, string> = {
+  bug: 'Spot the bug',
+  complexity: 'Name the complexity',
+  better: 'Pick the better solution',
+  comment: 'Review comment',
+};
+const DSA = new Map(dsaPatterns.map((p) => [p.slug, p]));
+
+// The code to read. Scrolls sideways on its own so the page never does; after
+// the reveal the lines that matter are highlighted, like tells in a prompt.
+function Code({ blocks, revealed }: { blocks: CodeBlock[]; revealed: boolean }) {
+  return (
+    <div class={`code-set ${blocks.length > 1 ? 'pair' : ''}`}>
+      {blocks.map((b) => {
+        const marks = new Set(revealed ? b.mark ?? [] : []);
+        const lines = b.src.split('\n');
+        return (
+          <figure class="code">
+            {b.label && <figcaption>{b.label}</figcaption>}
+            <pre tabIndex={0} aria-label={b.label ? `Solution ${b.label}` : 'Code'}><code>
+              {lines.map((l, i) => (
+                <span class={`ln ${marks.has(i + 1) ? 'hit' : ''}`}><span class="ln-no" aria-hidden="true">{i + 1}</span>{l || ' '}{'\n'}</span>
+              ))}
+            </code></pre>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+// After the reveal: the DSA pattern this code uses, linked to its card.
+function UsesLink({ slug }: { slug: string }) {
+  const d = DSA.get(slug);
+  if (!d) return null;
+  return (
+    <p class="uses">
+      <span class="label">Uses</span>
+      <a class="pill" style={{ '--h': d.hue }} href={`${BASE}dsa/patterns/#${slug}`}><span class="dot" />{d.name} →</a>
+    </p>
   );
 }
 

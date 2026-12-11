@@ -1,0 +1,423 @@
+[
+  {
+    "id": "stairs-memo-or-not",
+    "kind": "better",
+    "difficulty": 1,
+    "uses": "dp-1d",
+    "prompt": "Both count the ways to climb n stairs taking 1 or 2 steps at a time, and both give the right answers. n can be up to 80. Which would you approve?",
+    "tells": [
+      "1 or 2 steps at a time",
+      "up to 80"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def ways(n):\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)",
+        "mark": [
+          4
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def ways(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b",
+        "mark": [
+          3,
+          4
+        ]
+      }
+    ],
+    "answer": "reuse-subproblems",
+    "decoys": [
+      "clearer-wins",
+      "linear-really",
+      "hidden-space"
+    ],
+    "labels": {
+      "reuse-subproblems": "B: A recomputes the same counts again and again (exponential); B builds each one once, O(n) time and O(1) memory.",
+      "clearer-wins": "A: it reads exactly like the definition, and clearer wins.",
+      "linear-really": "Either: both are O(n).",
+      "hidden-space": "A: B keeps two extra variables, so A uses less memory."
+    },
+    "why": "ways(n - 1) and ways(n - 2) both recompute ways(n - 3) and everything below, so A makes about 240,000 calls for n = 25 and grows roughly 1.6× per step; n = 80 would never finish. B reuses the last two answers.",
+    "trap": "Clearer wins only when the cost is the same. Here it isn’t even close."
+  },
+  {
+    "id": "two-sum-dict-or-loops",
+    "kind": "better",
+    "difficulty": 1,
+    "uses": "prefix-sum",
+    "prompt": "Both return the indexes of two different entries that add up to the target, or None, and both are correct. Lists can hold 100,000 numbers. Which is better?",
+    "tells": [
+      "add up to the target",
+      "100,000 numbers"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def two_sum(nums, target):\n    index_of = {}\n    for j, x in enumerate(nums):\n        if target - x in index_of:\n            return index_of[target - x], j\n        index_of[x] = j\n    return None",
+        "mark": [
+          4,
+          6
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def two_sum(nums, target):\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                return i, j\n    return None",
+        "mark": [
+          2,
+          3
+        ]
+      }
+    ],
+    "answer": "right-structure",
+    "decoys": [
+      "clearer-wins",
+      "stop-early",
+      "hidden-space"
+    ],
+    "labels": {
+      "right-structure": "A: a dict answers “have I seen target - x?” in O(1), so it is O(n) instead of B’s O(n²).",
+      "clearer-wins": "B: no extra data structure, so it’s easier to follow.",
+      "stop-early": "B: it returns the moment it finds a pair, and A doesn’t.",
+      "hidden-space": "B: A’s O(n) dict makes it worse."
+    },
+    "why": "B checks every pair: about 5 billion for 100,000 numbers with no answer. A makes one pass and spends O(n) memory on the dict, which is the right trade at this size.",
+    "trap": "Both return as soon as they find a pair. The difference is the worst case, when no pair exists."
+  },
+  {
+    "id": "queens-prune-or-filter",
+    "kind": "better",
+    "difficulty": 2,
+    "uses": "backtracking",
+    "prompt": "Both count the ways to place n queens on an n×n board so no two attack each other, and both are correct. Which is better?",
+    "tells": [
+      "no two attack each other"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "from itertools import permutations\n\ndef count_queens(n):\n    count = 0\n    for cols in permutations(range(n)):\n        if all(abs(cols[i] - cols[j]) != j - i\n               for i in range(n) for j in range(i + 1, n)):\n            count += 1\n    return count",
+        "mark": [
+          5
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def count_queens(n):\n    cols, d1, d2 = set(), set(), set()\n\n    def place(row):\n        if row == n:\n            return 1\n        total = 0\n        for c in range(n):\n            if c in cols or row + c in d1 or row - c in d2:\n                continue\n            cols.add(c); d1.add(row + c); d2.add(row - c)\n            total += place(row + 1)\n            cols.remove(c); d1.remove(row + c); d2.remove(row - c)\n        return total\n\n    return place(0)",
+        "mark": [
+          9,
+          10
+        ]
+      }
+    ],
+    "answer": "stop-early",
+    "decoys": [
+      "clearer-wins",
+      "sort-cost",
+      "mutates-input"
+    ],
+    "labels": {
+      "stop-early": "B: it abandons a board as soon as two queens clash, instead of building all n! full boards and checking each one.",
+      "clearer-wins": "A: it’s shorter and uses the standard library, so clearer wins.",
+      "sort-cost": "A: permutations come out in sorted order, which B lacks.",
+      "mutates-input": "A: B changes shared sets, which is risky."
+    },
+    "why": "A builds every one of the n! column orders before checking diagonals; at n = 9 that is 362,880 full boards. B prunes a branch the moment it clashes and visits only a few thousand partial boards, so it stays fast for much larger n.",
+    "trap": "B does change sets, but it undoes each change on the way back. That is how backtracking works, not a bug."
+  },
+  {
+    "id": "merge-k-heap-or-scan",
+    "kind": "better",
+    "difficulty": 2,
+    "uses": "heap-top-k",
+    "prompt": "Both merge k sorted lists (N numbers in all) into one sorted list, and both are correct. k can be 10,000. Which is better?",
+    "tells": [
+      "merge k sorted lists",
+      "k can be 10,000"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "import heapq\n\ndef merge_k(lists):\n    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]\n    heapq.heapify(heap)\n    out = []\n    while heap:\n        x, i, j = heapq.heappop(heap)\n        out.append(x)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(heap, (lists[i][j + 1], i, j + 1))\n    return out",
+        "mark": [
+          8,
+          11
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def merge_k(lists):\n    pos = [0] * len(lists)\n    out = []\n    while True:\n        best = None\n        for i, lst in enumerate(lists):\n            if pos[i] < len(lst) and (\n                    best is None or lst[pos[i]] < lists[best][pos[best]]):\n                best = i\n        if best is None:\n            return out\n        out.append(lists[best][pos[best]])\n        pos[best] += 1",
+        "mark": [
+          6
+        ]
+      }
+    ],
+    "answer": "right-structure",
+    "decoys": [
+      "clearer-wins",
+      "linear-really",
+      "sort-cost"
+    ],
+    "labels": {
+      "right-structure": "A: the heap finds the smallest head in O(log k), so A is O(N log k); B scans all k heads for every number, O(N·k).",
+      "clearer-wins": "B: no heap and no tuples, so clearer wins.",
+      "linear-really": "Either: both are O(N), since each number is output once.",
+      "sort-cost": "B: A’s heap is the same as sorting everything, O(N log N)."
+    },
+    "why": "Picking the smallest of k heads is exactly what a min-heap is for. With k = 10,000, B does about 10,000 comparisons per output number; A does about 14.",
+    "trap": "The heap never holds more than k items, so it is O(N log k), better than sorting everything from scratch."
+  },
+  {
+    "id": "grid-paths-cache-or-not",
+    "kind": "better",
+    "difficulty": 2,
+    "uses": "dp-2d",
+    "prompt": "Both count the paths from the top-left to the bottom-right of a grid, moving only right or down and never onto a \"#\" cell. Both are correct. Grids can be 100×100. Which is better?",
+    "tells": [
+      "moving only right or down",
+      "100×100"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "from functools import cache\n\ndef count_paths(grid):\n    rows, cols = len(grid), len(grid[0])\n\n    @cache\n    def go(r, c):\n        if r >= rows or c >= cols or grid[r][c] == '#':\n            return 0\n        if (r, c) == (rows - 1, cols - 1):\n            return 1\n        return go(r + 1, c) + go(r, c + 1)\n\n    return go(0, 0)",
+        "mark": [
+          6
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def count_paths(grid):\n    rows, cols = len(grid), len(grid[0])\n\n    def go(r, c):\n        if r >= rows or c >= cols or grid[r][c] == '#':\n            return 0\n        if (r, c) == (rows - 1, cols - 1):\n            return 1\n        return go(r + 1, c) + go(r, c + 1)\n\n    return go(0, 0)",
+        "mark": [
+          9
+        ]
+      }
+    ],
+    "answer": "reuse-subproblems",
+    "decoys": [
+      "clearer-wins",
+      "hidden-space",
+      "stop-early"
+    ],
+    "labels": {
+      "reuse-subproblems": "A: @cache solves each cell once, O(rows·cols). B re-solves the same cells once per path that reaches them, which is exponential.",
+      "clearer-wins": "B: it’s the same code without a decorator, so it’s clearer.",
+      "hidden-space": "B: A’s cache uses O(rows·cols) memory, which is too much.",
+      "stop-early": "B: it stops as soon as it hits a wall."
+    },
+    "why": "An open 100×100 grid has about 10⁵⁸ paths, and B walks every one. A has only 10,000 distinct (r, c) calls. On an open 12×12 grid B already makes over a million calls.",
+    "trap": "The cache costs O(rows·cols) memory, a fair price. A 100×100 grid also recurses about 200 deep, which is still within Python’s limit."
+  },
+  {
+    "id": "combo-sum-prune",
+    "kind": "better",
+    "difficulty": 2,
+    "uses": "backtracking",
+    "prompt": "Both list every combination of positive candidates (each usable many times) that adds up to the target, and both are correct. Which is better?",
+    "tells": [
+      "every combination",
+      "adds up to the target"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def combos(candidates, target):\n    out = []\n\n    def go(start, left, path):\n        if left == 0:\n            out.append(path[:])\n            return\n        if left < 0:\n            return\n        for i in range(start, len(candidates)):\n            path.append(candidates[i])\n            go(i, left - candidates[i], path)\n            path.pop()\n\n    go(0, target, [])\n    return out",
+        "mark": [
+          8
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def combos(candidates, target):\n    candidates = sorted(candidates)\n    out = []\n\n    def go(start, left, path):\n        if left == 0:\n            out.append(path[:])\n            return\n        for i in range(start, len(candidates)):\n            if candidates[i] > left:\n                break\n            path.append(candidates[i])\n            go(i, left - candidates[i], path)\n            path.pop()\n\n    go(0, target, [])\n    return out",
+        "mark": [
+          10,
+          11
+        ]
+      }
+    ],
+    "answer": "stop-early",
+    "decoys": [
+      "sort-cost",
+      "mutates-input",
+      "clearer-wins"
+    ],
+    "labels": {
+      "stop-early": "B: with sorted candidates, once one is too big every later one is too, so it breaks out of the loop instead of recursing into each and failing.",
+      "sort-cost": "A: B’s extra sort makes it slower.",
+      "mutates-input": "A: B sorts the caller’s list.",
+      "clearer-wins": "A: one base case per condition reads better than a break."
+    },
+    "why": "A only notices overshooting after it has already made the call, and it does that for every larger candidate. B stops trying candidates at the first one that’s too big. On 20 candidates and target 40, A makes about nine times as many calls. The O(n log n) sort is tiny next to the search.",
+    "trap": "sorted() returns a new list, so B doesn’t touch the caller’s list."
+  },
+  {
+    "id": "merge-intervals-clearer",
+    "kind": "better",
+    "difficulty": 1,
+    "uses": "intervals",
+    "prompt": "Both merge overlapping [start, end] intervals given in any order, both are correct, and both are O(n log n). Which would you rather maintain?",
+    "tells": [
+      "both are O(n log n)",
+      "rather maintain"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def merge(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if out and start <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], end)\n        else:\n            out.append([start, end])\n    return out",
+        "mark": [
+          4,
+          5
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def merge(intervals):\n    intervals = sorted(intervals)\n    out = []\n    i = 0\n    while i < len(intervals):\n        start, end = intervals[i]\n        j = i + 1\n        while j < len(intervals) and intervals[j][0] <= end:\n            end = max(end, intervals[j][1])\n            j += 1\n        out.append([start, end])\n        i = j\n    return out",
+        "mark": [
+          5,
+          8,
+          12
+        ]
+      }
+    ],
+    "answer": "clearer-wins",
+    "decoys": [
+      "stop-early",
+      "hidden-quadratic",
+      "sort-cost"
+    ],
+    "labels": {
+      "clearer-wins": "A: same cost, but one loop that only looks at the last merged interval, with no index bookkeeping to get wrong.",
+      "stop-early": "B: its inner loop skips ahead, so it finishes sooner.",
+      "hidden-quadratic": "B: A looks up out[-1] on every step, which is O(n²).",
+      "sort-cost": "B: A sorts inside the loop."
+    },
+    "why": "Both sort once and then make one pass, since B’s i jumps to j. A has fewer moving parts: no i, no j, no nested while. Fewer places for an off-by-one means fewer bugs later.",
+    "trap": "out[-1] is O(1), and sorted() in A’s loop header runs once, not on every iteration."
+  },
+  {
+    "id": "anagram-counter",
+    "kind": "better",
+    "difficulty": 1,
+    "uses": "prefix-sum",
+    "prompt": "Both check whether two words use exactly the same letters the same number of times, both are correct, and both are O(n). Which would you approve?",
+    "tells": [
+      "the same number of times",
+      "both are O(n)"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "from collections import Counter\n\ndef is_anagram(s, t):\n    return Counter(s) == Counter(t)",
+        "mark": [
+          4
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def is_anagram(s, t):\n    if len(s) != len(t):\n        return False\n    counts = {}\n    for ch in s:\n        if ch in counts:\n            counts[ch] += 1\n        else:\n            counts[ch] = 1\n    for ch in t:\n        if ch not in counts or counts[ch] == 0:\n            return False\n        counts[ch] -= 1\n    return True",
+        "mark": [
+          5,
+          10
+        ]
+      }
+    ],
+    "answer": "clearer-wins",
+    "decoys": [
+      "right-structure",
+      "stop-early",
+      "sort-cost"
+    ],
+    "labels": {
+      "clearer-wins": "A: same O(n) cost, and Counter says exactly what is being compared, in one line that’s hard to get wrong.",
+      "right-structure": "B: a hand-built dict is the right structure; Counter is a slower kind of dict.",
+      "stop-early": "B: its length check stops early, so it’s much faster.",
+      "sort-cost": "B: Counter sorts the letters first, so A is O(n log n)."
+    },
+    "why": "Both build letter counts in O(n). B’s length check and early return save only a constant amount, and its twelve lines leave room for mistakes. A reads like the problem statement.",
+    "trap": "Counter is a dict subclass that counts in one pass. It doesn’t sort anything."
+  },
+  {
+    "id": "bisect-or-hand-rolled",
+    "kind": "better",
+    "difficulty": 1,
+    "uses": "binary-search",
+    "prompt": "Both return where to insert x into a sorted list so it stays sorted, before any equal values. Both are correct and O(log n). Which would you approve?",
+    "tells": [
+      "before any equal values",
+      "Both are correct and O(log n)"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def insert_at(nums, x):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+        "mark": [
+          2,
+          5
+        ]
+      },
+      {
+        "label": "B",
+        "src": "from bisect import bisect_left\n\ndef insert_at(nums, x):\n    return bisect_left(nums, x)",
+        "mark": [
+          4
+        ]
+      }
+    ],
+    "answer": "clearer-wins",
+    "decoys": [
+      "right-structure",
+      "linear-really",
+      "approve-it"
+    ],
+    "labels": {
+      "clearer-wins": "B: same result and cost, and the standard library has no boundary details to get wrong or re-check.",
+      "right-structure": "A: a hand-written loop avoids importing a module, which is the right choice.",
+      "linear-really": "A: bisect_left scans the list, so B is O(n).",
+      "approve-it": "A: it already works, so there’s nothing to compare."
+    },
+    "why": "Hand-written binary search is a classic home for off-by-one bugs (< vs <=, len(nums) vs len(nums) - 1). bisect_left is tested, O(log n), and its name says which tie rule it uses.",
+    "trap": "A is correct, so it’s fine as an interview answer. In a codebase, prefer the tested library call."
+  },
+  {
+    "id": "lcs-two-rows",
+    "kind": "better",
+    "difficulty": 2,
+    "uses": "dp-2d",
+    "prompt": "Both return only the length of the longest common subsequence, both are correct, and both take O(m·n) time. The strings can be 20,000 characters long. Which is better?",
+    "tells": [
+      "only the length",
+      "20,000 characters long"
+    ],
+    "code": [
+      {
+        "label": "A",
+        "src": "def lcs_length(a, b):\n    prev = [0] * (len(b) + 1)\n    for i in range(1, len(a) + 1):\n        cur = [0] * (len(b) + 1)\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur\n    return prev[-1]",
+        "mark": [
+          2,
+          4
+        ]
+      },
+      {
+        "label": "B",
+        "src": "def lcs_length(a, b):\n    t = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                t[i][j] = t[i - 1][j - 1] + 1\n            else:\n                t[i][j] = max(t[i - 1][j], t[i][j - 1])\n    return t[-1][-1]",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "hidden-space",
+    "decoys": [
+      "clearer-wins",
+      "linear-really",
+      "reuse-subproblems"
+    ],
+    "labels": {
+      "hidden-space": "A: each row only needs the row above, so it keeps two rows, O(n) memory instead of a 20,000 × 20,000 table of 400 million cells.",
+      "clearer-wins": "B: the full table is clearer, and memory is cheap.",
+      "linear-really": "A: two rows make it O(m + n) time.",
+      "reuse-subproblems": "B: it keeps every subproblem, so it reuses more of them."
+    },
+    "why": "The time is the same, but B stores every cell. At 20,000 × 20,000 that is 400 million entries, many gigabytes in Python. Since only the length is needed, A keeps just the previous row.",
+    "trap": "If you also had to print the subsequence itself, you’d need the full table (or a cleverer method) to trace it back. Here you don’t."
+  }
+]
