@@ -1,0 +1,328 @@
+[
+  {
+    "id": "first-at-least-end",
+    "kind": "bug",
+    "difficulty": 2,
+    "uses": "binary-search",
+    "prompt": "This should return the index of the first value that is at least the target in a sorted list, or len(nums) if every value is smaller.",
+    "tells": [
+      "or len(nums) if every value is smaller"
+    ],
+    "code": [
+      {
+        "src": "def first_at_least(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "off-by-one",
+    "decoys": [
+      "stuck-loop",
+      "wrong-base-case",
+      "mutates-input"
+    ],
+    "labels": {
+      "off-by-one": "hi starts at len(nums) - 1, so it can never return len(nums).",
+      "stuck-loop": "lo = mid + 1 can repeat the same mid forever.",
+      "wrong-base-case": "An empty list returns a wrong index.",
+      "mutates-input": "It reorders nums while searching."
+    },
+    "why": "The answer can be any index from 0 to len(nums), so the search range has to include len(nums). Starting hi at len(nums) - 1 means [1, 3, 5, 7] with target 9 returns 3 instead of 4. Start with hi = len(nums).",
+    "trap": "Most tests pass. The bug only shows when the answer is past the end, so test the edges: smaller than everything, bigger than everything, empty."
+  },
+  {
+    "id": "window-left-never-moves",
+    "kind": "bug",
+    "difficulty": 2,
+    "uses": "sliding-window",
+    "prompt": "All numbers are positive. Return the length of the shortest contiguous run whose sum is at least the target, or 0 if there is none.",
+    "tells": [
+      "shortest contiguous run",
+      "All numbers are positive"
+    ],
+    "code": [
+      {
+        "src": "def shortest_at_least(nums, target):\n    best = float('inf')\n    total = left = 0\n    for right, x in enumerate(nums):\n        total += x\n        while total >= target:\n            best = min(best, right - left + 1)\n            total -= nums[left]\n    return 0 if best == float('inf') else best",
+        "mark": [
+          8
+        ]
+      }
+    ],
+    "answer": "stuck-loop",
+    "decoys": [
+      "off-by-one",
+      "bad-starting-value",
+      "hidden-quadratic"
+    ],
+    "labels": {
+      "stuck-loop": "left never moves, so it keeps subtracting nums[0] instead of shrinking the window.",
+      "off-by-one": "The length should be right - left, not right - left + 1.",
+      "bad-starting-value": "best should start at 0, not infinity.",
+      "hidden-quadratic": "The inner while makes it O(n²), which is the real problem."
+    },
+    "why": "Shrinking the window means dropping nums[left] and then moving left forward. Without left += 1 it subtracts the first number again and again, so for [2, 3, 1, 2, 4, 3] and target 7 it returns 4 instead of 2.",
+    "trap": "The window length right - left + 1 is right, and the inner while is fine: each index leaves the window once, so a correct version is O(n)."
+  },
+  {
+    "id": "islands-never-marked",
+    "kind": "bug",
+    "difficulty": 2,
+    "uses": "dfs",
+    "prompt": "Count the islands in a grid of \"1\" (land) and \"0\" (water), where land cells that touch up, down, left or right form one island.",
+    "tells": [
+      "land cells that touch"
+    ],
+    "code": [
+      {
+        "src": "def count_islands(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n\n    def sink(r, c):\n        if not (0 <= r < rows and 0 <= c < cols):\n            return\n        if grid[r][c] != '1' or (r, c) in seen:\n            return\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            sink(r + dr, c + dc)\n\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and (r, c) not in seen:\n                sink(r, c)\n                count += 1\n    return count",
+        "mark": [
+          8,
+          10
+        ]
+      }
+    ],
+    "answer": "missing-visited",
+    "decoys": [
+      "off-by-one",
+      "wrong-base-case",
+      "mutates-input"
+    ],
+    "labels": {
+      "missing-visited": "Nothing is ever added to seen, so two neighbouring land cells call each other forever.",
+      "off-by-one": "The bounds check should use <= rows and <= cols.",
+      "wrong-base-case": "sink should return a count, not None.",
+      "mutates-input": "It changes grid while counting."
+    },
+    "why": "sink checks seen but never adds (r, c) to it. Any island bigger than one cell bounces between neighbours until Python raises RecursionError. Add seen.add((r, c)) before recursing.",
+    "trap": "A grid of single-cell islands works, so small hand tests can pass. Test an island with two touching cells."
+  },
+  {
+    "id": "coins-no-zero",
+    "kind": "bug",
+    "difficulty": 1,
+    "uses": "dp-1d",
+    "prompt": "Return the fewest coins that add up to the amount, using each coin value as often as you like, or -1 if it can’t be done.",
+    "tells": [
+      "fewest coins"
+    ],
+    "code": [
+      {
+        "src": "def min_coins(coins, amount):\n    best = [float('inf')] * (amount + 1)\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                best[a] = min(best[a], best[a - c] + 1)\n    return best[amount] if best[amount] != float('inf') else -1",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "wrong-base-case",
+    "decoys": [
+      "off-by-one",
+      "bad-starting-value",
+      "exponential-blowup"
+    ],
+    "labels": {
+      "wrong-base-case": "best[0] is never set to 0, so no amount can ever be built.",
+      "off-by-one": "The table needs amount + 2 entries.",
+      "bad-starting-value": "Starting the table at infinity is wrong; it should start at 0.",
+      "exponential-blowup": "Trying every coin for every amount is exponential."
+    },
+    "why": "Every entry is built from best[a - c] + 1, and they all trace back to best[0]. Left at infinity, every amount stays infinity and it returns -1 every time, even for amount 0. Set best[0] = 0.",
+    "trap": "Infinity is the right start for every other entry; it means “not reachable yet”. Only the base case needs a real value."
+  },
+  {
+    "id": "subsets-empty-base",
+    "kind": "bug",
+    "difficulty": 1,
+    "uses": "backtracking",
+    "prompt": "Return every subset of a list of distinct numbers, including the empty subset.",
+    "tells": [
+      "including the empty subset"
+    ],
+    "code": [
+      {
+        "src": "def subsets(nums):\n    if not nums:\n        return []\n    rest = subsets(nums[1:])\n    return rest + [[nums[0]] + s for s in rest]",
+        "mark": [
+          3
+        ]
+      }
+    ],
+    "answer": "wrong-base-case",
+    "decoys": [
+      "mutates-input",
+      "exponential-blowup",
+      "off-by-one"
+    ],
+    "labels": {
+      "wrong-base-case": "An empty list has one subset, the empty one, so it should return [[]]. As written everything comes back empty.",
+      "mutates-input": "nums[1:] changes the caller’s list.",
+      "exponential-blowup": "It is exponential, so it should be rewritten as a DP.",
+      "off-by-one": "nums[1:] skips the first number."
+    },
+    "why": "Each level doubles the subsets of the rest. Doubling an empty list stays empty, so subsets([1, 2]) returns []. Returning [[]] at the bottom gives 2ⁿ subsets.",
+    "trap": "The output itself has 2ⁿ subsets, so exponential time is expected here, not a bug."
+  },
+  {
+    "id": "perms-shared-path",
+    "kind": "bug",
+    "difficulty": 2,
+    "uses": "backtracking",
+    "prompt": "Return all orderings of a list of distinct numbers, each ordering as its own list.",
+    "tells": [
+      "each ordering as its own list"
+    ],
+    "code": [
+      {
+        "src": "def permutations(nums):\n    out, path = [], []\n    used = [False] * len(nums)\n\n    def go():\n        if len(path) == len(nums):\n            out.append(path)\n            return\n        for i, x in enumerate(nums):\n            if not used[i]:\n                used[i] = True\n                path.append(x)\n                go()\n                path.pop()\n                used[i] = False\n\n    go()\n    return out",
+        "mark": [
+          7
+        ]
+      }
+    ],
+    "answer": "mutates-input",
+    "decoys": [
+      "missing-visited",
+      "wrong-base-case",
+      "hidden-space"
+    ],
+    "labels": {
+      "mutates-input": "It appends the shared path list itself, which later pops back to empty, so every result is the same empty list.",
+      "missing-visited": "Without a visited set, numbers get reused.",
+      "wrong-base-case": "It should stop at len(path) == len(nums) - 1.",
+      "hidden-space": "Keeping out in memory is the real problem."
+    },
+    "why": "out.append(path) stores a reference, not a copy. Backtracking keeps changing that one list, so at the end out holds n! references to the same empty list. Append path[:] (or list(path)) instead.",
+    "trap": "used[] already plays the role of a visited set, so numbers aren’t reused. The bug is aliasing: one mutable list shared by every result."
+  },
+  {
+    "id": "k-largest-heapify-input",
+    "kind": "bug",
+    "difficulty": 2,
+    "uses": "heap-top-k",
+    "prompt": "Return the k largest numbers, biggest first. Callers keep using their list afterwards.",
+    "tells": [
+      "Callers keep using their list afterwards"
+    ],
+    "code": [
+      {
+        "src": "import heapq\n\ndef k_largest(nums, k):\n    heapq.heapify(nums)\n    while len(nums) > k:\n        heapq.heappop(nums)\n    return sorted(nums, reverse=True)",
+        "mark": [
+          4,
+          6
+        ]
+      }
+    ],
+    "answer": "mutates-input",
+    "decoys": [
+      "sort-cost",
+      "off-by-one",
+      "right-structure"
+    ],
+    "labels": {
+      "mutates-input": "heapify and heappop work on the caller’s list, so after the call it is reordered and shrunk to k items.",
+      "sort-cost": "Sorting at the end makes it O(n log n), so it’s wrong.",
+      "off-by-one": "len(nums) > k keeps k + 1 items.",
+      "right-structure": "A heap is the wrong structure; use a sorted list."
+    },
+    "why": "The returned answer is right, but heapq works in place: the caller’s list loses all but k numbers. Work on a copy (heap = list(nums)) or use heapq.nlargest(k, nums).",
+    "trap": "The return value passes every test. Only a test that checks the input afterwards catches it."
+  },
+  {
+    "id": "kadane-zero-start",
+    "kind": "bug",
+    "difficulty": 1,
+    "uses": "dp-1d",
+    "prompt": "Return the largest sum of a non-empty contiguous run of numbers. The numbers can be negative.",
+    "tells": [
+      "non-empty",
+      "can be negative"
+    ],
+    "code": [
+      {
+        "src": "def max_subarray(nums):\n    best = cur = 0\n    for x in nums:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+        "mark": [
+          2
+        ]
+      }
+    ],
+    "answer": "bad-starting-value",
+    "decoys": [
+      "wrong-base-case",
+      "off-by-one",
+      "stuck-loop"
+    ],
+    "labels": {
+      "bad-starting-value": "best starts at 0, so when every number is negative it returns 0, a sum no run has.",
+      "wrong-base-case": "An empty list should raise an error.",
+      "off-by-one": "The loop skips the last number.",
+      "stuck-loop": "cur never resets, so it keeps growing."
+    },
+    "why": "For [-3, -1, -2] the answer is -1, but best never drops below its starting 0. Start best (and cur) at nums[0] and loop from the second number, or start best at float('-inf').",
+    "trap": "max(x, cur + x) already resets cur when the run so far hurts. Only the starting value of best is wrong."
+  },
+  {
+    "id": "prefix-range-inclusive",
+    "kind": "bug",
+    "difficulty": 1,
+    "uses": "prefix-sum",
+    "prompt": "After one setup pass, answer many queries for the sum of nums[i] through nums[j], both ends included.",
+    "tells": [
+      "both ends included",
+      "many queries"
+    ],
+    "code": [
+      {
+        "src": "def make_range_sum(nums):\n    prefix = [0]\n    for x in nums:\n        prefix.append(prefix[-1] + x)\n\n    def range_sum(i, j):\n        return prefix[j] - prefix[i]\n\n    return range_sum",
+        "mark": [
+          7
+        ]
+      }
+    ],
+    "answer": "off-by-one",
+    "decoys": [
+      "hidden-quadratic",
+      "bad-starting-value",
+      "mutates-input"
+    ],
+    "labels": {
+      "off-by-one": "prefix[k] is the sum of the first k numbers, so it should be prefix[j + 1] - prefix[i]; as written nums[j] is left out.",
+      "hidden-quadratic": "Building prefix is O(n²) because of append.",
+      "bad-starting-value": "prefix should start empty, not with 0.",
+      "mutates-input": "It changes nums while building prefix."
+    },
+    "why": "With prefix starting at 0, prefix[k] covers nums[0..k-1]. The sum of nums[i..j] is prefix[j + 1] - prefix[i]. The code drops nums[j], so range_sum(0, 0) is always 0.",
+    "trap": "The leading 0 is right: it is what makes ranges that start at index 0 work."
+  },
+  {
+    "id": "closest-gap-zero-start",
+    "kind": "bug",
+    "difficulty": 1,
+    "uses": "two-pointers",
+    "prompt": "Given two sorted lists, return the smallest absolute difference between a number from the first and a number from the second.",
+    "tells": [
+      "two sorted lists",
+      "smallest absolute difference"
+    ],
+    "code": [
+      {
+        "src": "def smallest_gap(a, b):\n    i = j = 0\n    best = 0\n    while i < len(a) and j < len(b):\n        best = min(best, abs(a[i] - b[j]))\n        if a[i] < b[j]:\n            i += 1\n        else:\n            j += 1\n    return best",
+        "mark": [
+          3
+        ]
+      }
+    ],
+    "answer": "bad-starting-value",
+    "decoys": [
+      "stuck-loop",
+      "off-by-one",
+      "sort-cost"
+    ],
+    "labels": {
+      "bad-starting-value": "best starts at 0, and min() can never go above it, so it always returns 0.",
+      "stuck-loop": "When a[i] == b[j] neither pointer moves.",
+      "off-by-one": "The loop stops one pair early; it should use <=.",
+      "sort-cost": "The lists need sorting first, which is missing."
+    },
+    "why": "A running minimum has to start at a value that can’t win, like float('inf') or abs(a[0] - b[0]). Starting at 0 means every real gap loses to it.",
+    "trap": "When a[i] == b[j], the else branch moves j, so the loop always progresses."
+  }
+]

@@ -9,7 +9,7 @@ export interface Area {
 }
 
 export const AREAS: Area[] = [
-  { id: 'coding', name: 'Coding', tracks: ['dsa', 'dsa-basics', 'debugging', 'debugging-basics', 'engineering-judgment', 'dev-workflow-basics'] },
+  { id: 'coding', name: 'Coding', tracks: ['dsa', 'code-review', 'dsa-basics', 'debugging', 'debugging-basics', 'engineering-judgment', 'dev-workflow-basics'] },
   { id: 'web', name: 'Web', tracks: ['system-design', 'web-basics', 'backend', 'frontend', 'web-page-basics'] },
   { id: 'systems', name: 'Systems', tracks: ['cloud-devops', 'security', 'databases'] },
   { id: 'ai', name: 'AI', tracks: ['ai-engineering', 'llm-basics', 'context-engineering', 'ai-agents', 'ai-901', 'ml-basics'] },

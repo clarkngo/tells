@@ -55,6 +55,8 @@ import { patterns as lsbPatterns } from '../data/tracks/listening-basics/pattern
 import { glossary as lsbGlossary } from '../data/tracks/listening-basics/glossary';
 import { patterns as plbPatterns } from '../data/tracks/play-basics/patterns';
 import { glossary as plbGlossary } from '../data/tracks/play-basics/glossary';
+import { patterns as crPatterns } from '../data/tracks/code-review/patterns';
+import { glossary as crGlossary } from '../data/tracks/code-review/glossary';
 import { patterns as ppPatterns } from '../data/tracks/player-psychology/patterns';
 import { glossary as ppGlossary } from '../data/tracks/player-psychology/glossary';
 import { patterns as secPatterns } from '../data/tracks/security/patterns';
@@ -79,6 +81,14 @@ const problemSchema = z.object({
   trap: z.string(),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   leetcode: z.string().url().optional(),
+  kind: z.enum(['bug', 'complexity', 'better', 'comment']).optional(),
+  code: z.array(z.object({
+    label: z.string().optional(),
+    src: z.string().min(1),
+    mark: z.array(z.number().int().positive()).optional(),
+  })).min(1).max(2).optional(),
+  labels: z.record(z.string(), z.string().min(1)).optional(),
+  uses: z.string().optional(),
 });
 
 function loadProblems(files: Record<string, unknown>): Problem[] {
@@ -99,9 +109,36 @@ function check(slug: string, patterns: Pattern[], problems: Problem[]) {
     for (const d of p.decoys) if (!live.has(d)) errors.push(`${where} decoy "${d}" is not a live pattern`);
     if (new Set([p.answer, ...p.decoys]).size !== 4) errors.push(`${where} answer and decoys must be 4 distinct patterns`);
     for (const t of p.tells) if (!p.prompt.includes(t)) errors.push(`${where} tell "${t}" not found in prompt`);
+    checkCode(where, p, errors);
   }
   if (errors.length) throw new Error(`Problem bank errors:\n${errors.join('\n')}`);
 }
+
+// Code review questions: the code, highlighted lines, choice labels and the
+// DSA pattern they link to must all line up.
+function checkCode(where: string, p: Problem, errors: string[]) {
+  const choices = [p.answer, ...p.decoys];
+  if (p.kind && !p.code) errors.push(`${where} kind "${p.kind}" needs code`);
+  if (p.code) {
+    if (!p.kind) errors.push(`${where} code needs a kind`);
+    const want = p.kind === 'better' ? 2 : 1;
+    if (p.kind && p.code.length !== want) errors.push(`${where} kind "${p.kind}" needs ${want} code block${want > 1 ? 's' : ''}`);
+    p.code.forEach((b, i) => {
+      const n = b.src.split('\n').length;
+      for (const m of b.mark ?? []) if (m > n) errors.push(`${where} code block ${i + 1} marks line ${m}, but has only ${n} lines`);
+      if (b.src.includes('\t')) errors.push(`${where} code block ${i + 1} uses tabs; use spaces`);
+    });
+    if (!p.code.some((b) => b.mark?.length)) errors.push(`${where} code marks no lines to highlight`);
+  }
+  if (p.labels) {
+    const keys = Object.keys(p.labels);
+    if (keys.length !== 4 || !choices.every((c) => keys.includes(c))) errors.push(`${where} labels must cover exactly the answer and 3 decoys`);
+    if (new Set(Object.values(p.labels).map((l) => l.trim().toLowerCase())).size !== keys.length) errors.push(`${where} labels must be distinct`);
+  }
+  if (p.uses && !dsaLive.has(p.uses)) errors.push(`${where} uses "${p.uses}", which is not a live DSA pattern`);
+}
+
+const dsaLive = new Set(dsaPatterns.filter((p) => p.live).map((p) => p.slug));
 
 function checkGlossary(slug: string, glossary: Term[]) {
   const keys = new Set<string>();
@@ -375,6 +412,14 @@ export const playBasics = makeTrack(
   plbGlossary,
 );
 
+export const codeReview = makeTrack(
+  { slug: 'code-review', name: 'Code review', short: 'Code review',
+    tagline: 'Read a solution to a coding problem and judge it like a senior reviewer: spot the bug, name the cost, pick the better version, leave the right comment.' },
+  crPatterns,
+  import.meta.glob('../data/tracks/code-review/problems/*.json', { eager: true, import: 'default' }),
+  crGlossary,
+);
+
 export const playerPsychology = makeTrack(
   { slug: 'player-psychology', name: 'Player psychology', short: 'Player psych',
     tagline: 'Read what players do, or what a game does to them, and name the psychology: motivation, rewards, biases, social behavior and wellbeing.' },
@@ -424,7 +469,7 @@ export const negotiation = makeTrack(
 );
 
 export const tracks: Track[] = [
-  dsa, systemDesign, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
+  dsa, codeReview, systemDesign, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
   dataScience, garch, ai901, disc, gameDesign, playerPsychology, engineeringJudgment, hardConversations, sociomateriality, debugging, firstPrinciples,
   security, databases, cloudDevops, productThinking, negotiation,
   dsaBasics, statsBasics, mlBasics, devWorkflowBasics, techOrgBasics,
