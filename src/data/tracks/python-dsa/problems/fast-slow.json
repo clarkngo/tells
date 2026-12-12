@@ -1,0 +1,87 @@
+[
+ {
+  "id": "cycle-list",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "fast-slow",
+  "prompt": "Given the head of a linked list, return whether following next pointers ever loops back.",
+  "tells": [
+   "ever loops back"
+  ],
+  "code": [
+   {
+    "src": "def has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False",
+    "mark": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "answer": "fast-slow",
+  "decoys": [
+   "two-pointers",
+   "dfs",
+   "union-find"
+  ],
+  "why": "One pointer moves one step, the other two. If there is a loop, the fast one eventually lands on the slow one.",
+  "trap": "Two pointers, but at different speeds along the same path: that is fast/slow."
+ },
+ {
+  "id": "middle-node",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "fast-slow",
+  "prompt": "Return the middle node of a linked list in one pass.",
+  "tells": [
+   "middle node",
+   "in one pass"
+  ],
+  "code": [
+   {
+    "src": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
+    "mark": [
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "fast-slow",
+  "decoys": [
+   "two-pointers",
+   "binary-search",
+   "prefix-sum"
+  ],
+  "why": "When the fast pointer (two steps) reaches the end, the slow one (one step) is halfway.",
+  "trap": "It looks like binary search because of \"middle\", but there is no random access in a linked list."
+ },
+ {
+  "id": "happy-number",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "fast-slow",
+  "prompt": "Repeatedly replace a number by the sum of the squares of its digits. Return whether it reaches 1 or gets stuck repeating.",
+  "tells": [
+   "gets stuck repeating"
+  ],
+  "code": [
+   {
+    "src": "def step(n):\n    return sum(int(d) ** 2 for d in str(n))\n\ndef is_happy(n):\n    slow, fast = n, step(n)\n    while fast != 1 and slow != fast:\n        slow = step(slow)\n        fast = step(step(fast))\n    return fast == 1",
+    "mark": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "fast-slow",
+  "decoys": [
+   "dfs",
+   "dp-1d",
+   "backtracking"
+  ],
+  "why": "The numbers form an implicit linked list. Run a slow and a fast walker; they meet in any cycle, and the cycle contains 1 only for happy numbers.",
+  "trap": "A seen-set also works, but this code uses no memory: the meeting of two speeds detects the cycle."
+ }
+]

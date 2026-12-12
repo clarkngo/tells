@@ -1,0 +1,99 @@
+[
+ {
+  "id": "seal-in",
+  "difficulty": 1,
+  "prompt": "A conveyor starts when the operator presses Start, keeps running after the button is released, and stops on Stop. The logic holds itself on.",
+  "tells": [
+   "keeps running after the button is released"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "scada-hmi",
+   "control-loop",
+   "field-devices"
+  ],
+  "why": "A seal-in (latching) rung uses the motor output to keep itself energised until Stop breaks the circuit. That is PLC logic.",
+  "trap": "The button is on an HMI or panel, but the behaviour comes from the PLC program."
+ },
+ {
+  "id": "scan-time",
+  "difficulty": 2,
+  "prompt": "A very short pulse from a fast sensor is sometimes missed because the controller only reads its inputs once every 20 ms.",
+  "tells": [
+   "only reads its inputs once every 20 ms"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "field-devices",
+   "field-protocols",
+   "historian"
+  ],
+  "why": "A PLC samples inputs once per scan. Pulses shorter than the scan can be missed; use a high-speed counter or interrupt input.",
+  "trap": "The sensor works fine; the timing of the scan is the issue."
+ },
+ {
+  "id": "interlock",
+  "difficulty": 2,
+  "prompt": "The program refuses to open the outlet valve while the mixer motor is still running.",
+  "tells": [
+   "refuses to open the outlet valve while"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "safety-system",
+   "scada-hmi",
+   "alarm-management"
+  ],
+  "why": "A process interlock in the PLC blocks an action while another condition holds.",
+  "trap": "A safety instrumented system is separate and independent; this is normal control logic."
+ },
+ {
+  "id": "sequence",
+  "difficulty": 2,
+  "prompt": "A batch runs fill, heat, hold for 10 minutes, then drain, each step starting only when the previous one is done.",
+  "tells": [
+   "each step starting only when the previous one is done"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "control-loop",
+   "historian",
+   "scada-hmi"
+  ],
+  "why": "Step sequences (often written as sequential function charts) run in the PLC.",
+  "trap": "The heating step uses a control loop, but the ordering of steps is PLC logic."
+ },
+ {
+  "id": "outputs-at-end",
+  "difficulty": 3,
+  "prompt": "An engineer is puzzled: two rungs write the same output, and only the last one seems to matter.",
+  "tells": [
+   "two rungs write the same output",
+   "only the last one seems to matter"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "field-protocols",
+   "scada-hmi",
+   "field-devices"
+  ],
+  "why": "Outputs are written at the end of the scan, so the last rung to write a coil wins. Duplicate coils are a classic PLC bug.",
+  "trap": "Nothing is wrong with the wiring; it is the order of execution."
+ },
+ {
+  "id": "watchdog",
+  "difficulty": 3,
+  "prompt": "A program change adds a long loop, and the controller faults and stops because one scan took longer than its limit.",
+  "tells": [
+   "one scan took longer than its limit"
+  ],
+  "answer": "plc-logic",
+  "decoys": [
+   "alarm-management",
+   "safety-system",
+   "historian"
+  ],
+  "why": "The PLC watchdog faults the controller if a scan runs too long, so outputs never freeze in an unknown state.",
+  "trap": "It stops the process, but it is the controller protecting itself, not the safety system."
+ }
+]

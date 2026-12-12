@@ -1,0 +1,84 @@
+[
+ {
+  "id": "climb-stairs",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "dp-1d",
+  "prompt": "You can climb 1 or 2 steps at a time. How many ways are there to reach step n?",
+  "tells": [
+   "How many ways"
+  ],
+  "code": [
+   {
+    "src": "def ways(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b",
+    "mark": [
+     2,
+     4
+    ]
+   }
+  ],
+  "answer": "dp-1d",
+  "decoys": [
+   "backtracking",
+   "greedy",
+   "dp-2d"
+  ],
+  "why": "Ways to reach step i are the ways to reach i−1 plus the ways to reach i−2.",
+  "trap": "Backtracking would list every way, exponentially many; DP only counts them."
+ },
+ {
+  "id": "house-robber",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "dp-1d",
+  "prompt": "Houses in a row hold money. You cannot take from two neighbours. What is the most you can take?",
+  "tells": [
+   "cannot take from two neighbours"
+  ],
+  "code": [
+   {
+    "src": "def rob(money):\n    skip, take = 0, 0\n    for m in money:\n        skip, take = max(skip, take), skip + m\n    return max(skip, take)",
+    "mark": [
+     2,
+     4
+    ]
+   }
+  ],
+  "answer": "dp-1d",
+  "decoys": [
+   "greedy",
+   "backtracking",
+   "knapsack"
+  ],
+  "why": "Best up to house i is the better of skipping it or taking it plus the best up to i−2.",
+  "trap": "Greedily taking the biggest houses fails; neighbours interact."
+ },
+ {
+  "id": "longest-increasing",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "dp-1d",
+  "prompt": "Find the length of the longest subsequence of a list whose values strictly increase.",
+  "tells": [
+   "longest subsequence",
+   "strictly increase"
+  ],
+  "code": [
+   {
+    "src": "def lis(nums):\n    best = [1] * len(nums)\n    for i in range(len(nums)):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                best[i] = max(best[i], best[j] + 1)\n    return max(best, default=0)",
+    "mark": [
+     2,
+     6
+    ]
+   }
+  ],
+  "answer": "dp-1d",
+  "decoys": [
+   "sliding-window",
+   "monotonic-stack",
+   "greedy"
+  ],
+  "why": "For each position, the best sequence ending there extends the best earlier one with a smaller value.",
+  "trap": "Subsequence, not contiguous, so a sliding window does not apply."
+ }
+]

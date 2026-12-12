@@ -1,0 +1,98 @@
+[
+ {
+  "id": "unknown-device",
+  "difficulty": 1,
+  "prompt": "A network monitor shows a device talking to the PLCs that nobody recognises.",
+  "tells": [
+   "nobody recognises"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "no-auth-protocol",
+   "remote-access",
+   "ot-segmentation"
+  ],
+  "why": "An unknown device is either a gap in the inventory or an intruder. Find out which.",
+  "trap": "It may be remote access, but first you need to know what it is."
+ },
+ {
+  "id": "scan-crash",
+  "difficulty": 2,
+  "prompt": "An IT vulnerability scan of the plant network made two old controllers stop responding.",
+  "tells": [
+   "made two old controllers stop responding"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "patch-uptime",
+   "no-auth-protocol",
+   "ot-segmentation"
+  ],
+  "why": "Active scans can crash fragile devices. Build the inventory with passive monitoring or careful, vendor-approved queries.",
+  "trap": "It looks like a patch problem, but the lesson is how to discover assets."
+ },
+ {
+  "id": "passive-list",
+  "difficulty": 2,
+  "prompt": "A sensor on a mirror port listens to traffic for a month and produces a list of devices, firmware versions and who talks to whom.",
+  "tells": [
+   "listens to traffic for a month"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "ot-segmentation",
+   "no-auth-protocol",
+   "patch-uptime"
+  ],
+  "why": "Passive discovery builds an asset and communication inventory without touching devices.",
+  "trap": "The communication map helps design zones later, but this step is inventory."
+ },
+ {
+  "id": "advisory-match",
+  "difficulty": 2,
+  "prompt": "A new advisory names a firmware version, and the team cannot tell whether any of their controllers run it.",
+  "tells": [
+   "cannot tell whether any of their controllers run it"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "patch-uptime",
+   "remote-access",
+   "sis-attack"
+  ],
+  "why": "Without an inventory that includes versions, you cannot act on advisories.",
+  "trap": "Patching comes next, but the gap is knowing what you have."
+ },
+ {
+  "id": "baseline",
+  "difficulty": 3,
+  "prompt": "Because control traffic is so regular, the team records the normal set of connections and alerts on anything new.",
+  "tells": [
+   "records the normal set of connections"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "no-auth-protocol",
+   "ot-segmentation",
+   "removable-media"
+  ],
+  "why": "A communication baseline from the inventory makes anomalies stand out.",
+  "trap": "It catches unauthenticated writes too, but the method is knowing the normal assets and flows."
+ },
+ {
+  "id": "spreadsheet-stale",
+  "difficulty": 1,
+  "prompt": "The plant’s device list is a spreadsheet last updated three years ago.",
+  "tells": [
+   "last updated three years ago"
+  ],
+  "answer": "ot-asset-inventory",
+  "decoys": [
+   "patch-uptime",
+   "ot-segmentation",
+   "it-spillover"
+  ],
+  "why": "A stale inventory is nearly as bad as none. Keep it current from monitoring and change records.",
+  "trap": "It is a records problem with security consequences."
+ }
+]

@@ -1,0 +1,88 @@
+[
+ {
+  "id": "pair-sum-sorted",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "two-pointers",
+  "prompt": "Given a sorted list and a target, return whether two different numbers add up to the target.",
+  "tells": [
+   "sorted list",
+   "two different numbers"
+  ],
+  "code": [
+   {
+    "src": "def has_pair(nums, target):\n    i, j = 0, len(nums) - 1\n    while i < j:\n        s = nums[i] + nums[j]\n        if s == target:\n            return True\n        if s < target:\n            i += 1\n        else:\n            j -= 1\n    return False",
+    "mark": [
+     2,
+     8,
+     10
+    ]
+   }
+  ],
+  "answer": "two-pointers",
+  "decoys": [
+   "sliding-window",
+   "binary-search",
+   "prefix-sum"
+  ],
+  "why": "One index starts at each end. If the sum is too small, move the left one up; too big, move the right one down. Sorted order makes each move safe.",
+  "trap": "Two indices also appear in sliding window, but there the window grows and shrinks from one side; here they close in from both ends."
+ },
+ {
+  "id": "palindrome",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "two-pointers",
+  "prompt": "Check whether a string reads the same forwards and backwards.",
+  "tells": [
+   "reads the same forwards and backwards"
+  ],
+  "code": [
+   {
+    "src": "def is_palindrome(s):\n    lo, hi = 0, len(s) - 1\n    while lo < hi:\n        if s[lo] != s[hi]:\n            return False\n        lo, hi = lo + 1, hi - 1\n    return True",
+    "mark": [
+     2,
+     4,
+     6
+    ]
+   }
+  ],
+  "answer": "two-pointers",
+  "decoys": [
+   "fast-slow",
+   "sliding-window",
+   "dp-1d"
+  ],
+  "why": "Compare the outer characters and step both indices inward until they meet.",
+  "trap": "No window and no speed difference: just two ends moving toward each other."
+ },
+ {
+  "id": "dedupe-in-place",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "two-pointers",
+  "prompt": "Remove duplicates from a sorted list in place and return how many unique values remain at the front.",
+  "tells": [
+   "in place",
+   "unique values remain at the front"
+  ],
+  "code": [
+   {
+    "src": "def dedupe(nums):\n    w = 0\n    for r in range(len(nums)):\n        if r == 0 or nums[r] != nums[r - 1]:\n            nums[w] = nums[r]\n            w += 1\n    return w",
+    "mark": [
+     2,
+     3,
+     5
+    ]
+   }
+  ],
+  "answer": "two-pointers",
+  "decoys": [
+   "sliding-window",
+   "fast-slow",
+   "greedy"
+  ],
+  "why": "A slow write index and a fast read index move the same way: the reader scans, the writer only advances when it sees a new value.",
+  "trap": "Read/write pointers moving the same direction are still two pointers. Fast/slow pointers usually means cycle detection on a linked structure."
+ }
+]

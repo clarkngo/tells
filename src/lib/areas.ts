@@ -9,9 +9,10 @@ export interface Area {
 }
 
 export const AREAS: Area[] = [
-  { id: 'coding', name: 'Coding', tracks: ['dsa', 'code-review', 'dsa-basics', 'debugging', 'debugging-basics', 'engineering-judgment', 'dev-workflow-basics'] },
-  { id: 'web', name: 'Web', tracks: ['system-design', 'web-basics', 'backend', 'frontend', 'web-page-basics'] },
-  { id: 'systems', name: 'Systems', tracks: ['cloud-devops', 'security', 'databases'] },
+  { id: 'coding', name: 'Coding', tracks: ['dsa', 'code-review', 'python-dsa', 'dsa-basics', 'debugging', 'debugging-basics', 'engineering-judgment', 'dev-workflow-basics'] },
+  { id: 'web', name: 'Web', tracks: ['system-design', 'outages', 'web-basics', 'backend', 'frontend', 'web-page-basics'] },
+  { id: 'systems', name: 'Systems', tracks: ['cloud-devops', 'security', 'databases', 'quantum'] },
+  { id: 'industry', name: 'Industry', tracks: ['ot', 'ot-security', 'maritime'] },
   { id: 'ai', name: 'AI', tracks: ['ai-engineering', 'llm-basics', 'context-engineering', 'ai-agents', 'ai-901', 'ml-basics'] },
   { id: 'data', name: 'Data', tracks: ['data-science', 'stats-basics', 'garch', 'time-series-basics'] },
   { id: 'thinking', name: 'Thinking', tracks: ['first-principles', 'thinking-basics', 'spec-driven', 'requirements-basics', 'product-thinking'] },

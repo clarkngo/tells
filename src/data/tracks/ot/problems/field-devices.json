@@ -1,0 +1,99 @@
+[
+ {
+  "id": "zero-ma",
+  "difficulty": 1,
+  "prompt": "A pressure reading suddenly drops to below the bottom of its range, and the input shows about 0 mA.",
+  "tells": [
+   "about 0 mA"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "control-loop",
+   "field-protocols",
+   "alarm-management"
+  ],
+  "why": "In a 4–20 mA loop, 0 mA means a broken wire or failed transmitter, not zero pressure. That is why the range starts at 4.",
+  "trap": "An alarm will fire, but the cause is the field signal."
+ },
+ {
+  "id": "drift",
+  "difficulty": 2,
+  "prompt": "A flow transmitter reads 5% high compared with a test meter, and the error has grown slowly over a year.",
+  "tells": [
+   "grown slowly over a year"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "control-loop",
+   "historian",
+   "scada-hmi"
+  ],
+  "why": "Calibration drift. Field instruments need periodic calibration against a reference.",
+  "trap": "The historian shows the trend, but the fault is in the instrument."
+ },
+ {
+  "id": "sticky-valve",
+  "difficulty": 3,
+  "prompt": "The controller output moves smoothly, but the valve only moves in jumps after the signal changes by a few percent.",
+  "tells": [
+   "only moves in jumps"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "control-loop",
+   "plc-logic",
+   "field-protocols"
+  ],
+  "why": "Valve stiction: friction holds the stem until force builds, then it jumps. It causes cycling that tuning cannot fix.",
+  "trap": "It looks like a tuning problem, but the actuator is the cause."
+ },
+ {
+  "id": "fail-position",
+  "difficulty": 2,
+  "prompt": "If the air supply is lost, the cooling water valve springs fully open.",
+  "tells": [
+   "springs fully open"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "safety-system",
+   "control-loop",
+   "plc-logic"
+  ],
+  "why": "Actuators are chosen to fail open or fail closed, whichever is safer for the process.",
+  "trap": "It supports safety, but it is a property of the actuator, not the SIS."
+ },
+ {
+  "id": "wrong-range",
+  "difficulty": 2,
+  "prompt": "A level transmitter is set for 0–5 m, but the control system scales the signal as 0–10 m.",
+  "tells": [
+   "set for 0–5 m",
+   "scales the signal as 0–10 m"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "control-loop",
+   "historian",
+   "field-protocols"
+  ],
+  "why": "Range mismatches between the transmitter and the control system give wrong readings across the whole span.",
+  "trap": "It shows up in data, but it is a field device configuration error."
+ },
+ {
+  "id": "hart",
+  "difficulty": 3,
+  "prompt": "A technician reads diagnostics from a transmitter over the same two wires that carry its 4–20 mA signal.",
+  "tells": [
+   "over the same two wires"
+  ],
+  "answer": "field-devices",
+  "decoys": [
+   "field-protocols",
+   "scada-hmi",
+   "historian"
+  ],
+  "why": "HART adds digital data on top of the analogue 4–20 mA signal, so devices can report diagnostics.",
+  "trap": "HART is a protocol, but the question is about the field instrument and its wiring."
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "hadamard",
+  "difficulty": 1,
+  "prompt": "A qubit starts in |0⟩. After one Hadamard gate, it has equal amplitudes for 0 and 1.",
+  "tells": [
+   "equal amplitudes for 0 and 1"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "qubit-entanglement",
+   "measurement",
+   "interference"
+  ],
+  "why": "The Hadamard gate creates an equal superposition. Measuring now gives 0 or 1 with 50% each.",
+  "trap": "Measurement is what happens next; the state described is superposition."
+ },
+ {
+  "id": "two-to-the-n",
+  "difficulty": 2,
+  "prompt": "Describing 50 qubits exactly needs about a million billion complex numbers.",
+  "tells": [
+   "about a million billion complex numbers"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "qubit-entanglement",
+   "decoherence",
+   "grover-search"
+  ],
+  "why": "n qubits have 2^n amplitudes; 2^50 is about 10^15. That is why classical simulation gets hard fast.",
+  "trap": "Entanglement is why you cannot split them up, but the count comes from superposition over 2^n states."
+ },
+ {
+  "id": "not-parallel",
+  "difficulty": 2,
+  "prompt": "A blog says a quantum computer \"tries every answer at once and gives you the best one\". What does it miss?",
+  "tells": [
+   "tries every answer at once"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "interference",
+   "measurement",
+   "grover-search"
+  ],
+  "why": "Superposition holds many amplitudes, but you can only read one result. Speedups need interference to make the right answer likely.",
+  "trap": "The fix involves interference and measurement, but the misunderstood idea is superposition."
+ },
+ {
+  "id": "not-50-50-mix",
+  "difficulty": 3,
+  "prompt": "A qubit in (|0⟩ + |1⟩)/√2 gives 0 every time after a second Hadamard, but a coin flip that is 0 or 1 would not.",
+  "tells": [
+   "gives 0 every time after a second Hadamard"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "measurement",
+   "decoherence",
+   "error-correction"
+  ],
+  "why": "A superposition is not hidden ignorance. It has phase, and a second Hadamard returns it to |0⟩ exactly.",
+  "trap": "Interference makes it happen, but the point is that superposition differs from a random mixture."
+ },
+ {
+  "id": "bloch",
+  "difficulty": 2,
+  "prompt": "A diagram shows a single qubit as a point on a sphere, with 0 at the top and 1 at the bottom.",
+  "tells": [
+   "a point on a sphere"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "qubit-entanglement",
+   "measurement",
+   "decoherence"
+  ],
+  "why": "The Bloch sphere pictures every single-qubit state, including superpositions with different phases around the equator.",
+  "trap": "Entangled states cannot be drawn this way; this is one qubit."
+ },
+ {
+  "id": "holevo",
+  "difficulty": 3,
+  "prompt": "Even with 100 qubits in superposition, you can get at most 100 classical bits out of them.",
+  "tells": [
+   "at most 100 classical bits"
+  ],
+  "answer": "superposition",
+  "decoys": [
+   "measurement",
+   "qubit-entanglement",
+   "grover-search"
+  ],
+  "why": "Holevo’s bound: superposition does not let you store and read back more than n bits from n qubits.",
+  "trap": "Measurement is the reading step, but the limit is about what superposition can deliver."
+ }
+]

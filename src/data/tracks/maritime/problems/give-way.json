@@ -1,0 +1,103 @@
+[
+ {
+  "id": "crossing-starboard",
+  "difficulty": 1,
+  "prompt": "Two power-driven ships are crossing. From your bridge, the other ship is on your starboard side and its bearing is not changing.",
+  "tells": [
+   "on your starboard side",
+   "bearing is not changing"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "lights-shapes",
+   "passage-plan",
+   "distress-comms"
+  ],
+  "why": "In a crossing situation, the ship that has the other on its own starboard side gives way, and should usually avoid crossing ahead.",
+  "trap": "A steady bearing with closing range is the danger sign; the lights only confirm the aspect."
+ },
+ {
+  "id": "overtaking",
+  "difficulty": 1,
+  "prompt": "You are a fast container ship coming up from astern on a slower bulk carrier, well behind its beam. Which ship must keep clear?",
+  "tells": [
+   "coming up from astern",
+   "well behind its beam"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "lights-shapes",
+   "under-keel",
+   "passage-plan"
+  ],
+  "why": "Any ship overtaking another keeps out of its way, whatever kind of ship either one is.",
+  "trap": "Overtaking beats every other rank: even a sailing ship overtaking must keep clear."
+ },
+ {
+  "id": "head-on",
+  "difficulty": 1,
+  "prompt": "At night you see another ship dead ahead showing both its red and green sidelights, on a reciprocal course.",
+  "tells": [
+   "dead ahead",
+   "reciprocal course"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "lights-shapes",
+   "distress-comms",
+   "ship-stability"
+  ],
+  "why": "Head-on: both ships alter course to starboard so they pass port to port.",
+  "trap": "Seeing both sidelights is a lights question, but the decision it asks for is who turns and which way."
+ },
+ {
+  "id": "stand-on-acts",
+  "difficulty": 2,
+  "prompt": "You are the stand-on ship, keeping course and speed. The give-way ship is now very close and still has not altered. Can you act?",
+  "tells": [
+   "keeping course and speed",
+   "still has not altered"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "distress-comms",
+   "passage-plan",
+   "lights-shapes"
+  ],
+  "why": "The stand-on ship may act once it is clear the other is not acting, and must act when collision can no longer be avoided by the give-way ship alone.",
+  "trap": "Calling on the radio can help, but it does not replace the duty to manoeuvre."
+ },
+ {
+  "id": "fishing-rank",
+  "difficulty": 2,
+  "prompt": "Your power-driven ship is crossing ahead of a trawler that is engaged in fishing with its nets out.",
+  "tells": [
+   "engaged in fishing"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "lights-shapes",
+   "pollution-rules",
+   "cargo-papers"
+  ],
+  "why": "A power-driven ship under way keeps out of the way of a vessel engaged in fishing, as well as ships not under command or restricted in ability to manoeuvre.",
+  "trap": "The trawler’s lights tell you it is fishing; the rule about who keeps clear is what you act on."
+ },
+ {
+  "id": "narrow-channel",
+  "difficulty": 2,
+  "prompt": "A small sailing boat is tacking across a narrow channel in front of a deep-draft tanker that can only navigate inside the channel.",
+  "tells": [
+   "tacking across a narrow channel",
+   "can only navigate inside the channel"
+  ],
+  "answer": "give-way",
+  "decoys": [
+   "under-keel",
+   "lights-shapes",
+   "passage-plan"
+  ],
+  "why": "In a narrow channel, small and sailing boats must not impede a ship that can safely navigate only within it.",
+  "trap": "Depth is why the tanker is stuck, but the question is who must not get in the way."
+ }
+]

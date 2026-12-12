@@ -1,0 +1,98 @@
+[
+ {
+  "id": "bell-pair",
+  "difficulty": 1,
+  "prompt": "A Hadamard on the first qubit and then a CNOT leaves two qubits that always measure the same, 00 or 11.",
+  "tells": [
+   "always measure the same"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "superposition",
+   "measurement",
+   "interference"
+  ],
+  "why": "That is a Bell pair: perfectly correlated outcomes that cannot be described qubit by qubit.",
+  "trap": "Superposition is involved, but correlation between qubits is entanglement."
+ },
+ {
+  "id": "no-ftl",
+  "difficulty": 2,
+  "prompt": "Alice and Bob share entangled qubits on different continents. Alice measures hers. Can Bob learn anything from his alone?",
+  "tells": [
+   "Can Bob learn anything from his alone"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "measurement",
+   "shor-crypto",
+   "superposition"
+  ],
+  "why": "No. Bob’s results look random on their own; the correlation only shows when they compare results over a normal channel. No faster-than-light messaging.",
+  "trap": "Measurement collapses the state, but the question is what entanglement can and cannot do."
+ },
+ {
+  "id": "teleport",
+  "difficulty": 3,
+  "prompt": "A qubit’s state is moved to a distant lab using a shared Bell pair plus two classical bits sent by email.",
+  "tells": [
+   "shared Bell pair plus two classical bits"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "error-correction",
+   "measurement",
+   "shor-crypto"
+  ],
+  "why": "Quantum teleportation uses entanglement plus classical communication. The original state is destroyed, so nothing is cloned.",
+  "trap": "It involves measurement, but the resource is entanglement."
+ },
+ {
+  "id": "cnot-entangle",
+  "difficulty": 2,
+  "prompt": "A gate flips the second qubit only when the first is 1. Applied to a superposed first qubit, it ties the two together.",
+  "tells": [
+   "flips the second qubit only when the first is 1"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "interference",
+   "superposition",
+   "decoherence"
+  ],
+  "why": "CNOT on a superposed control creates entanglement.",
+  "trap": "The control is in superposition, but the result is entanglement."
+ },
+ {
+  "id": "bell-test",
+  "difficulty": 3,
+  "prompt": "Experiments show correlations stronger than any theory where each particle carries pre-set answers allows.",
+  "tells": [
+   "stronger than any theory where each particle carries pre-set answers"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "superposition",
+   "measurement",
+   "interference"
+  ],
+  "why": "Bell inequality violations show entanglement is not just hidden shared values. (Nobel Prize in Physics, 2022.)",
+  "trap": "Measurement statistics are the evidence, but what they reveal is entanglement."
+ },
+ {
+  "id": "qkd",
+  "difficulty": 2,
+  "prompt": "Two banks generate a shared secret key from entangled photons, and any eavesdropper disturbs the correlations.",
+  "tells": [
+   "eavesdropper disturbs the correlations"
+  ],
+  "answer": "qubit-entanglement",
+  "decoys": [
+   "shor-crypto",
+   "grover-search",
+   "decoherence"
+  ],
+  "why": "Entanglement-based quantum key distribution detects eavesdropping through broken correlations.",
+  "trap": "It is about cryptography, but it uses entanglement, not Shor."
+ }
+]

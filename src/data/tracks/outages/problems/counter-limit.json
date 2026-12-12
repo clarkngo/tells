@@ -1,0 +1,82 @@
+[
+ {
+  "id": "boeing-787",
+  "difficulty": 2,
+  "prompt": "In 2015, the FAA warned that a Boeing 787 left powered on for 248 days could lose all electrical power, because a counter in its generator control units would overflow.",
+  "tells": [
+   "248 days"
+  ],
+  "answer": "counter-limit",
+  "decoys": [
+   "time-bug",
+   "old-code-new-context",
+   "cert-expired"
+  ],
+  "why": "248 days in hundredths of a second is just over 2^31, the limit of a signed 32-bit counter. Operators had to power-cycle planes until it was fixed.",
+  "trap": "It sounds like a date bug, but it is a counter running out of room."
+ },
+ {
+  "id": "gangnam-style",
+  "difficulty": 1,
+  "prompt": "In December 2014, Gangnam Style passed 2,147,483,647 views on YouTube, and YouTube upgraded its view counter to a 64-bit number.",
+  "tells": [
+   "2,147,483,647"
+  ],
+  "answer": "counter-limit",
+  "decoys": [
+   "time-bug",
+   "hidden-dependency",
+   "runaway-regex"
+  ],
+  "why": "That is the largest signed 32-bit integer. Pick types for how big a number can ever get.",
+  "trap": "Nothing broke for long, but it is the classic overflow limit."
+ },
+ {
+  "id": "comair-2004",
+  "difficulty": 2,
+  "prompt": "On Christmas Eve 2004, Comair’s crew scheduling system crashed after storms forced more than 32,000 schedule changes in a month, its limit. About 1,100 flights were cancelled.",
+  "tells": [
+   "more than 32,000 schedule changes in a month, its limit"
+  ],
+  "answer": "counter-limit",
+  "decoys": [
+   "cascading-overload",
+   "old-code-new-context",
+   "untested-backups"
+  ],
+  "why": "A hard limit in an old system was hit during a busy period. Know your system’s limits and test near them.",
+  "trap": "Storms increased load, but the crash came from a fixed limit, not cascading retries."
+ },
+ {
+  "id": "exchange-y2k22",
+  "difficulty": 3,
+  "prompt": "On 1 January 2022, Microsoft Exchange servers stopped delivering mail. The malware scanner stored dates like 2201010001 in a signed 32-bit number, and that value is too big.",
+  "tells": [
+   "stored dates like 2201010001 in a signed 32-bit number"
+  ],
+  "answer": "counter-limit",
+  "decoys": [
+   "time-bug",
+   "cert-expired",
+   "old-code-new-context"
+  ],
+  "why": "Packing a date into an integer worked until the year 22 pushed it over 2,147,483,647.",
+  "trap": "It happened on New Year’s Day, but the bug is an overflow, not calendar logic."
+ },
+ {
+  "id": "gps-rollover",
+  "difficulty": 2,
+  "prompt": "On 6 April 2019, GPS’s 10-bit week counter rolled back to zero, and some older receivers began showing dates about 20 years in the past.",
+  "tells": [
+   "10-bit week counter rolled back to zero"
+  ],
+  "answer": "counter-limit",
+  "decoys": [
+   "time-bug",
+   "old-code-new-context",
+   "cert-expired"
+  ],
+  "why": "A 10-bit counter holds 1,024 weeks, about 19.7 years. Devices that did not handle the rollover showed wrong dates.",
+  "trap": "It shows up as a date problem, but the cause is a counter wrapping."
+ }
+]

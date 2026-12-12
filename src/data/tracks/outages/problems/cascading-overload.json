@@ -1,0 +1,66 @@
+[
+ {
+  "id": "aws-2021-surge",
+  "difficulty": 2,
+  "prompt": "On 7 December 2021, an automated scaling activity inside AWS triggered a surge of connections from many internal clients, overwhelming the network devices between AWS’s internal and main networks in us-east-1.",
+  "tells": [
+   "a surge of connections from many internal clients"
+  ],
+  "answer": "cascading-overload",
+  "decoys": [
+   "global-push",
+   "manual-blast-radius",
+   "time-bug"
+  ],
+  "why": "Clients reacted to slowdowns by retrying, which added load to congested devices and kept them congested. Backoff and load shedding break the loop.",
+  "trap": "It was automated, not a human command; the damage came from the client behaviour that followed."
+ },
+ {
+  "id": "dynamodb-2015",
+  "difficulty": 3,
+  "prompt": "On 20 September 2015, DynamoDB storage servers in us-east-1 asked a metadata service for their data. Responses had grown large and slow, requests timed out, and the servers retried, overloading the service further.",
+  "tells": [
+   "requests timed out, and the servers retried"
+  ],
+  "answer": "cascading-overload",
+  "decoys": [
+   "hidden-dependency",
+   "counter-limit",
+   "global-push"
+  ],
+  "why": "Timeouts caused retries, retries caused more load, more load caused more timeouts. AWS added capacity and changed how members fetch metadata.",
+  "trap": "The data had grown past expectations, but the outage spread through the retry loop."
+ },
+ {
+  "id": "facebook-2010",
+  "difficulty": 2,
+  "prompt": "In September 2010, an automated system saw a bad configuration value and every client tried to fix it by querying the database. The database fell over, which caused more queries. Facebook had to turn the site off to stop it.",
+  "tells": [
+   "which caused more queries"
+  ],
+  "answer": "cascading-overload",
+  "decoys": [
+   "global-push",
+   "untested-backups",
+   "old-code-new-context"
+  ],
+  "why": "A feedback loop: errors caused actions that caused more errors. Facebook had to cut all traffic so the database could recover.",
+  "trap": "A bad config value started it, but the outage was the self-feeding loop."
+ },
+ {
+  "id": "att-1990",
+  "difficulty": 3,
+  "prompt": "On 15 January 1990, one AT&T long-distance switch reset and sent messages to its neighbours. A bug in recovery code made each neighbour reset too, and the failure spread across the network for about nine hours.",
+  "tells": [
+   "made each neighbour reset too"
+  ],
+  "answer": "cascading-overload",
+  "decoys": [
+   "old-code-new-context",
+   "counter-limit",
+   "manual-blast-radius"
+  ],
+  "why": "A recovery message caused the next failure, which caused the next. The bug was in newly deployed code that handled those messages.",
+  "trap": "It was a recent software change, but the outage size came from the cascade."
+ }
+]

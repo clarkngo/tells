@@ -1,0 +1,98 @@
+[
+ {
+  "id": "colonial",
+  "difficulty": 1,
+  "prompt": "In May 2021, Colonial Pipeline shut down its fuel pipeline after ransomware hit its business network, not its control systems.",
+  "tells": [
+   "ransomware hit its business network"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "ot-segmentation",
+   "remote-access",
+   "no-auth-protocol"
+  ],
+  "why": "The company halted operations as a precaution, and because business systems like billing were affected. IT incidents can stop OT.",
+  "trap": "The pipeline controls were not the stated target; the dependency was."
+ },
+ {
+  "id": "norsk-hydro",
+  "difficulty": 2,
+  "prompt": "In 2019, ransomware forced aluminium maker Norsk Hydro to switch some plants to manual operation.",
+  "tells": [
+   "switch some plants to manual operation"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "sis-attack",
+   "patch-uptime",
+   "removable-media"
+  ],
+  "why": "LockerGoga spread across the IT network; manual fallback kept production partly going.",
+  "trap": "Manual operation was the response; the incident started in IT."
+ },
+ {
+  "id": "shared-ad",
+  "difficulty": 2,
+  "prompt": "The plant’s HMIs log in through the same company directory as office PCs, so stolen office passwords work on them.",
+  "tells": [
+   "same company directory as office PCs"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "remote-access",
+   "ot-segmentation",
+   "no-auth-protocol"
+  ],
+  "why": "Shared identity systems let an IT compromise walk straight into OT. Use a separate OT domain.",
+  "trap": "It is a zoning issue too, but the path is shared IT services."
+ },
+ {
+  "id": "notpetya",
+  "difficulty": 2,
+  "prompt": "In 2017, NotPetya spread through a hijacked accounting software update and crippled shipping company Maersk’s IT systems, stalling port terminals.",
+  "tells": [
+   "crippled shipping company Maersk’s IT systems"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "removable-media",
+   "patch-uptime",
+   "ot-asset-inventory"
+  ],
+  "why": "Port operations depended on IT, so destructive malware on the business side stopped physical work.",
+  "trap": "It was not aimed at control systems; operations stopped anyway."
+ },
+ {
+  "id": "manual-fallback",
+  "difficulty": 3,
+  "prompt": "The plant writes and drills a procedure to keep running safely for two weeks without the business network.",
+  "tells": [
+   "without the business network"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "ot-segmentation",
+   "patch-uptime",
+   "sis-attack"
+  ],
+  "why": "Planning for IT loss limits how far an IT incident can stop production.",
+  "trap": "It is resilience, aimed at the IT-to-OT dependency."
+ },
+ {
+  "id": "backup-reach",
+  "difficulty": 3,
+  "prompt": "Ransomware encrypts the plant’s backup server because it sits on the office network with the same admin accounts.",
+  "tells": [
+   "sits on the office network with the same admin accounts"
+  ],
+  "answer": "it-spillover",
+  "decoys": [
+   "ot-asset-inventory",
+   "removable-media",
+   "patch-uptime"
+  ],
+  "why": "Recovery depends on backups that IT malware cannot reach. Keep OT backups offline and separate.",
+  "trap": "It is about backups, but the threat is IT ransomware reaching OT recovery."
+ }
+]

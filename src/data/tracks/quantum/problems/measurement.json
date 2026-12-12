@@ -1,0 +1,98 @@
+[
+ {
+  "id": "shots",
+  "difficulty": 1,
+  "prompt": "A circuit is run 1,000 times, and 0 comes up 852 times and 1 comes up 148 times.",
+  "tells": [
+   "run 1,000 times"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "superposition",
+   "decoherence",
+   "interference"
+  ],
+  "why": "Each measurement gives one random outcome. Repeating it (shots) estimates the probabilities.",
+  "trap": "Noise can shift the numbers, but the reason to repeat is that measurement is random."
+ },
+ {
+  "id": "collapse",
+  "difficulty": 1,
+  "prompt": "After measuring a qubit and getting 1, measuring it again immediately gives 1 again.",
+  "tells": [
+   "measuring it again immediately gives 1 again"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "superposition",
+   "error-correction",
+   "decoherence"
+  ],
+  "why": "Measurement collapses the state to the outcome seen, so the superposition is gone.",
+  "trap": "It looks like stability, but it is the effect of measuring."
+ },
+ {
+  "id": "born-rule",
+  "difficulty": 2,
+  "prompt": "A qubit has amplitude 0.6 for 0 and 0.8 for 1. How often will you see 1?",
+  "tells": [
+   "amplitude 0.6 for 0 and 0.8 for 1"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "superposition",
+   "interference",
+   "grover-search"
+  ],
+  "why": "Probability is amplitude squared: 0.8² = 0.64, so about 64% of the time.",
+  "trap": "The state is a superposition, but the question asks what measurement returns."
+ },
+ {
+  "id": "peek-breaks",
+  "difficulty": 2,
+  "prompt": "Adding a measurement in the middle of an algorithm makes the final answer no better than guessing.",
+  "tells": [
+   "Adding a measurement in the middle"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "decoherence",
+   "interference",
+   "error-correction"
+  ],
+  "why": "Measuring mid-way collapses the superposition, so the later interference that the algorithm needed cannot happen.",
+  "trap": "Noise has a similar effect, but here it is a deliberate measurement."
+ },
+ {
+  "id": "basis",
+  "difficulty": 3,
+  "prompt": "A qubit in an equal superposition gives random results in the 0/1 basis but the same result every time in another basis.",
+  "tells": [
+   "the same result every time in another basis"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "superposition",
+   "qubit-entanglement",
+   "interference"
+  ],
+  "why": "What a measurement shows depends on its basis. (|0⟩+|1⟩)/√2 is definite in the +/− basis.",
+  "trap": "It is still the same superposition; the measurement choice changed."
+ },
+ {
+  "id": "readout-error",
+  "difficulty": 3,
+  "prompt": "A qubit prepared in 1 is read as 0 about 2% of the time, even with no gates applied.",
+  "tells": [
+   "read as 0 about 2% of the time"
+  ],
+  "answer": "measurement",
+  "decoys": [
+   "decoherence",
+   "error-correction",
+   "superposition"
+  ],
+  "why": "Readout error: the measurement itself is imperfect. It can be calibrated and corrected statistically.",
+  "trap": "Decay during readout plays a part, but the error is in the measurement step."
+ }
+]

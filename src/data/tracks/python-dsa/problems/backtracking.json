@@ -1,0 +1,87 @@
+[
+ {
+  "id": "all-subsets",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "backtracking",
+  "prompt": "List every subset of a set of distinct numbers.",
+  "tells": [
+   "every subset"
+  ],
+  "code": [
+   {
+    "src": "def subsets(nums):\n    out, cur = [], []\n\n    def go(i):\n        if i == len(nums):\n            out.append(cur[:])\n            return\n        cur.append(nums[i])\n        go(i + 1)\n        cur.pop()\n        go(i + 1)\n\n    go(0)\n    return out",
+    "mark": [
+     8,
+     10,
+     11
+    ]
+   }
+  ],
+  "answer": "backtracking",
+  "decoys": [
+   "dp-1d",
+   "knapsack",
+   "bfs"
+  ],
+  "why": "Choose to add each number, recurse, then remove it again to try the other branch.",
+  "trap": "The choose-recurse-undo shape is backtracking."
+ },
+ {
+  "id": "n-queens",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "backtracking",
+  "prompt": "Count the ways to place n queens on an n by n board so that none attack each other.",
+  "tells": [
+   "none attack each other"
+  ],
+  "code": [
+   {
+    "src": "def queens(n):\n    cols, d1, d2 = set(), set(), set()\n\n    def go(r):\n        if r == n:\n            return 1\n        count = 0\n        for c in range(n):\n            if c in cols or r - c in d1 or r + c in d2:\n                continue\n            cols.add(c); d1.add(r - c); d2.add(r + c)\n            count += go(r + 1)\n            cols.remove(c); d1.remove(r - c); d2.remove(r + c)\n        return count\n\n    return go(0)",
+    "mark": [
+     9,
+     11,
+     13
+    ]
+   }
+  ],
+  "answer": "backtracking",
+  "decoys": [
+   "dp-2d",
+   "bfs",
+   "greedy"
+  ],
+  "why": "Place a queen row by row, skip columns and diagonals already attacked, and undo the placement after exploring.",
+  "trap": "The board looks like a grid DP, but the constraint check and undo are backtracking."
+ },
+ {
+  "id": "combo-sum",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "backtracking",
+  "prompt": "Find all combinations of the given numbers (each usable many times) that add up to a target.",
+  "tells": [
+   "all combinations",
+   "usable many times"
+  ],
+  "code": [
+   {
+    "src": "def combos(nums, target):\n    nums, out, cur = sorted(nums), [], []\n\n    def go(start, left):\n        if left == 0:\n            out.append(cur[:])\n            return\n        for i in range(start, len(nums)):\n            if nums[i] > left:\n                break\n            cur.append(nums[i])\n            go(i, left - nums[i])\n            cur.pop()\n\n    go(0, target)\n    return out",
+    "mark": [
+     9,
+     11,
+     13
+    ]
+   }
+  ],
+  "answer": "backtracking",
+  "decoys": [
+   "knapsack",
+   "dp-1d",
+   "greedy"
+  ],
+  "why": "List every combination by choosing, recursing and undoing, pruning when the sum passes the target.",
+  "trap": "Unbounded knapsack DP could count them, but listing every combination needs backtracking."
+ }
+]

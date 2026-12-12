@@ -112,6 +112,30 @@ export const related: Record<string, Related> = {
     easier: ['listening-basics', 'hard-conversations'],
     basics: { slug: 'negotiation-basics', title: 'Negotiation basics', about: 'asking for what you want, knowing your limits and finding a fair deal' },
   },
+  'python-dsa': {
+    easier: ['dsa-basics'],
+    basics: { slug: 'python-basics', title: 'Python basics', about: 'lists, dicts, loops, functions and reading short programs in plain words' },
+  },
+  outages: {
+    easier: ['system-design', 'web-basics'],
+    basics: { slug: 'web-basics', title: 'How the web works', about: 'clients, servers, DNS, HTTP, databases and caches before scaling them' },
+  },
+  maritime: {
+    easier: [],
+    basics: { slug: 'maritime-basics', title: 'Ships and the sea basics', about: 'parts of a ship, port and starboard, charts, tides and who does what on board' },
+  },
+  ot: {
+    easier: [],
+    basics: { slug: 'ot-basics', title: 'How factories are controlled', about: 'sensors, valves, motors and the controllers that run them, in plain words' },
+  },
+  'ot-security': {
+    easier: ['ot', 'security'],
+    basics: { slug: 'security-basics', title: 'Security basics', about: 'passwords, HTTPS, permissions and the most common attacks in plain words' },
+  },
+  quantum: {
+    easier: [],
+    basics: { slug: 'quantum-basics', title: 'Quantum basics', about: 'bits vs qubits, probability, vectors and the few bits of maths quantum computing uses' },
+  },
 };
 
 /** A round below this share of clean right answers counts as a low score. */

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "coherence-time",
+  "difficulty": 1,
+  "prompt": "Qubits on a chip keep their state for about 100 microseconds, and the circuit needs 300 microseconds.",
+  "tells": [
+   "keep their state for about 100 microseconds"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "error-correction",
+   "measurement",
+   "superposition"
+  ],
+  "why": "Decoherence: the state leaks into the environment. Circuits longer than coherence times fail.",
+  "trap": "Error correction is the long-term answer, but the limit described is decoherence."
+ },
+ {
+  "id": "fridge",
+  "difficulty": 1,
+  "prompt": "Superconducting qubits sit in a dilution refrigerator at about 10 thousandths of a degree above absolute zero.",
+  "tells": [
+   "10 thousandths of a degree above absolute zero"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "error-correction",
+   "superposition",
+   "measurement"
+  ],
+  "why": "Extreme cold reduces thermal noise that would destroy the qubits’ states.",
+  "trap": "It is engineering, but the enemy is decoherence."
+ },
+ {
+  "id": "depth-limit",
+  "difficulty": 2,
+  "prompt": "With a 1% error per two-qubit gate, a circuit of a few hundred such gates gives mostly noise.",
+  "tells": [
+   "1% error per two-qubit gate"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "error-correction",
+   "measurement",
+   "grover-search"
+  ],
+  "why": "Errors compound. At 1% each, a few hundred gates leave little chance of an error-free run.",
+  "trap": "Error correction would fix it, but none is applied here."
+ },
+ {
+  "id": "crosstalk",
+  "difficulty": 3,
+  "prompt": "Driving one qubit slightly rotates its neighbour too.",
+  "tells": [
+   "slightly rotates its neighbour too"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "qubit-entanglement",
+   "interference",
+   "measurement"
+  ],
+  "why": "Crosstalk is a noise source on dense chips, adding unwanted operations.",
+  "trap": "It is not entanglement you asked for; it is noise."
+ },
+ {
+  "id": "nisq",
+  "difficulty": 2,
+  "prompt": "Today’s machines have hundreds of qubits but no full error correction, so useful programs must be shallow.",
+  "tells": [
+   "no full error correction"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "error-correction",
+   "shor-crypto",
+   "grover-search"
+  ],
+  "why": "The NISQ era: noise limits circuit depth.",
+  "trap": "Error correction is what is missing; noise is the constraint."
+ },
+ {
+  "id": "mitigation",
+  "difficulty": 3,
+  "prompt": "Researchers run a circuit at deliberately higher noise levels and extrapolate back to estimate the zero-noise answer.",
+  "tells": [
+   "extrapolate back to estimate the zero-noise answer"
+  ],
+  "answer": "decoherence",
+  "decoys": [
+   "error-correction",
+   "measurement",
+   "interference"
+  ],
+  "why": "Error mitigation (such as zero-noise extrapolation) reduces the effect of noise statistically, without full error correction.",
+  "trap": "It is not error correction: no logical qubits are built."
+ }
+]

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "zero-one",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "knapsack",
+  "prompt": "Items have weights and values. Pick some, each at most once, to get the most value without going over a weight limit.",
+  "tells": [
+   "each at most once",
+   "without going over a weight limit"
+  ],
+  "code": [
+   {
+    "src": "def best_value(items, limit):\n    best = [0] * (limit + 1)\n    for w, v in items:\n        for cap in range(limit, w - 1, -1):\n            best[cap] = max(best[cap], best[cap - w] + v)\n    return best[limit]",
+    "mark": [
+     2,
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "knapsack",
+  "decoys": [
+   "greedy",
+   "dp-2d",
+   "backtracking"
+  ],
+  "why": "For each item, update capacities from high to low so the item is used at most once.",
+  "trap": "Greedy by value per weight fails for 0/1 items; this is the knapsack table."
+ },
+ {
+  "id": "equal-split",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "knapsack",
+  "prompt": "Can a list of positive numbers be split into two groups with equal sums?",
+  "tells": [
+   "split into two groups with equal sums"
+  ],
+  "code": [
+   {
+    "src": "def can_split(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    reach = {0}\n    for x in nums:\n        reach |= {s + x for s in reach if s + x <= total // 2}\n    return total // 2 in reach",
+    "mark": [
+     5,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "knapsack",
+  "decoys": [
+   "two-pointers",
+   "greedy",
+   "prefix-sum"
+  ],
+  "why": "It reduces to: can some subset reach half the total? Track every reachable sum.",
+  "trap": "Sorting and greedy fails on cases like [3, 3, 2, 2, 2]; you need the subset-sum table."
+ },
+ {
+  "id": "coin-change",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "knapsack",
+  "prompt": "Given coin values and an amount, find the fewest coins that make the amount, with unlimited coins of each value.",
+  "tells": [
+   "fewest coins",
+   "unlimited coins of each value"
+  ],
+  "code": [
+   {
+    "src": "def fewest(coins, amount):\n    INF = float('inf')\n    need = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                need[a] = min(need[a], need[a - c] + 1)\n    return -1 if need[amount] == INF else need[amount]",
+    "mark": [
+     3,
+     7
+    ]
+   }
+  ],
+  "answer": "knapsack",
+  "decoys": [
+   "greedy",
+   "bfs",
+   "dp-2d"
+  ],
+  "why": "Unbounded knapsack: fewest coins for each amount, building up from smaller amounts.",
+  "trap": "Greedy biggest-coin-first fails for coins like [1, 3, 4] and amount 6."
+ }
+]

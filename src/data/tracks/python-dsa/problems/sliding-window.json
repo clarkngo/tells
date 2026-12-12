@@ -1,0 +1,87 @@
+[
+ {
+  "id": "longest-unique",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "sliding-window",
+  "prompt": "Return the length of the longest stretch of a string with no repeated characters.",
+  "tells": [
+   "longest stretch",
+   "no repeated characters"
+  ],
+  "code": [
+   {
+    "src": "def longest_unique(s):\n    seen = {}\n    left = best = 0\n    for right, ch in enumerate(s):\n        if seen.get(ch, -1) >= left:\n            left = seen[ch] + 1\n        seen[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+    "mark": [
+     4,
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "sliding-window",
+  "decoys": [
+   "two-pointers",
+   "dp-1d",
+   "prefix-sum"
+  ],
+  "why": "The window grows on the right and shrinks on the left whenever a repeat enters, tracking the best width.",
+  "trap": "Two indices again, but the left one moves only to restore a condition, which is the window signature."
+ },
+ {
+  "id": "max-sum-k",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "sliding-window",
+  "prompt": "Find the largest sum of any k consecutive numbers in a list.",
+  "tells": [
+   "k consecutive numbers"
+  ],
+  "code": [
+   {
+    "src": "def max_sum_k(nums, k):\n    cur = sum(nums[:k])\n    best = cur\n    for i in range(k, len(nums)):\n        cur += nums[i] - nums[i - k]\n        best = max(best, cur)\n    return best",
+    "mark": [
+     2,
+     5
+    ]
+   }
+  ],
+  "answer": "sliding-window",
+  "decoys": [
+   "prefix-sum",
+   "heap-top-k",
+   "dp-1d"
+  ],
+  "why": "A fixed-size window: add the number entering, subtract the one leaving.",
+  "trap": "Prefix sums also give range sums, but here the running window update is the whole trick."
+ },
+ {
+  "id": "min-window-sum",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "sliding-window",
+  "prompt": "Given positive numbers, find the shortest run whose sum is at least a target, or 0 if none.",
+  "tells": [
+   "positive numbers",
+   "shortest run whose sum is at least"
+  ],
+  "code": [
+   {
+    "src": "def shortest_run(nums, target):\n    left = total = 0\n    best = float('inf')\n    for right, x in enumerate(nums):\n        total += x\n        while total >= target:\n            best = min(best, right - left + 1)\n            total -= nums[left]\n            left += 1\n    return 0 if best == float('inf') else best",
+    "mark": [
+     5,
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "sliding-window",
+  "decoys": [
+   "binary-search",
+   "two-pointers",
+   "prefix-sum"
+  ],
+  "why": "Grow until the sum reaches the target, then shrink from the left while it still does, recording the shortest.",
+  "trap": "This works because all numbers are positive, so shrinking always lowers the sum. With negatives you would need prefix sums."
+ }
+]

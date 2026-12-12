@@ -1,0 +1,98 @@
+[
+ {
+  "id": "triton",
+  "difficulty": 1,
+  "prompt": "In 2017 at a petrochemical plant, malware was found that tried to reprogram the safety controllers that shut the plant down in an emergency.",
+  "tells": [
+   "reprogram the safety controllers"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "it-spillover",
+   "no-auth-protocol",
+   "removable-media"
+  ],
+  "why": "Triton (TRISIS) targeted Triconex safety controllers. It was discovered when faulty code tripped the plant safely.",
+  "trap": "It was not ransomware; the aim was to disable protection."
+ },
+ {
+  "id": "key-program",
+  "difficulty": 2,
+  "prompt": "The physical key on a safety controller is left in the program position, so it accepts new logic over the network.",
+  "tells": [
+   "left in the program position"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "remote-access",
+   "patch-uptime",
+   "ot-asset-inventory"
+  ],
+  "why": "Keeping the key in run mode blocks remote reprogramming; Triton relied on controllers left in program mode.",
+  "trap": "It is a physical setting with a safety consequence."
+ },
+ {
+  "id": "sis-engineering",
+  "difficulty": 2,
+  "prompt": "The safety system can be programmed from the same workstation the control engineers use every day.",
+  "tells": [
+   "same workstation the control engineers use"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "ot-segmentation",
+   "remote-access",
+   "removable-media"
+  ],
+  "why": "A shared engineering workstation is a path to the SIS. Use a dedicated, protected one.",
+  "trap": "Zoning helps, but the risk is direct reach to the safety logic."
+ },
+ {
+  "id": "two-attack",
+  "difficulty": 3,
+  "prompt": "Security staff worry about an attack that first disables the shutdown system and then drives the process past its limits.",
+  "tells": [
+   "first disables the shutdown system"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "no-auth-protocol",
+   "it-spillover",
+   "ot-asset-inventory"
+  ],
+  "why": "Defeating the SIS removes the last automated layer before harm, which is why it is the highest-consequence target.",
+  "trap": "Unauthenticated commands might drive the process, but the step that turns it dangerous is the SIS attack."
+ },
+ {
+  "id": "sis-monitor",
+  "difficulty": 2,
+  "prompt": "The team adds an alert whenever the safety controller’s program or mode changes.",
+  "tells": [
+   "program or mode changes"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "ot-asset-inventory",
+   "patch-uptime",
+   "no-auth-protocol"
+  ],
+  "why": "Changes to safety logic should be rare and approved; alert on any of them.",
+  "trap": "It is monitoring, but what it protects is the safety system."
+ },
+ {
+  "id": "hardwired",
+  "difficulty": 3,
+  "prompt": "For the most dangerous hazard, the plant keeps a mechanical relief valve that works with no software at all.",
+  "tells": [
+   "works with no software at all"
+  ],
+  "answer": "sis-attack",
+  "decoys": [
+   "patch-uptime",
+   "ot-segmentation",
+   "it-spillover"
+  ],
+  "why": "Non-digital protection layers cannot be hacked, so cyber attacks on the SIS cannot remove them.",
+  "trap": "It is a process safety choice made partly for cyber reasons."
+ }
+]

@@ -1,0 +1,99 @@
+[
+ {
+  "id": "modbus-registers",
+  "difficulty": 1,
+  "prompt": "The engineer reads a flow value from holding register 40012 on a device every second.",
+  "tells": [
+   "holding register 40012"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "historian",
+   "scada-hmi",
+   "field-devices"
+  ],
+  "why": "Modbus exposes data as numbered coils and registers that a master polls.",
+  "trap": "SCADA may do the reading, but the register map is the protocol."
+ },
+ {
+  "id": "byte-order",
+  "difficulty": 3,
+  "prompt": "A 32-bit float read from a device comes out as nonsense until the two 16-bit words are swapped.",
+  "tells": [
+   "two 16-bit words are swapped"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "field-devices",
+   "historian",
+   "plc-logic"
+  ],
+  "why": "Modbus registers are 16 bits; 32-bit values span two, and vendors disagree on word order.",
+  "trap": "The sensor is fine; the decoding is wrong."
+ },
+ {
+  "id": "opc-ua",
+  "difficulty": 2,
+  "prompt": "A new plant connects machines from five vendors using a protocol with a browsable data model and built-in encryption.",
+  "tells": [
+   "browsable data model",
+   "built-in encryption"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "scada-hmi",
+   "historian",
+   "plc-logic"
+  ],
+  "why": "OPC UA offers a vendor-neutral information model and security options.",
+  "trap": "It feeds SCADA and historians, but the question names a protocol feature."
+ },
+ {
+  "id": "report-by-exception",
+  "difficulty": 3,
+  "prompt": "To save bandwidth on a radio link, outstations only send values when they change, with timestamps.",
+  "tells": [
+   "only send values when they change"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "historian",
+   "scada-hmi",
+   "field-devices"
+  ],
+  "why": "Report by exception (a DNP3 strength) saves bandwidth and keeps event order.",
+  "trap": "A historian compresses too, but this is how data crosses the link."
+ },
+ {
+  "id": "poll-rate",
+  "difficulty": 2,
+  "prompt": "Adding 200 devices to one serial line makes each device’s values update only every 8 seconds.",
+  "tells": [
+   "200 devices to one serial line"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "scada-hmi",
+   "plc-logic",
+   "historian"
+  ],
+  "why": "A master polls devices one at a time, so more devices on a slow link means longer update times.",
+  "trap": "The screen shows slow data, but the bottleneck is the protocol polling."
+ },
+ {
+  "id": "deterministic",
+  "difficulty": 3,
+  "prompt": "A motion control system needs messages to arrive every 1 ms with almost no jitter, so it uses an industrial Ethernet protocol built for that.",
+  "tells": [
+   "every 1 ms with almost no jitter"
+  ],
+  "answer": "field-protocols",
+  "decoys": [
+   "control-loop",
+   "plc-logic",
+   "safety-system"
+  ],
+  "why": "Real-time industrial Ethernet (for example PROFINET IRT or EtherCAT) guarantees timing that ordinary Ethernet does not.",
+  "trap": "It supports control, but the requirement is on the network protocol."
+ }
+]

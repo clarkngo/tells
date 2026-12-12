@@ -28,7 +28,7 @@ export interface Problem {
   uses?: string;
 }
 
-export type ProblemKind = 'bug' | 'complexity' | 'better' | 'comment';
+export type ProblemKind = 'bug' | 'complexity' | 'better' | 'comment' | 'pattern';
 
 export interface CodeBlock {
   label?: string;

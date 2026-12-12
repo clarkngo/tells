@@ -1,0 +1,86 @@
+[
+ {
+  "id": "next-warmer",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "monotonic-stack",
+  "prompt": "For each day’s temperature, find how many days until a warmer one, or 0 if none.",
+  "tells": [
+   "how many days until a warmer one"
+  ],
+  "code": [
+   {
+    "src": "def days_to_warmer(temps):\n    ans = [0] * len(temps)\n    stack = []\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            ans[j] = i - j\n        stack.append(i)\n    return ans",
+    "mark": [
+     3,
+     5,
+     6
+    ]
+   }
+  ],
+  "answer": "monotonic-stack",
+  "decoys": [
+   "heap-top-k",
+   "two-pointers",
+   "sliding-window"
+  ],
+  "why": "Keep a stack of days still waiting for a warmer day, temperatures falling. A warmer day pops and answers them.",
+  "trap": "A heap gives the overall max; the question is the next greater value to the right, which is a stack job."
+ },
+ {
+  "id": "largest-rectangle",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "monotonic-stack",
+  "prompt": "Bars of a histogram have widths of 1. Find the area of the largest rectangle that fits under them.",
+  "tells": [
+   "largest rectangle that fits under"
+  ],
+  "code": [
+   {
+    "src": "def largest_rect(h):\n    stack, best = [], 0\n    for i, x in enumerate(h + [0]):\n        while stack and h[stack[-1]] >= x:\n            top = stack.pop()\n            left = stack[-1] + 1 if stack else 0\n            best = max(best, h[top] * (i - left))\n        stack.append(i)\n    return best",
+    "mark": [
+     4,
+     5,
+     8
+    ]
+   }
+  ],
+  "answer": "monotonic-stack",
+  "decoys": [
+   "two-pointers",
+   "dp-1d",
+   "greedy"
+  ],
+  "why": "Keep bars in increasing height. When a shorter bar arrives, popped bars learn how far they could stretch.",
+  "trap": "Two pointers solves \"container with most water\", a different problem; here every bar needs its nearest shorter neighbours."
+ },
+ {
+  "id": "remove-k-digits",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "monotonic-stack",
+  "prompt": "Remove k digits from a number string to make the smallest possible number.",
+  "tells": [
+   "smallest possible number"
+  ],
+  "code": [
+   {
+    "src": "def smallest(num, k):\n    stack = []\n    for d in num:\n        while k and stack and stack[-1] > d:\n            stack.pop()\n            k -= 1\n        stack.append(d)\n    stack = stack[:len(stack) - k]\n    return ''.join(stack).lstrip('0') or '0'",
+    "mark": [
+     4,
+     5,
+     7
+    ]
+   }
+  ],
+  "answer": "monotonic-stack",
+  "decoys": [
+   "greedy",
+   "backtracking",
+   "heap-top-k"
+  ],
+  "why": "Keep the digits increasing: whenever a smaller digit arrives, drop bigger digits before it while k lasts.",
+  "trap": "The choice is greedy in spirit, but the stack of increasing digits is what implements it."
+ }
+]

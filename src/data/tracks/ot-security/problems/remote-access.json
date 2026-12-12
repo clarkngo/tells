@@ -1,0 +1,100 @@
+[
+ {
+  "id": "teamviewer",
+  "difficulty": 1,
+  "prompt": "An HMI has a remote desktop tool installed, and every operator uses the same shared password for it.",
+  "tells": [
+   "remote desktop tool installed",
+   "same shared password"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "no-auth-protocol",
+   "patch-uptime",
+   "removable-media"
+  ],
+  "why": "Remote tools on control screens with shared passwords give an attacker the operator’s view and buttons.",
+  "trap": "The HMI may be unpatched, but the open door is remote access."
+ },
+ {
+  "id": "vendor-vpn",
+  "difficulty": 2,
+  "prompt": "A vendor’s VPN connection to the plant stays up all year, in case they need to support the system.",
+  "tells": [
+   "stays up all year"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "ot-segmentation",
+   "patch-uptime",
+   "ot-asset-inventory"
+  ],
+  "why": "Remote access should be on demand: enabled for a session, approved, recorded and then cut.",
+  "trap": "It crosses the boundary, but the issue is permanent remote access."
+ },
+ {
+  "id": "ukraine-2015",
+  "difficulty": 2,
+  "prompt": "In the December 2015 attack on Ukrainian power companies, attackers used stolen credentials to log into the control systems remotely and open breakers from the operators’ own screens.",
+  "tells": [
+   "log into the control systems remotely"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "no-auth-protocol",
+   "sis-attack",
+   "removable-media"
+  ],
+  "why": "The attackers moved from phished IT accounts into remote access to SCADA, cutting power to about 225,000 customers.",
+  "trap": "They also wiped systems, but the decisive step was remote control."
+ },
+ {
+  "id": "jump-host",
+  "difficulty": 2,
+  "prompt": "Remote engineers must first log into a hardened server with MFA, where sessions are recorded, before reaching any controller.",
+  "tells": [
+   "hardened server with MFA",
+   "sessions are recorded"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "ot-segmentation",
+   "ot-asset-inventory",
+   "patch-uptime"
+  ],
+  "why": "A jump host with MFA and recording is the standard way to allow remote access safely.",
+  "trap": "It sits in the DMZ, but its purpose is controlling remote access."
+ },
+ {
+  "id": "default-creds",
+  "difficulty": 1,
+  "prompt": "A gateway reachable from the internet still has the factory username and password.",
+  "tells": [
+   "factory username and password"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "patch-uptime",
+   "no-auth-protocol",
+   "ot-asset-inventory"
+  ],
+  "why": "Default credentials on internet-facing devices are found by scanners within days. Change them and remove internet exposure.",
+  "trap": "The device may also need patches, but anyone can log in now."
+ },
+ {
+  "id": "shodan",
+  "difficulty": 3,
+  "prompt": "A search engine for connected devices lists hundreds of building controllers whose web interfaces are open to the internet.",
+  "tells": [
+   "open to the internet"
+  ],
+  "answer": "remote-access",
+  "decoys": [
+   "ot-asset-inventory",
+   "ot-segmentation",
+   "no-auth-protocol"
+  ],
+  "why": "Exposed control interfaces invite remote access by anyone. They should only be reached through controlled paths.",
+  "trap": "It also shows poor inventory, but the exposure is remote reachability."
+ }
+]

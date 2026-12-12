@@ -1,0 +1,87 @@
+[
+ {
+  "id": "grid-shortest",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "bfs",
+  "prompt": "In a grid of open cells and walls, find the fewest moves from the top-left to the bottom-right.",
+  "tells": [
+   "fewest moves"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef fewest_moves(grid):\n    n, m = len(grid), len(grid[0])\n    if grid[0][0] or grid[n - 1][m - 1]:\n        return -1\n    dist = {(0, 0): 0}\n    q = deque([(0, 0)])\n    while q:\n        r, c = q.popleft()\n        if (r, c) == (n - 1, m - 1):\n            return dist[r, c]\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            inside = 0 <= nr < n and 0 <= nc < m\n            if inside and not grid[nr][nc] and (nr, nc) not in dist:\n                dist[nr, nc] = dist[r, c] + 1\n                q.append((nr, nc))\n    return -1",
+    "mark": [
+     8,
+     10,
+     18
+    ]
+   }
+  ],
+  "answer": "bfs",
+  "decoys": [
+   "dfs",
+   "dp-2d",
+   "backtracking"
+  ],
+  "why": "A queue explores cells in rings of equal distance, so the first time the target is reached is the shortest path.",
+  "trap": "DFS also visits every cell, but it does not find shortest paths in unweighted grids."
+ },
+ {
+  "id": "rotting",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "bfs",
+  "prompt": "Some cells hold rotten fruit. Each minute, rot spreads to neighbouring fresh fruit. How many minutes until all fruit is rotten?",
+  "tells": [
+   "Each minute, rot spreads"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef minutes(grid):\n    g = [row[:] for row in grid]\n    q = deque((r, c, 0) for r, row in enumerate(g)\n              for c, v in enumerate(row) if v == 2)\n    t = 0\n    while q:\n        r, c, t = q.popleft()\n        for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            inside = 0 <= nr < len(g) and 0 <= nc < len(g[0])\n            if inside and g[nr][nc] == 1:\n                g[nr][nc] = 2\n                q.append((nr, nc, t + 1))\n    return -1 if any(1 in row for row in g) else t",
+    "mark": [
+     5,
+     6,
+     14
+    ]
+   }
+  ],
+  "answer": "bfs",
+  "decoys": [
+   "dfs",
+   "union-find",
+   "dp-2d"
+  ],
+  "why": "Start the queue with every rotten cell at once (multi-source BFS); each layer is one minute.",
+  "trap": "Flood fill with DFS can mark what rots, but not when; the layers of BFS give the minutes."
+ },
+ {
+  "id": "word-ladder",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "bfs",
+  "prompt": "Change one letter at a time, each step making a word in the list. Find the fewest steps from the start word to the end word.",
+  "tells": [
+   "Change one letter at a time",
+   "fewest steps"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef ladder(start, end, words):\n    words = set(words)\n    q = deque([(start, 1)])\n    seen = {start}\n    while q:\n        w, d = q.popleft()\n        if w == end:\n            return d\n        for i in range(len(w)):\n            for ch in 'abcdefghijklmnopqrstuvwxyz':\n                nxt = w[:i] + ch + w[i + 1:]\n                if nxt in words and nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, d + 1))\n    return 0",
+    "mark": [
+     5,
+     8,
+     16
+    ]
+   }
+  ],
+  "answer": "bfs",
+  "decoys": [
+   "backtracking",
+   "dfs",
+   "trie"
+  ],
+  "why": "Words are nodes, one-letter changes are edges; BFS finds the fewest steps.",
+  "trap": "Backtracking would try all paths; BFS stops at the first, shortest one."
+ }
+]

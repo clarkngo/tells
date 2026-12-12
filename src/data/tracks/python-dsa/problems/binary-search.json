@@ -1,0 +1,85 @@
+[
+ {
+  "id": "first-bad",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "binary-search",
+  "prompt": "Versions 1..n were released, and from some version on, every build fails a test. Find the first failing version with few test runs.",
+  "tells": [
+   "from some version on, every build fails",
+   "with few test runs"
+  ],
+  "code": [
+   {
+    "src": "def first_bad(n, is_bad):\n    lo, hi = 1, n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if is_bad(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "mark": [
+     4,
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "binary-search",
+  "decoys": [
+   "two-pointers",
+   "greedy",
+   "sliding-window"
+  ],
+  "why": "Pass/fail flips once, so halve the range each time: about log2(n) test runs.",
+  "trap": "There are two bounds closing in, but each step discards half, which is binary search."
+ },
+ {
+  "id": "ship-capacity",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "binary-search",
+  "prompt": "Packages must ship in order within d days. Find the smallest truck capacity that makes it possible.",
+  "tells": [
+   "smallest truck capacity that makes it possible"
+  ],
+  "code": [
+   {
+    "src": "def days_needed(weights, cap):\n    days, load = 1, 0\n    for w in weights:\n        if load + w > cap:\n            days, load = days + 1, 0\n        load += w\n    return days\n\ndef min_capacity(weights, d):\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days_needed(weights, mid) <= d:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "mark": [
+     10,
+     13
+    ]
+   }
+  ],
+  "answer": "binary-search",
+  "decoys": [
+   "greedy",
+   "dp-1d",
+   "knapsack"
+  ],
+  "why": "Binary search on the answer: if a capacity works, every larger one does. A greedy check tests each guess.",
+  "trap": "There is a greedy step inside, but the outer search over capacities is what finds the answer."
+ },
+ {
+  "id": "sqrt-floor",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "binary-search",
+  "prompt": "Return the integer part of the square root of a non-negative integer without using math functions.",
+  "tells": [
+   "integer part of the square root"
+  ],
+  "code": [
+   {
+    "src": "def isqrt(n):\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        if mid * mid <= n:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo",
+    "mark": [
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "binary-search",
+  "decoys": [
+   "two-pointers",
+   "dp-1d",
+   "greedy"
+  ],
+  "why": "Search the range 0..n for the largest x with x*x <= n.",
+  "trap": "Newton’s method is another way, but halving the range is the pattern here."
+ }
+]

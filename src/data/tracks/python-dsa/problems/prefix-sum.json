@@ -1,0 +1,86 @@
+[
+ {
+  "id": "subarray-sum-k",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "prefix-sum",
+  "prompt": "Count the contiguous runs whose numbers add up to exactly k. Numbers can be negative.",
+  "tells": [
+   "contiguous runs",
+   "can be negative"
+  ],
+  "code": [
+   {
+    "src": "def count_k(nums, k):\n    seen = {0: 1}\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)\n        seen[total] = seen.get(total, 0) + 1\n    return count",
+    "mark": [
+     5,
+     6
+    ]
+   }
+  ],
+  "answer": "prefix-sum",
+  "decoys": [
+   "sliding-window",
+   "two-pointers",
+   "dp-1d"
+  ],
+  "why": "A run sums to k when two prefix sums differ by k, so count earlier prefixes equal to the current one minus k.",
+  "trap": "With negatives, a sliding window cannot know when to shrink. Prefix sums plus a hash map handle it."
+ },
+ {
+  "id": "range-queries",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "prefix-sum",
+  "prompt": "Answer many questions of the form \"what is the sum from index i to j?\" on a list that never changes.",
+  "tells": [
+   "many questions",
+   "never changes"
+  ],
+  "code": [
+   {
+    "src": "class RangeSum:\n    def __init__(self, nums):\n        self.pre = [0]\n        for x in nums:\n            self.pre.append(self.pre[-1] + x)\n\n    def query(self, i, j):\n        return self.pre[j + 1] - self.pre[i]",
+    "mark": [
+     5,
+     8
+    ]
+   }
+  ],
+  "answer": "prefix-sum",
+  "decoys": [
+   "sliding-window",
+   "binary-search",
+   "dp-2d"
+  ],
+  "why": "Build running totals once; each query is then one subtraction.",
+  "trap": "Every query is a range, but the ranges jump around, so no window slides."
+ },
+ {
+  "id": "pivot-index",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "prefix-sum",
+  "prompt": "Find an index where the sum of everything to its left equals the sum of everything to its right.",
+  "tells": [
+   "sum of everything to its left equals the sum of everything to its right"
+  ],
+  "code": [
+   {
+    "src": "def pivot(nums):\n    total = sum(nums)\n    left = 0\n    for i, x in enumerate(nums):\n        if left == total - left - x:\n            return i\n        left += x\n    return -1",
+    "mark": [
+     3,
+     5,
+     7
+    ]
+   }
+  ],
+  "answer": "prefix-sum",
+  "decoys": [
+   "two-pointers",
+   "binary-search",
+   "greedy"
+  ],
+  "why": "Keep a running left sum; the right sum is the total minus left minus the current value.",
+  "trap": "Pointers from both ends would need sorted or positive data; a running total works for anything."
+ }
+]

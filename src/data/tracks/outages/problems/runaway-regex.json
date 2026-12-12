@@ -1,0 +1,50 @@
+[
+ {
+  "id": "cloudflare-2019-regex",
+  "difficulty": 2,
+  "prompt": "In the 2 July 2019 Cloudflare outage, one firewall rule contained a regular expression that backtracked so heavily it pushed CPUs handling web traffic to 100%.",
+  "tells": [
+   "a regular expression that backtracked so heavily"
+  ],
+  "answer": "runaway-regex",
+  "decoys": [
+   "counter-limit",
+   "time-bug",
+   "hidden-dependency"
+  ],
+  "why": "The pattern needed exponential work on some input. Cloudflare said it would switch to regex engines that guarantee linear-time matching.",
+  "trap": "It also went everywhere at once, but this question is about why one rule ate all the CPU."
+ },
+ {
+  "id": "stackoverflow-2016",
+  "difficulty": 2,
+  "prompt": "On 20 July 2016, Stack Overflow went down for 34 minutes when a post with about 20,000 consecutive whitespace characters hit a regular expression meant to trim spaces.",
+  "tells": [
+   "about 20,000 consecutive whitespace characters"
+  ],
+  "answer": "runaway-regex",
+  "decoys": [
+   "counter-limit",
+   "cascading-overload",
+   "hidden-dependency"
+  ],
+  "why": "The regex took time proportional to the square of the whitespace run, and the page was on the homepage, so health checks failed.",
+  "trap": "The input was large, but the problem was how the regex handled it, not a size limit."
+ },
+ {
+  "id": "redos-lib",
+  "difficulty": 3,
+  "prompt": "Security researchers reported that a crafted user-agent string could make a widely used JavaScript user-agent parsing library spend seconds on a single regular expression.",
+  "tells": [
+   "spend seconds on a single regular expression"
+  ],
+  "answer": "runaway-regex",
+  "decoys": [
+   "old-code-new-context",
+   "hidden-dependency",
+   "counter-limit"
+  ],
+  "why": "That is ReDoS: input crafted for catastrophic backtracking. Avoid nested quantifiers on untrusted input, or use linear-time engines.",
+  "trap": "It is a dependency risk too, but the flaw is the regex."
+ }
+]

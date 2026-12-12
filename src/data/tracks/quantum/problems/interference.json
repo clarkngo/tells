@@ -1,0 +1,98 @@
+[
+ {
+  "id": "cancel",
+  "difficulty": 1,
+  "prompt": "Two paths lead to the answer \"1\" with amplitudes of equal size and opposite sign, so \"1\" never appears.",
+  "tells": [
+   "equal size and opposite sign"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "superposition",
+   "measurement",
+   "decoherence"
+  ],
+  "why": "Destructive interference: opposite amplitudes cancel. Algorithms use this to suppress wrong answers.",
+  "trap": "Measurement shows the result, but the cancelling is interference."
+ },
+ {
+  "id": "hh-identity",
+  "difficulty": 2,
+  "prompt": "Applying a Hadamard twice brings |0⟩ back to |0⟩: the paths to 1 cancel and the paths to 0 add up.",
+  "tells": [
+   "the paths to 1 cancel and the paths to 0 add up"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "superposition",
+   "qubit-entanglement",
+   "measurement"
+  ],
+  "why": "Both constructive and destructive interference happen at once.",
+  "trap": "Superposition is the middle step, but the return to |0⟩ is interference."
+ },
+ {
+  "id": "phase-kickback",
+  "difficulty": 3,
+  "prompt": "An algorithm marks the right answer by flipping the sign of its amplitude, which is invisible until later gates turn it into a higher probability.",
+  "tells": [
+   "flipping the sign of its amplitude"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "grover-search",
+   "measurement",
+   "superposition"
+  ],
+  "why": "A phase is not visible by itself; interference converts phase differences into measurable probabilities.",
+  "trap": "Grover uses this trick, but the general mechanism is interference."
+ },
+ {
+  "id": "double-slit",
+  "difficulty": 1,
+  "prompt": "Single photons sent one at a time still build up light and dark bands on a screen.",
+  "tells": [
+   "light and dark bands"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "superposition",
+   "qubit-entanglement",
+   "measurement"
+  ],
+  "why": "Each photon’s amplitude goes through both slits and interferes with itself.",
+  "trap": "Detection is a measurement, but the bands come from interference."
+ },
+ {
+  "id": "qft",
+  "difficulty": 3,
+  "prompt": "Shor’s algorithm uses a transform that makes amplitudes reinforce at values related to a hidden period and cancel elsewhere.",
+  "tells": [
+   "reinforce at values related to a hidden period"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "shor-crypto",
+   "grover-search",
+   "error-correction"
+  ],
+  "why": "The quantum Fourier transform uses interference to reveal periodicity.",
+  "trap": "The algorithm is Shor’s, but the step described is interference."
+ },
+ {
+  "id": "why-speedup",
+  "difficulty": 2,
+  "prompt": "An engineer asks what all quantum speedups have in common beyond superposition.",
+  "tells": [
+   "beyond superposition"
+  ],
+  "answer": "interference",
+  "decoys": [
+   "qubit-entanglement",
+   "decoherence",
+   "measurement"
+  ],
+  "why": "Choreographed interference: amplitudes for wrong answers cancel and the right answer’s grows before measuring.",
+  "trap": "Entanglement is usually present, but interference is what boosts the right answer."
+ }
+]

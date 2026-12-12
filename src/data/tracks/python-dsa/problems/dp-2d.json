@@ -1,0 +1,85 @@
+[
+ {
+  "id": "edit-distance",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "dp-2d",
+  "prompt": "Find the fewest single-letter inserts, deletes or replacements to turn one word into another.",
+  "tells": [
+   "fewest single-letter inserts, deletes or replacements"
+  ],
+  "code": [
+   {
+    "src": "def edit(a, b):\n    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) + 1):\n        for j in range(len(b) + 1):\n            if i == 0 or j == 0:\n                d[i][j] = i + j\n            elif a[i - 1] == b[j - 1]:\n                d[i][j] = d[i - 1][j - 1]\n            else:\n                d[i][j] = 1 + min(d[i - 1][j],\n                                  d[i][j - 1], d[i - 1][j - 1])\n    return d[len(a)][len(b)]",
+    "mark": [
+     2,
+     10
+    ]
+   }
+  ],
+  "answer": "dp-2d",
+  "decoys": [
+   "bfs",
+   "dp-1d",
+   "two-pointers"
+  ],
+  "why": "A table over prefixes of both words: each cell takes the best of insert, delete or replace from neighbouring cells.",
+  "trap": "BFS over strings would explode; two prefixes means a 2D table."
+ },
+ {
+  "id": "grid-paths",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "dp-2d",
+  "prompt": "A robot moves only right or down through a grid with some blocked cells. Count its paths from top-left to bottom-right.",
+  "tells": [
+   "only right or down",
+   "Count its paths"
+  ],
+  "code": [
+   {
+    "src": "def paths(grid):\n    n, m = len(grid), len(grid[0])\n    ways = [[0] * m for _ in range(n)]\n    for r in range(n):\n        for c in range(m):\n            if grid[r][c]:\n                continue\n            if r == 0 and c == 0:\n                ways[r][c] = 1\n            else:\n                up = ways[r - 1][c] if r else 0\n                left = ways[r][c - 1] if c else 0\n                ways[r][c] = up + left\n    return ways[n - 1][m - 1]",
+    "mark": [
+     3,
+     13
+    ]
+   }
+  ],
+  "answer": "dp-2d",
+  "decoys": [
+   "bfs",
+   "dfs",
+   "backtracking"
+  ],
+  "why": "Paths into a cell are paths from above plus paths from the left.",
+  "trap": "BFS finds shortest paths; counting all paths with only right/down moves is a grid DP."
+ },
+ {
+  "id": "lcs",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "dp-2d",
+  "prompt": "Find the length of the longest sequence of letters that appears in order (not necessarily together) in both of two strings.",
+  "tells": [
+   "in order (not necessarily together) in both of two strings"
+  ],
+  "code": [
+   {
+    "src": "def lcs(a, b):\n    t = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                t[i][j] = t[i - 1][j - 1] + 1\n            else:\n                t[i][j] = max(t[i - 1][j], t[i][j - 1])\n    return t[len(a)][len(b)]",
+    "mark": [
+     2,
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "dp-2d",
+  "decoys": [
+   "two-pointers",
+   "sliding-window",
+   "dp-1d"
+  ],
+  "why": "A table over prefixes of both strings: match extends the diagonal, otherwise take the better of dropping a letter from either.",
+  "trap": "Two strings means two indices, but the choices branch, so it needs a table, not two pointers."
+ }
+]

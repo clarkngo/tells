@@ -1,0 +1,84 @@
+[
+ {
+  "id": "count-islands",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "dfs",
+  "prompt": "Count the separate groups of land cells in a grid, where land connects up, down, left and right.",
+  "tells": [
+   "separate groups of land cells"
+  ],
+  "code": [
+   {
+    "src": "def islands(grid):\n    g = [row[:] for row in grid]\n\n    def sink(r, c):\n        if 0 <= r < len(g) and 0 <= c < len(g[0]) and g[r][c]:\n            g[r][c] = 0\n            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                sink(r + dr, c + dc)\n\n    count = 0\n    for r in range(len(g)):\n        for c in range(len(g[0])):\n            if g[r][c]:\n                sink(r, c)\n                count += 1\n    return count",
+    "mark": [
+     4,
+     8
+    ]
+   }
+  ],
+  "answer": "dfs",
+  "decoys": [
+   "bfs",
+   "union-find",
+   "dp-2d"
+  ],
+  "why": "For each unvisited land cell, start a new island and recursively sink every connected land cell.",
+  "trap": "BFS and union-find also count islands; this code recurses, which is DFS flood fill."
+ },
+ {
+  "id": "tree-depth",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "dfs",
+  "prompt": "Return the maximum depth of a binary tree.",
+  "tells": [
+   "maximum depth of a binary tree"
+  ],
+  "code": [
+   {
+    "src": "def depth(node):\n    if node is None:\n        return 0\n    return 1 + max(depth(node.left), depth(node.right))",
+    "mark": [
+     2,
+     4
+    ]
+   }
+  ],
+  "answer": "dfs",
+  "decoys": [
+   "bfs",
+   "dp-1d",
+   "backtracking"
+  ],
+  "why": "Depth is one plus the deeper of the two subtrees: a recursive walk down every branch.",
+  "trap": "BFS level counting also works, but this recursion is DFS."
+ },
+ {
+  "id": "path-sum",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "dfs",
+  "prompt": "Return whether a binary tree has a root-to-leaf path whose values add up to a target.",
+  "tells": [
+   "root-to-leaf path"
+  ],
+  "code": [
+   {
+    "src": "def has_path(node, target):\n    if node is None:\n        return False\n    target -= node.val\n    if not node.left and not node.right:\n        return target == 0\n    return has_path(node.left, target) or has_path(node.right, target)",
+    "mark": [
+     4,
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "dfs",
+  "decoys": [
+   "bfs",
+   "backtracking",
+   "prefix-sum"
+  ],
+  "why": "Walk down each branch carrying the remaining sum, and check it at the leaves.",
+  "trap": "Nothing is undone or chosen between options, so this is plain DFS rather than backtracking."
+ }
+]
