@@ -1,0 +1,89 @@
+[
+ {
+  "id": "course-order",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "topo-sort",
+  "prompt": "Courses have prerequisites. Return an order to take them all, or an empty list if it is impossible.",
+  "tells": [
+   "prerequisites",
+   "an order to take them all"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef order(n, prereqs):\n    after = [[] for _ in range(n)]\n    need = [0] * n\n    for course, pre in prereqs:\n        after[pre].append(course)\n        need[course] += 1\n    q = deque(i for i in range(n) if need[i] == 0)\n    out = []\n    while q:\n        c = q.popleft()\n        out.append(c)\n        for nxt in after[c]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                q.append(nxt)\n    return out if len(out) == n else []",
+    "mark": [
+     5,
+     9,
+     15
+    ]
+   }
+  ],
+  "answer": "topo-sort",
+  "decoys": [
+   "bfs",
+   "dfs",
+   "union-find"
+  ],
+  "why": "Kahn’s algorithm: start with courses that have no prerequisites; taking one lowers the count for those that depend on it.",
+  "trap": "It uses a queue like BFS, but the in-degree counts are what make it a topological sort."
+ },
+ {
+  "id": "build-steps",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "topo-sort",
+  "prompt": "Build tasks list which tasks must finish first. Detect whether the dependencies contain a loop.",
+  "tells": [
+   "must finish first",
+   "contain a loop"
+  ],
+  "code": [
+   {
+    "src": "def has_loop(deps):\n    tasks = set(deps) | {d for ds in deps.values() for d in ds}\n    waiting = {t: len(deps.get(t, [])) for t in tasks}\n    users = {t: [] for t in tasks}\n    for t, ds in deps.items():\n        for d in ds:\n            users[d].append(t)\n    ready = [t for t in tasks if waiting[t] == 0]\n    done = 0\n    while ready:\n        t = ready.pop()\n        done += 1\n        for u in users[t]:\n            waiting[u] -= 1\n            if waiting[u] == 0:\n                ready.append(u)\n    return done < len(tasks)",
+    "mark": [
+     3,
+     8,
+     14
+    ]
+   }
+  ],
+  "answer": "topo-sort",
+  "decoys": [
+   "union-find",
+   "fast-slow",
+   "bfs"
+  ],
+  "why": "Try to order the tasks by repeatedly removing those with nothing left to wait for. If some are never freed, there is a loop.",
+  "trap": "Union-find detects cycles in undirected graphs; dependencies are directed, so use a topological order."
+ },
+ {
+  "id": "alien-order",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "topo-sort",
+  "prompt": "Words from an unknown alphabet are listed in sorted order. Work out an order of the letters.",
+  "tells": [
+   "unknown alphabet",
+   "an order of the letters"
+  ],
+  "code": [
+   {
+    "src": "def letter_order(words):\n    letters = {ch for w in words for ch in w}\n    after = {ch: set() for ch in letters}\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                after[x].add(y)\n                break\n        else:\n            if len(a) > len(b):\n                return ''\n    need = {ch: 0 for ch in letters}\n    for x in after:\n        for y in after[x]:\n            need[y] += 1\n    ready = sorted(ch for ch in letters if need[ch] == 0)\n    out = []\n    while ready:\n        ch = ready.pop()\n        out.append(ch)\n        for y in after[ch]:\n            need[y] -= 1\n            if need[y] == 0:\n                ready.append(y)\n    return ''.join(out) if len(out) == len(letters) else ''",
+    "mark": [
+     7,
+     15,
+     24
+    ]
+   }
+  ],
+  "answer": "topo-sort",
+  "decoys": [
+   "trie",
+   "bfs",
+   "greedy"
+  ],
+  "why": "Each adjacent pair of words gives one rule (first differing letters). Topologically sort the letters by those rules.",
+  "trap": "The words look like a trie problem, but the task is ordering letters under constraints."
+ }
+]

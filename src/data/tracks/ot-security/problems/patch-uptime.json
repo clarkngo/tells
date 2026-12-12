@@ -1,0 +1,99 @@
+[
+ {
+  "id": "no-reboot",
+  "difficulty": 1,
+  "prompt": "A security patch requires restarting the HMI servers, but the plant only stops for maintenance once a year.",
+  "tells": [
+   "only stops for maintenance once a year"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "ot-asset-inventory",
+   "ot-segmentation",
+   "it-spillover"
+  ],
+  "why": "OT patches wait for outages. Plan them in, and protect the systems in the meantime.",
+  "trap": "The plant’s uptime is the constraint, not the network design."
+ },
+ {
+  "id": "vendor-approval",
+  "difficulty": 2,
+  "prompt": "The control system vendor supports only Windows patches it has tested, and running others voids support.",
+  "tells": [
+   "only Windows patches it has tested"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "remote-access",
+   "ot-asset-inventory",
+   "ot-segmentation"
+  ],
+  "why": "Vendor qualification is a real constraint. Track approved patches and push vendors on timelines.",
+  "trap": "It is a support contract issue that shapes patching."
+ },
+ {
+  "id": "compensating",
+  "difficulty": 2,
+  "prompt": "A controller has a known flaw with no fix available, so the team blocks its programming port at the firewall and watches for access attempts.",
+  "tells": [
+   "no fix available",
+   "blocks its programming port"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "ot-segmentation",
+   "no-auth-protocol",
+   "ot-asset-inventory"
+  ],
+  "why": "When you cannot patch, use compensating controls: restrict access and monitor.",
+  "trap": "It uses segmentation, but it exists because patching is impossible."
+ },
+ {
+  "id": "old-os",
+  "difficulty": 2,
+  "prompt": "An HMI still runs an operating system that stopped getting security updates years ago, because the software only works on it.",
+  "tells": [
+   "stopped getting security updates"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "ot-asset-inventory",
+   "remote-access",
+   "removable-media"
+  ],
+  "why": "End-of-life systems are common in OT. Isolate them tightly and plan replacement.",
+  "trap": "Knowing it exists is inventory; living with it is the patch problem."
+ },
+ {
+  "id": "test-bench",
+  "difficulty": 3,
+  "prompt": "Before installing firmware on 40 controllers, engineers install it on a spare in a test bench and run the process logic.",
+  "tells": [
+   "spare in a test bench"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "ot-asset-inventory",
+   "sis-attack",
+   "no-auth-protocol"
+  ],
+  "why": "Testing patches offline avoids taking the plant down with an untested update.",
+  "trap": "It protects uptime, which is why patching in OT is careful."
+ },
+ {
+  "id": "risk-rank",
+  "difficulty": 3,
+  "prompt": "With hundreds of advisories, the team patches first the flaws that are exploitable from reachable networks on critical systems.",
+  "tells": [
+   "exploitable from reachable networks on critical systems"
+  ],
+  "answer": "patch-uptime",
+  "decoys": [
+   "ot-asset-inventory",
+   "ot-segmentation",
+   "it-spillover"
+  ],
+  "why": "OT patching is risk-ranked: you cannot do everything at once, so do what is reachable and critical first.",
+  "trap": "You need an inventory to rank, but the decision is about patching."
+ }
+]

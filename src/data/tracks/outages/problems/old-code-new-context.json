@@ -1,0 +1,50 @@
+[
+ {
+  "id": "knight-2012",
+  "difficulty": 1,
+  "prompt": "On 1 August 2012, Knight Capital deployed new trading code that reused a flag once used for old, retired logic. One of eight servers missed the update, ran the old logic, and lost more than $440 million in about 45 minutes.",
+  "tells": [
+   "reused a flag once used for old, retired logic"
+  ],
+  "answer": "old-code-new-context",
+  "decoys": [
+   "manual-blast-radius",
+   "global-push",
+   "counter-limit"
+  ],
+  "why": "Dead code left in production woke up when a repurposed flag turned it on. Delete dead code and never reuse flags.",
+  "trap": "An incomplete manual deploy played a part, but the damage came from the old logic reviving."
+ },
+ {
+  "id": "ariane-5",
+  "difficulty": 2,
+  "prompt": "On 4 June 1996, Ariane 5 broke up 37 seconds after launch. Guidance software reused from the earlier Ariane 4 hit a conversion error because the new rocket flew faster than the code assumed.",
+  "tells": [
+   "reused from the earlier Ariane 4"
+  ],
+  "answer": "old-code-new-context",
+  "decoys": [
+   "time-bug",
+   "global-push",
+   "hidden-dependency"
+  ],
+  "why": "Code proven on Ariane 4 had never been checked against Ariane 5’s flight profile. Reused code needs its assumptions re-checked.",
+  "trap": "The direct error was a number too big for its type, but the reason it was possible was reusing code in a new context."
+ },
+ {
+  "id": "therac-25",
+  "difficulty": 3,
+  "prompt": "In the 1980s, the Therac-25 radiation machine gave massive overdoses. Its software came from earlier models that had hardware safety locks, which the Therac-25 dropped.",
+  "tells": [
+   "came from earlier models that had hardware safety locks"
+  ],
+  "answer": "old-code-new-context",
+  "decoys": [
+   "counter-limit",
+   "time-bug",
+   "untested-backups"
+  ],
+  "why": "Earlier models had the same software bugs, but hardware interlocks hid them. Without the locks, race conditions became deadly.",
+  "trap": "Race conditions were the bugs, but the danger came from reusing software where its safety net was gone."
+ }
+]

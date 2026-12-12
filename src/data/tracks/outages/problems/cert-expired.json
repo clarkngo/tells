@@ -1,0 +1,66 @@
+[
+ {
+  "id": "ericsson-2018",
+  "difficulty": 1,
+  "prompt": "On 6 December 2018, millions of O2 customers in the UK lost mobile data for most of a day because a certificate in Ericsson network software had expired.",
+  "tells": [
+   "a certificate in Ericsson network software had expired"
+  ],
+  "answer": "cert-expired",
+  "decoys": [
+   "time-bug",
+   "global-push",
+   "hidden-dependency"
+  ],
+  "why": "An expired certificate in vendor software stopped core network nodes; SoftBank in Japan was hit too. Track expiry dates and alert well ahead.",
+  "trap": "It is a date problem, but a predictable one: the expiry date was known."
+ },
+ {
+  "id": "teams-2020",
+  "difficulty": 2,
+  "prompt": "On 3 February 2020, users could not sign in to Microsoft Teams for hours because an authentication certificate had been allowed to expire.",
+  "tells": [
+   "an authentication certificate had been allowed to expire"
+  ],
+  "answer": "cert-expired",
+  "decoys": [
+   "time-bug",
+   "hidden-dependency",
+   "manual-blast-radius"
+  ],
+  "why": "Certificate renewal was missed. Automate renewal and monitor expiry.",
+  "trap": "Sign-in depended on it, but the cause was simply expiry."
+ },
+ {
+  "id": "le-root-2021",
+  "difficulty": 3,
+  "prompt": "On 30 September 2021, an old root certificate used by Let’s Encrypt expired. Older devices that did not trust the newer root started rejecting many websites.",
+  "tells": [
+   "an old root certificate used by Let’s Encrypt expired"
+  ],
+  "answer": "cert-expired",
+  "decoys": [
+   "old-code-new-context",
+   "hidden-dependency",
+   "time-bug"
+  ],
+  "why": "The expiry was announced well in advance, but devices that never updated their trust store broke.",
+  "trap": "Old devices are involved, but the event was a certificate expiring."
+ },
+ {
+  "id": "equifax-2017",
+  "difficulty": 3,
+  "prompt": "In the 2017 Equifax breach, a network device that inspected encrypted traffic had an expired certificate, so it stopped inspecting. Attackers took data out unseen for months.",
+  "tells": [
+   "had an expired certificate, so it stopped inspecting"
+  ],
+  "answer": "cert-expired",
+  "decoys": [
+   "old-code-new-context",
+   "manual-blast-radius",
+   "hidden-dependency"
+  ],
+  "why": "Once the certificate was renewed, the suspicious traffic was spotted. Expired certificates can silently disable security controls.",
+  "trap": "The break-in came through an unpatched app, but the months of blindness came from the expired certificate."
+ }
+]

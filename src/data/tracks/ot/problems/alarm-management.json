@@ -1,0 +1,98 @@
+[
+ {
+  "id": "flood",
+  "difficulty": 1,
+  "prompt": "When one pump trips, operators get 300 alarms in ten minutes and miss the one about the tank overfilling.",
+  "tells": [
+   "300 alarms in ten minutes"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "safety-system",
+   "scada-hmi",
+   "historian"
+  ],
+  "why": "An alarm flood. Guidance (ISA-18.2) aims for a handful of alarms per operator per hour, with suppression of consequence alarms.",
+  "trap": "The trip is real, but the failure is the alarm design burying the key alarm."
+ },
+ {
+  "id": "chattering",
+  "difficulty": 2,
+  "prompt": "A level alarm turns on and off dozens of times an hour as the level hovers near its limit.",
+  "tells": [
+   "turns on and off dozens of times an hour"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "control-loop",
+   "field-devices",
+   "historian"
+  ],
+  "why": "A chattering alarm. Add a deadband or delay so it changes state only on a real crossing.",
+  "trap": "The loop may be noisy, but the fix is in the alarm settings."
+ },
+ {
+  "id": "priority",
+  "difficulty": 2,
+  "prompt": "Every alarm is marked high priority, so operators cannot tell which to answer first.",
+  "tells": [
+   "Every alarm is marked high priority"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "scada-hmi",
+   "safety-system",
+   "plc-logic"
+  ],
+  "why": "Priority must reflect consequence and time to respond, with few at the top.",
+  "trap": "Screen colours help, but this is the alarm philosophy."
+ },
+ {
+  "id": "standing",
+  "difficulty": 2,
+  "prompt": "Forty alarms have been active for months, and nobody looks at them any more.",
+  "tells": [
+   "active for months"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "historian",
+   "scada-hmi",
+   "safety-system"
+  ],
+  "why": "Standing alarms train operators to ignore the list. Fix or remove them.",
+  "trap": "The historian records them, but the problem is alarm management."
+ },
+ {
+  "id": "rationalise",
+  "difficulty": 3,
+  "prompt": "For each alarm, the team writes down its cause, consequence and the action the operator should take, and deletes ones with no action.",
+  "tells": [
+   "deletes ones with no action"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "scada-hmi",
+   "plc-logic",
+   "safety-system"
+  ],
+  "why": "Alarm rationalisation: every alarm needs a defined operator response, or it should not exist.",
+  "trap": "It changes configuration, but the goal is a meaningful alarm set."
+ },
+ {
+  "id": "shelving",
+  "difficulty": 3,
+  "prompt": "An operator temporarily silences a broken instrument’s alarm, and it automatically comes back after 8 hours.",
+  "tells": [
+   "automatically comes back after 8 hours"
+  ],
+  "answer": "alarm-management",
+  "decoys": [
+   "safety-system",
+   "field-devices",
+   "scada-hmi"
+  ],
+  "why": "Shelving with a time limit lets operators set aside a known-bad alarm without losing it for good.",
+  "trap": "It is like a bypass, but for an alarm, not a safety trip."
+ }
+]

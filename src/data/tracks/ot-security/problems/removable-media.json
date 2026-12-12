@@ -1,0 +1,99 @@
+[
+ {
+  "id": "stuxnet-usb",
+  "difficulty": 1,
+  "prompt": "Malware reaches controllers on a network with no internet connection, carried in on a USB stick.",
+  "tells": [
+   "no internet connection",
+   "USB stick"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "remote-access",
+   "ot-segmentation",
+   "no-auth-protocol"
+  ],
+  "why": "Stuxnet showed that air-gapped networks can be reached through removable media.",
+  "trap": "The network was isolated, so the path in was physical media."
+ },
+ {
+  "id": "kiosk",
+  "difficulty": 2,
+  "prompt": "Every USB stick must be scanned at a kiosk outside the control room before use, and unscanned sticks are blocked.",
+  "tells": [
+   "scanned at a kiosk"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "ot-asset-inventory",
+   "patch-uptime",
+   "ot-segmentation"
+  ],
+  "why": "Media scanning stations and device control are the standard defence.",
+  "trap": "It is a procedure, and it targets removable media."
+ },
+ {
+  "id": "contractor-laptop",
+  "difficulty": 2,
+  "prompt": "A contractor plugs their own laptop into the control network to update a drive configuration.",
+  "tells": [
+   "their own laptop"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "remote-access",
+   "ot-asset-inventory",
+   "patch-uptime"
+  ],
+  "why": "Transient devices bring whatever is on them. Use plant-owned, checked laptops.",
+  "trap": "It is not remote access; the device is physically on site."
+ },
+ {
+  "id": "autorun",
+  "difficulty": 3,
+  "prompt": "An old engineering workstation opens files automatically when media is inserted.",
+  "tells": [
+   "opens files automatically when media is inserted"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "patch-uptime",
+   "no-auth-protocol",
+   "ot-asset-inventory"
+  ],
+  "why": "Autorun and auto-open behaviour lets malware on media run without a click. Disable it.",
+  "trap": "It is a configuration fix, but the threat is media."
+ },
+ {
+  "id": "not-really-gapped",
+  "difficulty": 3,
+  "prompt": "The plant says it is \"air-gapped\", but engineers copy project files in and reports out every week.",
+  "tells": [
+   "copy project files in and reports out every week"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "ot-segmentation",
+   "remote-access",
+   "it-spillover"
+  ],
+  "why": "Regular file transfer means the gap is crossed constantly; control that path.",
+  "trap": "The network design is isolated, but the media path is not."
+ },
+ {
+  "id": "usb-charging",
+  "difficulty": 2,
+  "prompt": "Operators charge their phones from the USB ports on HMI computers.",
+  "tells": [
+   "charge their phones from the USB ports"
+  ],
+  "answer": "removable-media",
+  "decoys": [
+   "remote-access",
+   "ot-asset-inventory",
+   "patch-uptime"
+  ],
+  "why": "Any USB connection is a data path. Block or lock unused ports.",
+  "trap": "It looks harmless, but a phone is removable media too."
+ }
+]

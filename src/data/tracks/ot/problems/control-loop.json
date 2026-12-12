@@ -1,0 +1,100 @@
+[
+ {
+  "id": "oscillate",
+  "difficulty": 1,
+  "prompt": "After a setpoint change, the temperature overshoots, swings below, and keeps oscillating for minutes.",
+  "tells": [
+   "overshoots, swings below"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "field-devices",
+   "alarm-management",
+   "plc-logic"
+  ],
+  "why": "Oscillation usually means the loop is tuned too aggressively, often too much gain. Retune the PID.",
+  "trap": "Check the sensor too, but a steady swing around setpoint points to tuning."
+ },
+ {
+  "id": "offset",
+  "difficulty": 2,
+  "prompt": "With proportional-only control, the tank level always settles a little below its setpoint.",
+  "tells": [
+   "proportional-only control",
+   "settles a little below"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "field-devices",
+   "historian",
+   "scada-hmi"
+  ],
+  "why": "Proportional-only control leaves a steady offset. Integral action removes it.",
+  "trap": "It is not a calibration error; it is how P-only control behaves."
+ },
+ {
+  "id": "windup",
+  "difficulty": 3,
+  "prompt": "A valve sits fully open for a long time during start-up, and when the level finally rises the controller badly overshoots.",
+  "tells": [
+   "fully open for a long time",
+   "badly overshoots"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "field-devices",
+   "plc-logic",
+   "alarm-management"
+  ],
+  "why": "Integral windup: the integral term keeps growing while the output is saturated. Use anti-windup.",
+  "trap": "The valve is fine; the controller’s memory of the error is the problem."
+ },
+ {
+  "id": "slow-response",
+  "difficulty": 2,
+  "prompt": "The loop is stable but takes 20 minutes to recover from a small disturbance.",
+  "tells": [
+   "takes 20 minutes to recover"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "historian",
+   "field-devices",
+   "scada-hmi"
+  ],
+  "why": "A sluggish loop is tuned too gently. Raise gain or adjust integral time carefully.",
+  "trap": "Slow does not mean broken, but it can be tuned."
+ },
+ {
+  "id": "cascade",
+  "difficulty": 3,
+  "prompt": "A reactor temperature controller does not move the steam valve directly; it sets the target for a faster steam flow controller.",
+  "tells": [
+   "sets the target for a faster steam flow controller"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "plc-logic",
+   "field-protocols",
+   "safety-system"
+  ],
+  "why": "Cascade control: an outer loop sets the setpoint of an inner, faster loop that rejects disturbances quickly.",
+  "trap": "Two controllers talk, but this is a control structure, not a protocol."
+ },
+ {
+  "id": "manual-mode",
+  "difficulty": 2,
+  "prompt": "During start-up, the operator switches the loop to manual and sets the valve to 30% by hand.",
+  "tells": [
+   "switches the loop to manual"
+  ],
+  "answer": "control-loop",
+  "decoys": [
+   "scada-hmi",
+   "plc-logic",
+   "field-devices"
+  ],
+  "why": "Control loops have manual and automatic modes; in manual the operator sets the output directly.",
+  "trap": "The operator uses the HMI, but the concept is the loop’s mode."
+ }
+]

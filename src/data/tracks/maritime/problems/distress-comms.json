@@ -1,0 +1,103 @@
+[
+ {
+  "id": "mayday",
+  "difficulty": 1,
+  "prompt": "A fire in the engine room is out of control and the crew may have to abandon ship.",
+  "tells": [
+   "out of control",
+   "abandon ship"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "lights-shapes",
+   "pollution-rules",
+   "ship-stability"
+  ],
+  "why": "Grave and imminent danger to the ship or people calls for a distress call: Mayday, plus a DSC distress alert.",
+  "trap": "Pan-Pan is for urgency without imminent danger; this is past that."
+ },
+ {
+  "id": "pan-pan",
+  "difficulty": 2,
+  "prompt": "A crew member has a serious injury and needs medical advice, but the ship itself is not in danger.",
+  "tells": [
+   "serious injury",
+   "not in danger"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "passage-plan",
+   "lights-shapes",
+   "give-way"
+  ],
+  "why": "Urgency, not distress: Pan-Pan. Medical advice is usually arranged through a coast station.",
+  "trap": "Using Mayday here would overstate the danger and tie up rescue resources."
+ },
+ {
+  "id": "securite",
+  "difficulty": 1,
+  "prompt": "Your ship sees a large floating container that could hit other ships, and you broadcast a warning.",
+  "tells": [
+   "floating container",
+   "broadcast a warning"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "cargo-papers",
+   "passage-plan",
+   "pollution-rules"
+  ],
+  "why": "A navigational hazard warning is a safety message, prefixed Sécurité.",
+  "trap": "The container is cargo, but broadcasting a hazard is a radio safety call."
+ },
+ {
+  "id": "epirb",
+  "difficulty": 1,
+  "prompt": "A ship sinks fast. A float-free beacon releases at depth and sends the ship’s ID and position by satellite.",
+  "tells": [
+   "float-free beacon",
+   "by satellite"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "lights-shapes",
+   "passage-plan",
+   "ship-stability"
+  ],
+  "why": "An EPIRB floats free and alerts rescue centres through the Cospas-Sarsat satellites.",
+  "trap": "A SART helps rescuers home in on radar; the EPIRB raises the first alert."
+ },
+ {
+  "id": "dsc-70",
+  "difficulty": 2,
+  "prompt": "The officer presses the red button on the VHF, which sends a digital alert with the ship’s identity and position on channel 70.",
+  "tells": [
+   "red button",
+   "channel 70"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "lights-shapes",
+   "passage-plan",
+   "give-way"
+  ],
+  "why": "A DSC distress alert is sent digitally on VHF channel 70; follow up by voice on channel 16.",
+  "trap": "Channel 70 is for digital alerts only, never voice."
+ },
+ {
+  "id": "sart-dots",
+  "difficulty": 3,
+  "prompt": "A search ship’s radar shows a line of twelve dots leading out from one point.",
+  "tells": [
+   "line of twelve dots"
+  ],
+  "answer": "distress-comms",
+  "decoys": [
+   "lights-shapes",
+   "passage-plan",
+   "give-way"
+  ],
+  "why": "That is a SART: a radar transponder in a liferaft. The dot nearest the centre is the survivor’s position.",
+  "trap": "It is not a lights-and-shapes signal; it only appears on radar."
+ }
+]

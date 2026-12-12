@@ -1,0 +1,104 @@
+[
+ {
+  "id": "four-stages",
+  "difficulty": 1,
+  "prompt": "Before sailing, the second officer plans the whole route berth to berth, then the team checks it and agrees how it will be monitored.",
+  "tells": [
+   "berth to berth",
+   "how it will be monitored"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "under-keel",
+   "distress-comms",
+   "cargo-papers"
+  ],
+  "why": "A passage plan has four stages: appraisal, planning, execution and monitoring, covering the whole voyage berth to berth.",
+  "trap": "Depth margins are part of the plan, but the question is about the planning process."
+ },
+ {
+  "id": "no-go",
+  "difficulty": 2,
+  "prompt": "On the electronic chart, areas shallower than the safety contour are shaded and marked as places the ship must not enter.",
+  "tells": [
+   "safety contour",
+   "must not enter"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "under-keel",
+   "lights-shapes",
+   "ship-stability"
+  ],
+  "why": "Marking no-go areas with a safety contour is a core part of planning on ECDIS.",
+  "trap": "The contour is set from draft and clearance, but its use here is planning where not to go."
+ },
+ {
+  "id": "gps-cross-check",
+  "difficulty": 2,
+  "prompt": "The GPS shows the ship on track, but a radar range to a headland puts it half a mile closer to the rocks.",
+  "tells": [
+   "radar range to a headland",
+   "half a mile closer"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "distress-comms",
+   "lights-shapes",
+   "give-way"
+  ],
+  "why": "Monitoring means cross-checking the position by independent means. A disagreement must be resolved before trusting either.",
+  "trap": "Nothing is in distress yet; this is good watchkeeping catching a bad fix."
+ },
+ {
+  "id": "tss-cross",
+  "difficulty": 2,
+  "prompt": "The route crosses a traffic separation scheme. The plan shows the ship crossing on a heading at right angles to the traffic flow.",
+  "tells": [
+   "traffic separation scheme",
+   "at right angles"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "give-way",
+   "lights-shapes",
+   "under-keel"
+  ],
+  "why": "Ships crossing a traffic lane should do so on a heading as nearly as practicable at right angles to the general flow.",
+  "trap": "It touches the collision rules, but the choice made here is a route decision."
+ },
+ {
+  "id": "weather-route",
+  "difficulty": 2,
+  "prompt": "A forecast storm lies across the direct ocean route, so the master adds a day to sail south of it.",
+  "tells": [
+   "forecast storm lies across",
+   "sail south of it"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "ship-stability",
+   "distress-comms",
+   "pollution-rules"
+  ],
+  "why": "Weather routing is part of planning: trading distance for safer conditions.",
+  "trap": "Heavy weather threatens stability, but the decision is about the route."
+ },
+ {
+  "id": "parallel-index",
+  "difficulty": 3,
+  "prompt": "For a narrow passage the officer draws a line on the radar parallel to the track, a fixed distance from an island, and watches the island’s echo slide along it.",
+  "tells": [
+   "parallel to the track",
+   "echo slide along it"
+  ],
+  "answer": "passage-plan",
+  "decoys": [
+   "lights-shapes",
+   "under-keel",
+   "give-way"
+  ],
+  "why": "Parallel indexing is a radar technique for monitoring cross-track distance continuously, planned in advance.",
+  "trap": "Radar is also used for collisions, but this is monitoring your own position."
+ }
+]

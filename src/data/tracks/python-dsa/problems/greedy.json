@@ -1,0 +1,84 @@
+[
+ {
+  "id": "jump-reach",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "greedy",
+  "prompt": "Each number says how far you may jump forward from that index. Can you reach the last index?",
+  "tells": [
+   "how far you may jump forward"
+  ],
+  "code": [
+   {
+    "src": "def can_reach(jumps):\n    far = 0\n    for i, j in enumerate(jumps):\n        if i > far:\n            return False\n        far = max(far, i + j)\n    return True",
+    "mark": [
+     2,
+     6
+    ]
+   }
+  ],
+  "answer": "greedy",
+  "decoys": [
+   "dp-1d",
+   "bfs",
+   "backtracking"
+  ],
+  "why": "Track the furthest index reachable so far; if you ever stand beyond it, you are stuck.",
+  "trap": "DP over every index works but is slower; one running maximum is enough."
+ },
+ {
+  "id": "most-meetings",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "greedy",
+  "prompt": "One room, many requested meetings. Fit in as many as possible with no overlaps.",
+  "tells": [
+   "as many as possible with no overlaps"
+  ],
+  "code": [
+   {
+    "src": "def max_meetings(meetings):\n    count, free_at = 0, float('-inf')\n    for s, e in sorted(meetings, key=lambda m: m[1]):\n        if s >= free_at:\n            count += 1\n            free_at = e\n    return count",
+    "mark": [
+     3,
+     4,
+     6
+    ]
+   }
+  ],
+  "answer": "greedy",
+  "decoys": [
+   "intervals",
+   "dp-1d",
+   "heap-top-k"
+  ],
+  "why": "Sort by end time and always take the meeting that finishes first among those that fit.",
+  "trap": "It sorts intervals, but the earliest-finish choice is the greedy step that makes it optimal."
+ },
+ {
+  "id": "gas-station",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "greedy",
+  "prompt": "Stations around a loop give fuel and the next leg costs fuel. Find the station to start from to drive the full loop, or -1.",
+  "tells": [
+   "station to start from to drive the full loop"
+  ],
+  "code": [
+   {
+    "src": "def start_station(gas, cost):\n    if sum(gas) < sum(cost):\n        return -1\n    start = tank = 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0:\n            start, tank = i + 1, 0\n    return start",
+    "mark": [
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "greedy",
+  "decoys": [
+   "prefix-sum",
+   "two-pointers",
+   "dp-1d"
+  ],
+  "why": "If the tank goes negative, no station up to here can be the start, so restart from the next one. One pass suffices.",
+  "trap": "It keeps a running sum like prefix sums, but the reset-and-restart choice is the greedy insight."
+ }
+]

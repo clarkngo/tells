@@ -1,0 +1,50 @@
+[
+ {
+  "id": "s3-2017-typo",
+  "difficulty": 1,
+  "prompt": "On 28 February 2017, an AWS engineer debugging the S3 billing system entered one input of a routine command incorrectly and removed far more servers than intended in us-east-1.",
+  "tells": [
+   "entered one input of a routine command incorrectly"
+  ],
+  "answer": "manual-blast-radius",
+  "decoys": [
+   "global-push",
+   "untested-backups",
+   "cert-expired"
+  ],
+  "why": "The tool allowed removing too much capacity too fast. AWS changed it to remove capacity slowly and refuse to go below safe minimums.",
+  "trap": "Other services suffered because they depended on S3, but the trigger was a manual command with no guard."
+ },
+ {
+  "id": "facebook-2021-cmd",
+  "difficulty": 2,
+  "prompt": "On 4 October 2021, during routine maintenance, a command meant to check Facebook’s backbone capacity instead disconnected all of its data centres. An audit tool that should have stopped it had a bug.",
+  "tells": [
+   "a command meant to check Facebook’s backbone capacity"
+  ],
+  "answer": "manual-blast-radius",
+  "decoys": [
+   "global-push",
+   "time-bug",
+   "cert-expired"
+  ],
+  "why": "One command took the whole backbone down, and the safety check failed. Commands with global effect need strong guards.",
+  "trap": "What happened next involved DNS and hidden dependencies, but this question is about the trigger."
+ },
+ {
+  "id": "gitlab-2017-rm",
+  "difficulty": 2,
+  "prompt": "On 31 January 2017, a tired GitLab engineer fixing replication ran a delete command on the primary database server, thinking it was the secondary.",
+  "tells": [
+   "thinking it was the secondary"
+  ],
+  "answer": "manual-blast-radius",
+  "decoys": [
+   "cascading-overload",
+   "cert-expired",
+   "time-bug"
+  ],
+  "why": "Similar-looking terminals and a destructive command with no confirmation. Make production obvious and destructive actions hard.",
+  "trap": "The recovery was worse because backups failed, but the trigger was the wrong-server command."
+ }
+]

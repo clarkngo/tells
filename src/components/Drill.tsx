@@ -956,6 +956,7 @@ const KIND_LABEL: Record<ProblemKind, string> = {
   complexity: 'Name the complexity',
   better: 'Pick the better solution',
   comment: 'Review comment',
+  pattern: 'Name the pattern',
 };
 const DSA = new Map(dsaPatterns.map((p) => [p.slug, p]));
 

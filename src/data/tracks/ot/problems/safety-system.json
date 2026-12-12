@@ -1,0 +1,98 @@
+[
+ {
+  "id": "high-trip",
+  "difficulty": 1,
+  "prompt": "If reactor pressure goes above a limit, a separate system closes the feed valves and vents, whatever the control system is doing.",
+  "tells": [
+   "a separate system closes the feed valves"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "plc-logic",
+   "control-loop",
+   "alarm-management"
+  ],
+  "why": "An SIS acts independently to take the process to a safe state.",
+  "trap": "An interlock in the PLC is not independent; the SIS has its own sensors, logic and valves."
+ },
+ {
+  "id": "separate-sensor",
+  "difficulty": 2,
+  "prompt": "The safety trip uses its own pressure transmitter, not the one the control loop uses.",
+  "tells": [
+   "its own pressure transmitter"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "field-devices",
+   "control-loop",
+   "plc-logic"
+  ],
+  "why": "Independence: a failed shared sensor would blind both control and protection at once.",
+  "trap": "It is a sensor detail, but the reason is safety-system independence."
+ },
+ {
+  "id": "bypass",
+  "difficulty": 2,
+  "prompt": "During maintenance a trip is bypassed, and the plant restarts with the bypass still in place.",
+  "tells": [
+   "the bypass still in place"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "alarm-management",
+   "plc-logic",
+   "scada-hmi"
+  ],
+  "why": "Bypasses must be authorised, time-limited and tracked. A forgotten bypass removes the protection.",
+  "trap": "An alarm should flag it, but the hazard is a defeated safety function."
+ },
+ {
+  "id": "sil",
+  "difficulty": 3,
+  "prompt": "The risk study says this protection must reduce the chance of an explosion by a factor of 100 to 1,000.",
+  "tells": [
+   "by a factor of 100 to 1,000"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "control-loop",
+   "plc-logic",
+   "alarm-management"
+  ],
+  "why": "A risk reduction factor of 100–1,000 corresponds to SIL 2. Higher SIL needs more reliable design and testing.",
+  "trap": "It is not a control setting; it sets the safety function’s required integrity."
+ },
+ {
+  "id": "proof-test",
+  "difficulty": 2,
+  "prompt": "Every year the team forces a test trip to check the shutdown valve actually closes.",
+  "tells": [
+   "forces a test trip"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "field-devices",
+   "historian",
+   "plc-logic"
+  ],
+  "why": "Proof testing finds dangerous failures that would stay hidden until a real demand.",
+  "trap": "It tests a valve, but the reason is verifying the safety function."
+ },
+ {
+  "id": "spurious",
+  "difficulty": 3,
+  "prompt": "A faulty switch keeps tripping the plant when nothing is wrong, and operators ask to disable it.",
+  "tells": [
+   "keeps tripping the plant when nothing is wrong"
+  ],
+  "answer": "safety-system",
+  "decoys": [
+   "alarm-management",
+   "field-devices",
+   "control-loop"
+  ],
+  "why": "Spurious trips erode trust in the SIS. The answer is voting (for example 2-out-of-3 sensors) or repair, not disabling it.",
+  "trap": "It feels like a nuisance alarm, but it is a safety function behaving badly."
+ }
+]

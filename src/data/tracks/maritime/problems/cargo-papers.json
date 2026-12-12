@@ -1,0 +1,102 @@
+[
+ {
+  "id": "bol-title",
+  "difficulty": 2,
+  "prompt": "Cargo is sold while still at sea, and the buyer collects it at the port by presenting the original document the carrier issued.",
+  "tells": [
+   "sold while still at sea",
+   "original document the carrier issued"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "pollution-rules",
+   "passage-plan",
+   "distress-comms"
+  ],
+  "why": "A bill of lading is a document of title: whoever holds the original can claim the goods, so cargo can be sold in transit.",
+  "trap": "It is also a receipt and evidence of the contract, but here its title role matters."
+ },
+ {
+  "id": "vgm",
+  "difficulty": 1,
+  "prompt": "The terminal refuses to load a container because the shipper has not supplied its weighed gross mass.",
+  "tells": [
+   "weighed gross mass"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "ship-stability",
+   "pollution-rules",
+   "passage-plan"
+  ],
+  "why": "Under SOLAS since 2016, a container needs a verified gross mass before loading, because misdeclared weights have caused stack collapses and stability errors.",
+  "trap": "Weight feeds the stability plan, but the refusal is about missing paperwork."
+ },
+ {
+  "id": "misdeclared-dg",
+  "difficulty": 2,
+  "prompt": "A fire starts in a box declared as \"general cargo\" that actually held a chemical that reacts with heat.",
+  "tells": [
+   "declared as \"general cargo\"",
+   "actually held a chemical"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "pollution-rules",
+   "distress-comms",
+   "ship-stability"
+  ],
+  "why": "Undeclared dangerous goods skip the IMDG Code’s stowage and segregation rules, which is why misdeclaration is a major cause of container ship fires.",
+  "trap": "The fire becomes a distress case, but the root cause is a false declaration."
+ },
+ {
+  "id": "lashing",
+  "difficulty": 2,
+  "prompt": "Before heavy weather, the crew checks container twistlocks and lashing rods against the cargo securing manual.",
+  "tells": [
+   "twistlocks and lashing rods",
+   "cargo securing manual"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "ship-stability",
+   "passage-plan",
+   "distress-comms"
+  ],
+  "why": "Cargo must be secured as the approved manual says; parametric rolling and heavy seas can tear lashings loose and lose boxes overboard.",
+  "trap": "Stability affects the forces, but the task here is securing cargo."
+ },
+ {
+  "id": "clean-bol",
+  "difficulty": 3,
+  "prompt": "Several bags are torn when loaded, and the master refuses to sign a bill of lading that says \"shipped in apparent good order\".",
+  "tells": [
+   "bags are torn",
+   "apparent good order"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "pollution-rules",
+   "distress-comms",
+   "passage-plan"
+  ],
+  "why": "The bill of lading records the condition of goods. Signing it \"clean\" when they are damaged makes the carrier liable for damage it did not cause.",
+  "trap": "It is a legal document question, not a loading safety one."
+ },
+ {
+  "id": "segregation",
+  "difficulty": 3,
+  "prompt": "The stowage plan puts an oxidiser next to a flammable liquid, and the planner moves one of them several bays away.",
+  "tells": [
+   "oxidiser next to a flammable liquid"
+  ],
+  "answer": "cargo-papers",
+  "decoys": [
+   "ship-stability",
+   "pollution-rules",
+   "under-keel"
+  ],
+  "why": "The IMDG Code sets segregation distances between incompatible dangerous goods.",
+  "trap": "Moving boxes changes weights, but the reason here is keeping hazards apart."
+ }
+]

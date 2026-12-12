@@ -1,0 +1,67 @@
+[
+ {
+  "id": "crowdstrike-2024",
+  "difficulty": 1,
+  "prompt": "On 19 July 2024, CrowdStrike sent a content update for its Falcon sensor to Windows machines everywhere at once. About 8.5 million devices crashed, grounding flights and stalling hospitals.",
+  "tells": [
+   "to Windows machines everywhere at once"
+  ],
+  "answer": "global-push",
+  "decoys": [
+   "counter-limit",
+   "time-bug",
+   "cert-expired"
+  ],
+  "why": "A faulty update reached every customer before anyone could see it fail. CrowdStrike’s fixes included staged rollouts with canary groups and letting customers choose when to take updates.",
+  "trap": "The crash was a bug in reading the file, but what turned a bug into a worldwide outage was the all-at-once delivery."
+ },
+ {
+  "id": "cloudflare-2019-push",
+  "difficulty": 2,
+  "prompt": "On 2 July 2019, a new Cloudflare firewall rule was deployed to every server worldwide in one step instead of gradually, and traffic across its network failed for about 27 minutes.",
+  "tells": [
+   "deployed to every server worldwide in one step"
+  ],
+  "answer": "global-push",
+  "decoys": [
+   "manual-blast-radius",
+   "hidden-dependency",
+   "cert-expired"
+  ],
+  "why": "Firewall rules used a fast path that skipped staged rollout. Afterwards Cloudflare put rule changes through the same staged process as code.",
+  "trap": "The rule itself had a bad regex, but this question is about why it hit everything at once."
+ },
+ {
+  "id": "google-cloud-2025",
+  "difficulty": 3,
+  "prompt": "On 12 June 2025, a policy change with unexpected blank fields replicated to every Google Cloud region within seconds. New code that read it had no feature flag, so it crashed everywhere before it could be switched off.",
+  "tells": [
+   "replicated to every Google Cloud region within seconds",
+   "had no feature flag"
+  ],
+  "answer": "global-push",
+  "decoys": [
+   "hidden-dependency",
+   "cascading-overload",
+   "old-code-new-context"
+  ],
+  "why": "Global, instant replication plus code with no kill switch meant there was no small first failure to catch. The fix: flag-guard new paths and roll data changes out gradually.",
+  "trap": "Many services depended on the crashing component, but the root of the spread was the instant global change."
+ },
+ {
+  "id": "canary-lesson",
+  "difficulty": 2,
+  "prompt": "After several outages caused by configuration pushes, a company requires every change, including config, to go to 1% of servers and wait before going wider.",
+  "tells": [
+   "go to 1% of servers and wait"
+  ],
+  "answer": "global-push",
+  "decoys": [
+   "manual-blast-radius",
+   "untested-backups",
+   "hidden-dependency"
+  ],
+  "why": "Treat config like code: canary it. Many big outages came from config, not code.",
+  "trap": "It is a process change, but it targets all-at-once pushes."
+ }
+]

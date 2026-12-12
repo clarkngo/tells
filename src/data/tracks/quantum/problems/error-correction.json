@@ -1,0 +1,98 @@
+[
+ {
+  "id": "logical",
+  "difficulty": 1,
+  "prompt": "One reliable qubit is built from dozens of noisy physical qubits working together.",
+  "tells": [
+   "dozens of noisy physical qubits"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "decoherence",
+   "qubit-entanglement",
+   "superposition"
+  ],
+  "why": "A logical qubit encodes information across many physical qubits so errors can be fixed.",
+  "trap": "Noise is the problem; this is the solution."
+ },
+ {
+  "id": "syndrome",
+  "difficulty": 3,
+  "prompt": "Helper qubits are measured to learn whether an error happened, without measuring the data itself.",
+  "tells": [
+   "without measuring the data itself"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "measurement",
+   "qubit-entanglement",
+   "decoherence"
+  ],
+  "why": "Syndrome measurement reveals errors without collapsing the encoded information.",
+  "trap": "It involves measurement, but its purpose is error correction."
+ },
+ {
+  "id": "threshold",
+  "difficulty": 2,
+  "prompt": "If physical error rates are below a certain level, making the code bigger makes the logical qubit better, not worse.",
+  "tells": [
+   "below a certain level"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "decoherence",
+   "grover-search",
+   "superposition"
+  ],
+  "why": "The threshold theorem: below threshold, bigger codes suppress errors exponentially.",
+  "trap": "It depends on noise levels, but the result is about error correction."
+ },
+ {
+  "id": "willow",
+  "difficulty": 3,
+  "prompt": "In 2024 Google reported that its logical error rate fell each time it grew the surface code from distance 3 to 5 to 7.",
+  "tells": [
+   "grew the surface code from distance 3 to 5 to 7"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "decoherence",
+   "shor-crypto",
+   "interference"
+  ],
+  "why": "Operating below threshold: larger codes gave better logical qubits, a key milestone.",
+  "trap": "It is a hardware result, but what it shows is error correction working."
+ },
+ {
+  "id": "overhead",
+  "difficulty": 2,
+  "prompt": "Estimates say breaking RSA-2048 needs thousands of logical qubits, which could mean around a million physical ones.",
+  "tells": [
+   "around a million physical ones"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "shor-crypto",
+   "decoherence",
+   "grover-search"
+  ],
+  "why": "Error-correction overhead multiplies qubit counts. The task is Shor’s, but the multiplier comes from error correction.",
+  "trap": "Shor is the algorithm, but the gap between logical and physical counts is error correction."
+ },
+ {
+  "id": "no-copy-backup",
+  "difficulty": 2,
+  "prompt": "Classical memory protects data with copies, but a quantum computer cannot simply copy an unknown qubit three times.",
+  "tells": [
+   "cannot simply copy an unknown qubit"
+  ],
+  "answer": "error-correction",
+  "decoys": [
+   "qubit-entanglement",
+   "measurement",
+   "superposition"
+  ],
+  "why": "The no-cloning theorem rules out simple repetition, so quantum codes spread information through entanglement instead.",
+  "trap": "Entanglement is the tool, but the problem being solved is error correction."
+ }
+]

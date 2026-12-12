@@ -1,0 +1,98 @@
+[
+ {
+  "id": "modbus-write",
+  "difficulty": 1,
+  "prompt": "A tester on the control network sends one Modbus write and changes a pump setpoint. No password was needed.",
+  "tells": [
+   "No password was needed"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "ot-segmentation",
+   "remote-access",
+   "patch-uptime"
+  ],
+  "why": "Classic Modbus has no authentication: any device that can reach it can read and write.",
+  "trap": "Segmentation limits who can reach it, but the weakness shown is in the protocol."
+ },
+ {
+  "id": "replay",
+  "difficulty": 2,
+  "prompt": "An attacker records a valid \"open breaker\" command and sends it again later; the device obeys.",
+  "tells": [
+   "sends it again later; the device obeys"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "remote-access",
+   "sis-attack",
+   "ot-asset-inventory"
+  ],
+  "why": "Without authentication or message freshness, recorded commands can be replayed.",
+  "trap": "It needs network access first, but the protocol is what accepts it."
+ },
+ {
+  "id": "secure-variant",
+  "difficulty": 2,
+  "prompt": "The utility upgrades to a version of its protocol that checks a key on critical commands before acting.",
+  "tells": [
+   "checks a key on critical commands"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "patch-uptime",
+   "ot-segmentation",
+   "remote-access"
+  ],
+  "why": "Secure protocol variants (DNP3 Secure Authentication, OPC UA security modes, Modbus/TCP Security) add authentication.",
+  "trap": "It is an upgrade, but the gap it closes is missing authentication."
+ },
+ {
+  "id": "stop-cpu",
+  "difficulty": 3,
+  "prompt": "A single unauthenticated network packet puts a controller into stop mode, halting the line.",
+  "tells": [
+   "single unauthenticated network packet"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "patch-uptime",
+   "ot-asset-inventory",
+   "ot-segmentation"
+  ],
+  "why": "Many controllers accept run/stop and program commands from anyone who can reach them.",
+  "trap": "Patching may help some models, but the root issue is the unauthenticated command."
+ },
+ {
+  "id": "spoof-reading",
+  "difficulty": 3,
+  "prompt": "Someone on the network injects fake level readings, so operators see a normal tank while it overfills.",
+  "tells": [
+   "injects fake level readings"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "ot-asset-inventory",
+   "sis-attack",
+   "removable-media"
+  ],
+  "why": "With no message authentication, data can be spoofed as easily as commands.",
+  "trap": "It fools the operators, but the weakness is trusting unauthenticated data."
+ },
+ {
+  "id": "monitor-writes",
+  "difficulty": 2,
+  "prompt": "Because the protocol cannot be secured soon, the team alerts on any write command from a host that is not the SCADA server.",
+  "tells": [
+   "alerts on any write command"
+  ],
+  "answer": "no-auth-protocol",
+  "decoys": [
+   "ot-asset-inventory",
+   "patch-uptime",
+   "ot-segmentation"
+  ],
+  "why": "Monitoring for unexpected writes is a common control while protocols lack authentication.",
+  "trap": "It uses network monitoring, but it compensates for the protocol’s missing authentication."
+ }
+]

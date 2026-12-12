@@ -1,0 +1,99 @@
+[
+ {
+  "id": "nuc-lights",
+  "difficulty": 1,
+  "prompt": "At night you see a ship showing two all-round red lights in a vertical line and no masthead light.",
+  "tells": [
+   "two all-round red lights in a vertical line"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "give-way",
+   "distress-comms",
+   "ship-stability"
+  ],
+  "why": "Two all-round reds in a line mean not under command: the ship cannot manoeuvre as the rules require. By day it shows two black balls.",
+  "trap": "You will need to keep clear, but the question is reading what the lights say."
+ },
+ {
+  "id": "anchor-ball",
+  "difficulty": 1,
+  "prompt": "By day, a ship near the harbour entrance shows one black ball in the fore part of the ship.",
+  "tells": [
+   "one black ball"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "give-way",
+   "passage-plan",
+   "cargo-papers"
+  ],
+  "why": "One black ball forward is the day shape for a ship at anchor.",
+  "trap": "Do not confuse it with two balls (not under command) or ball-diamond-ball (restricted in ability to manoeuvre)."
+ },
+ {
+  "id": "five-blasts",
+  "difficulty": 2,
+  "prompt": "The ship crossing ahead sounds five short and rapid blasts on its whistle.",
+  "tells": [
+   "five short and rapid blasts"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "distress-comms",
+   "give-way",
+   "pollution-rules"
+  ],
+  "why": "Five or more short blasts means \"I doubt your intentions or actions\": you are not doing enough to avoid collision.",
+  "trap": "It is a warning signal, not a distress signal."
+ },
+ {
+  "id": "one-short",
+  "difficulty": 1,
+  "prompt": "A ship in sight of you sounds one short blast and starts to turn.",
+  "tells": [
+   "one short blast"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "give-way",
+   "distress-comms",
+   "under-keel"
+  ],
+  "why": "One short blast: \"I am altering my course to starboard\". Two short is to port, three short is operating astern propulsion.",
+  "trap": "The signal describes a manoeuvre; it does not by itself change who gives way."
+ },
+ {
+  "id": "ram-shape",
+  "difficulty": 2,
+  "prompt": "A ship laying a cable shows a ball, a diamond and a ball in a vertical line.",
+  "tells": [
+   "a ball, a diamond and a ball"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "ship-stability",
+   "cargo-papers",
+   "passage-plan"
+  ],
+  "why": "Ball-diamond-ball (red-white-red lights at night) means restricted in ability to manoeuvre because of the work it is doing.",
+  "trap": "Two balls would be not under command; here the ship works fine but its job limits it."
+ },
+ {
+  "id": "fog-signal",
+  "difficulty": 2,
+  "prompt": "In thick fog, you hear one prolonged blast roughly every two minutes from somewhere ahead.",
+  "tells": [
+   "one prolonged blast",
+   "every two minutes"
+  ],
+  "answer": "lights-shapes",
+  "decoys": [
+   "distress-comms",
+   "passage-plan",
+   "give-way"
+  ],
+  "why": "One prolonged blast at intervals of not more than two minutes is a power-driven ship making way through the water in restricted visibility.",
+  "trap": "It is not a distress call; it is the fog signal telling you what kind of ship is out there."
+ }
+]

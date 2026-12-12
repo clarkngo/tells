@@ -1,0 +1,98 @@
+[
+ {
+  "id": "trend",
+  "difficulty": 1,
+  "prompt": "An engineer pulls up three months of tank temperature values to see when the slow rise began.",
+  "tells": [
+   "three months of tank temperature values"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "scada-hmi",
+   "control-loop",
+   "alarm-management"
+  ],
+  "why": "Long-term storage of tag values is the historian’s job.",
+  "trap": "An HMI shows now; the historian shows history."
+ },
+ {
+  "id": "deadband-compress",
+  "difficulty": 3,
+  "prompt": "A short pressure spike is missing from stored data because values only get saved when they change by more than 2%.",
+  "tells": [
+   "only get saved when they change by more than 2%"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "field-protocols",
+   "field-devices",
+   "alarm-management"
+  ],
+  "why": "Historian compression with a deadband drops small or brief changes. Set it tighter for tags used in investigations.",
+  "trap": "Report by exception is a protocol idea; here the storage setting lost the data."
+ },
+ {
+  "id": "sample-rate",
+  "difficulty": 2,
+  "prompt": "A vibration problem cycles every half second, but the data is stored once a minute, so the trend looks flat.",
+  "tells": [
+   "stored once a minute"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "field-devices",
+   "control-loop",
+   "field-protocols"
+  ],
+  "why": "Sampling too slowly hides fast behaviour (aliasing). Match the sample rate to what you need to see.",
+  "trap": "The sensor sees the vibration; the storage rate throws it away."
+ },
+ {
+  "id": "incident-review",
+  "difficulty": 2,
+  "prompt": "After a trip, the team lines up every tag value and alarm with timestamps to rebuild the sequence of events.",
+  "tells": [
+   "rebuild the sequence of events"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "alarm-management",
+   "safety-system",
+   "scada-hmi"
+  ],
+  "why": "Time-aligned historical data is how incidents are investigated.",
+  "trap": "Alarms are part of the record, but the tool is the historian."
+ },
+ {
+  "id": "time-sync",
+  "difficulty": 3,
+  "prompt": "Events from two controllers appear in the wrong order because their clocks differ by 4 seconds.",
+  "tells": [
+   "clocks differ by 4 seconds"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "field-protocols",
+   "plc-logic",
+   "alarm-management"
+  ],
+  "why": "Without clock sync (NTP or PTP), stored timestamps can misorder events.",
+  "trap": "It is not a logic bug; the recorded times are wrong."
+ },
+ {
+  "id": "kpi-report",
+  "difficulty": 1,
+  "prompt": "Each morning a report shows yesterday’s total production and energy use, built from stored meter readings.",
+  "tells": [
+   "built from stored meter readings"
+  ],
+  "answer": "historian",
+  "decoys": [
+   "scada-hmi",
+   "alarm-management",
+   "control-loop"
+  ],
+  "why": "Historian data feeds production and energy reports.",
+  "trap": "SCADA shows live values; reports come from stored ones."
+ }
+]

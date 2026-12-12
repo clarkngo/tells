@@ -1,0 +1,98 @@
+[
+ {
+  "id": "sqrt",
+  "difficulty": 1,
+  "prompt": "Searching an unsorted list of a million items takes about a thousand quantum steps instead of a million.",
+  "tells": [
+   "about a thousand quantum steps"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "shor-crypto",
+   "interference",
+   "superposition"
+  ],
+  "why": "Grover’s algorithm finds a marked item in about √N steps: a quadratic speedup.",
+  "trap": "Shor gives exponential speedups for structured problems; this is unstructured search."
+ },
+ {
+  "id": "aes-256",
+  "difficulty": 2,
+  "prompt": "Security guidance says to use 256-bit symmetric keys to stay safe against quantum attackers.",
+  "tells": [
+   "256-bit symmetric keys"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "shor-crypto",
+   "qubit-entanglement",
+   "error-correction"
+  ],
+  "why": "Grover roughly halves effective key strength, so AES-256 keeps a large margin. Symmetric crypto is not broken.",
+  "trap": "Shor breaks public-key crypto, not AES."
+ },
+ {
+  "id": "overshoot",
+  "difficulty": 3,
+  "prompt": "Running too many search iterations makes the chance of finding the answer go down again.",
+  "tells": [
+   "too many search iterations"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "decoherence",
+   "measurement",
+   "interference"
+  ],
+  "why": "Grover rotates amplitude toward the answer; going past the optimal count rotates it away. Stop near (π/4)√N iterations.",
+  "trap": "It is not noise; the algorithm overshoots."
+ },
+ {
+  "id": "oracle",
+  "difficulty": 2,
+  "prompt": "The algorithm needs a step that recognises a correct answer and flips the sign of its amplitude.",
+  "tells": [
+   "recognises a correct answer"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "shor-crypto",
+   "qubit-entanglement",
+   "measurement"
+  ],
+  "why": "Grover needs an oracle that marks solutions; then amplitude amplification boosts them.",
+  "trap": "Flipping signs is interference, but the algorithm described is Grover’s."
+ },
+ {
+  "id": "not-np",
+  "difficulty": 3,
+  "prompt": "A startup claims quantum computers will solve any NP-complete problem instantly.",
+  "tells": [
+   "any NP-complete problem instantly"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "shor-crypto",
+   "superposition",
+   "interference"
+  ],
+  "why": "For generic search, Grover’s quadratic speedup is provably the best possible; no exponential speedup is known for NP-complete problems.",
+  "trap": "Superposition is the usual misconception; the real bound comes from search."
+ },
+ {
+  "id": "constant-factors",
+  "difficulty": 2,
+  "prompt": "For a modest search problem, a fast classical computer still wins because each quantum step is much slower and needs error correction.",
+  "tells": [
+   "each quantum step is much slower"
+  ],
+  "answer": "grover-search",
+  "decoys": [
+   "error-correction",
+   "decoherence",
+   "shor-crypto"
+  ],
+  "why": "A quadratic speedup can be swallowed by slower, error-corrected quantum operations for practical sizes.",
+  "trap": "Error correction adds cost, but the question is whether Grover’s modest speedup pays off."
+ }
+]

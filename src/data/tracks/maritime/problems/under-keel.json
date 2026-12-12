@@ -1,0 +1,103 @@
+[
+ {
+  "id": "squat-speed",
+  "difficulty": 2,
+  "prompt": "A loaded ship enters a shallow, narrow channel at full speed and its bow sits noticeably lower than at slow speed.",
+  "tells": [
+   "shallow, narrow channel at full speed",
+   "noticeably lower"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "ship-stability",
+   "passage-plan",
+   "lights-shapes"
+  ],
+  "why": "Squat: a moving ship sinks deeper in shallow, confined water, and squat grows roughly with the square of speed. Slow down to win clearance back.",
+  "trap": "Trim changes look like a loading problem, but here it comes from speed in shallow water."
+ },
+ {
+  "id": "tide-add",
+  "difficulty": 1,
+  "prompt": "The chart shows 9.0 m at the berth. The ship draws 9.6 m, and high water today gives a height of tide of 2.1 m.",
+  "tells": [
+   "The chart shows 9.0 m",
+   "height of tide of 2.1 m"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "passage-plan",
+   "ship-stability",
+   "cargo-papers"
+  ],
+  "why": "Depths on the chart are below chart datum. Depth now is 9.0 + 2.1 = 11.1 m, leaving 1.5 m under the keel before squat and margins.",
+  "trap": "It is not a stability issue; the question is how much water is under the hull."
+ },
+ {
+  "id": "fresh-water",
+  "difficulty": 2,
+  "prompt": "A ship loaded to its marks in sea water sails up a river into fresh water and its draft increases.",
+  "tells": [
+   "into fresh water",
+   "its draft increases"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "ship-stability",
+   "pollution-rules",
+   "cargo-papers"
+  ],
+  "why": "Fresh water is less dense, so the ship sinks deeper (the fresh water allowance). The extra draft eats into clearance.",
+  "trap": "Load line marks include a fresh water mark, but here the effect to watch is less water under the keel."
+ },
+ {
+  "id": "heel-draft",
+  "difficulty": 3,
+  "prompt": "A wide ship turning hard in a shallow channel heels several degrees, and the pilot warns about the bilge.",
+  "tells": [
+   "heels several degrees",
+   "warns about the bilge"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "ship-stability",
+   "give-way",
+   "passage-plan"
+  ],
+  "why": "Heel lowers the turn of the bilge on one side, increasing effective draft, so a wide ship can touch bottom while turning.",
+  "trap": "Heeling sounds like stability, but the danger here is the bottom, not capsizing."
+ },
+ {
+  "id": "ukc-policy",
+  "difficulty": 2,
+  "prompt": "The company policy says the ship must keep at least 10% of its draft as water under the keel in port approaches, including squat.",
+  "tells": [
+   "at least 10% of its draft as water under the keel"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "passage-plan",
+   "ship-stability",
+   "pollution-rules"
+  ],
+  "why": "An under-keel clearance policy sets a minimum margin. Squat, tide error and swell all come out of it.",
+  "trap": "It feeds into the passage plan, but the rule itself is about clearance."
+ },
+ {
+  "id": "falling-tide",
+  "difficulty": 2,
+  "prompt": "A ship planned to cross a sandbar at high water but is delayed four hours. The tide is now falling.",
+  "tells": [
+   "cross a sandbar",
+   "tide is now falling"
+  ],
+  "answer": "under-keel",
+  "decoys": [
+   "passage-plan",
+   "lights-shapes",
+   "cargo-papers"
+  ],
+  "why": "The crossing only works within a tidal window. Late, there is less water over the bar, so recompute the clearance or wait for the next window.",
+  "trap": "Replanning is needed, but the cause is lost depth over the bar."
+ }
+]

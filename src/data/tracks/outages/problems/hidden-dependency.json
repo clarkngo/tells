@@ -1,0 +1,66 @@
+[
+ {
+  "id": "s3-dashboard",
+  "difficulty": 1,
+  "prompt": "During the 2017 S3 outage, the AWS status dashboard kept showing everything was fine, because the status page itself depended on S3.",
+  "tells": [
+   "the status page itself depended on S3"
+  ],
+  "answer": "hidden-dependency",
+  "decoys": [
+   "manual-blast-radius",
+   "cert-expired",
+   "time-bug"
+  ],
+  "why": "The tool for reporting the outage depended on the failing service. AWS posted updates on Twitter until it was fixed.",
+  "trap": "The trigger was a manual command; this question is about why the dashboard failed too."
+ },
+ {
+  "id": "facebook-2021-dns",
+  "difficulty": 2,
+  "prompt": "In the 2021 Facebook outage, its DNS servers stopped announcing themselves when they lost contact with the data centres, so facebook.com could not be found. Engineers’ internal tools depended on the same network.",
+  "tells": [
+   "internal tools depended on the same network"
+  ],
+  "answer": "hidden-dependency",
+  "decoys": [
+   "global-push",
+   "cascading-overload",
+   "time-bug"
+  ],
+  "why": "Recovery was slow because the tools to diagnose and fix the network relied on that network. Keep an out-of-band path.",
+  "trap": "A command triggered it, but the long recovery came from hidden dependencies."
+ },
+ {
+  "id": "aws-2025-dns",
+  "difficulty": 3,
+  "prompt": "On 20 October 2025, a race condition in DynamoDB’s automated DNS management left its us-east-1 endpoint with an empty record. Many AWS services that depended on DynamoDB, including launching new EC2 instances, failed with it.",
+  "tells": [
+   "Many AWS services that depended on DynamoDB"
+  ],
+  "answer": "hidden-dependency",
+  "decoys": [
+   "time-bug",
+   "counter-limit",
+   "cert-expired"
+  ],
+  "why": "A single regional database endpoint sat underneath many other services, so its DNS failure spread widely.",
+  "trap": "The race condition was the bug; the wide impact came from the dependency."
+ },
+ {
+  "id": "left-pad",
+  "difficulty": 1,
+  "prompt": "In March 2016, a developer removed an 11-line package called left-pad from npm, and builds of thousands of projects, including Babel and React, started failing.",
+  "tells": [
+   "an 11-line package called left-pad"
+  ],
+  "answer": "hidden-dependency",
+  "decoys": [
+   "old-code-new-context",
+   "global-push",
+   "counter-limit"
+  ],
+  "why": "A tiny package deep in the dependency tree was a single point of failure. npm then restricted unpublishing.",
+  "trap": "It is not old code; it is a dependency nobody knew they had."
+ }
+]

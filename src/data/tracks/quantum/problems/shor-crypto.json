@@ -1,0 +1,98 @@
+[
+ {
+  "id": "rsa",
+  "difficulty": 1,
+  "prompt": "A large enough fault-tolerant quantum computer could factor the numbers behind today’s RSA keys quickly.",
+  "tells": [
+   "factor the numbers behind today’s RSA keys"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "grover-search",
+   "error-correction",
+   "qubit-entanglement"
+  ],
+  "why": "Shor’s algorithm factors in polynomial time, breaking RSA (and elliptic-curve crypto via discrete logs).",
+  "trap": "Grover gives only a square-root speedup; factoring falls to Shor."
+ },
+ {
+  "id": "harvest",
+  "difficulty": 2,
+  "prompt": "Spy agencies may be recording encrypted traffic today to read it once quantum computers are ready.",
+  "tells": [
+   "recording encrypted traffic today"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "grover-search",
+   "qubit-entanglement",
+   "measurement"
+  ],
+  "why": "\"Harvest now, decrypt later\" is why long-lived secrets need post-quantum key exchange now.",
+  "trap": "Quantum key distribution is one response, but the threat named comes from Shor."
+ },
+ {
+  "id": "ml-kem",
+  "difficulty": 2,
+  "prompt": "In 2024 NIST published standards for new key-exchange and signature algorithms built on hard lattice problems.",
+  "tells": [
+   "built on hard lattice problems"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "qubit-entanglement",
+   "grover-search",
+   "error-correction"
+  ],
+  "why": "Post-quantum cryptography (ML-KEM, ML-DSA) replaces RSA and elliptic curves, which Shor breaks.",
+  "trap": "It is not quantum key distribution; these run on normal computers."
+ },
+ {
+  "id": "ecc-too",
+  "difficulty": 3,
+  "prompt": "A team assumes elliptic-curve keys are safe from quantum attack because they are not RSA.",
+  "tells": [
+   "elliptic-curve keys are safe"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "grover-search",
+   "interference",
+   "decoherence"
+  ],
+  "why": "Shor also solves discrete logarithms, so elliptic-curve crypto is equally at risk.",
+  "trap": "Grover is about symmetric keys; this is public-key crypto."
+ },
+ {
+  "id": "not-yet",
+  "difficulty": 2,
+  "prompt": "The largest number factored by Shor’s algorithm on real hardware is tiny compared with an RSA key.",
+  "tells": [
+   "tiny compared with an RSA key"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "error-correction",
+   "decoherence",
+   "grover-search"
+  ],
+  "why": "Running Shor at scale needs error-corrected machines that do not exist yet; the risk is in the future, but migration takes years.",
+  "trap": "Noise is why, but the question is about the state of the Shor threat."
+ },
+ {
+  "id": "crypto-agility",
+  "difficulty": 3,
+  "prompt": "A bank inventories every place it uses RSA so it can swap in new algorithms without rewriting everything.",
+  "tells": [
+   "inventories every place it uses RSA"
+  ],
+  "answer": "shor-crypto",
+  "decoys": [
+   "grover-search",
+   "error-correction",
+   "qubit-entanglement"
+  ],
+  "why": "Crypto-agility prepares for the post-quantum migration driven by Shor.",
+  "trap": "It is a planning step, and the reason is Shor."
+ }
+]

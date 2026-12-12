@@ -1,0 +1,99 @@
+[
+ {
+  "id": "flat-network",
+  "difficulty": 1,
+  "prompt": "An office laptop can ping the PLCs on the factory floor because everything sits on one network.",
+  "tells": [
+   "everything sits on one network"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "no-auth-protocol",
+   "ot-asset-inventory",
+   "remote-access"
+  ],
+  "why": "A flat network lets any IT compromise reach control devices. Split it into zones with controlled conduits.",
+  "trap": "The PLCs may also lack authentication, but the first problem is that they are reachable at all."
+ },
+ {
+  "id": "dmz",
+  "difficulty": 2,
+  "prompt": "The historian copy that business users read sits in a buffer network, and no traffic passes straight from IT to the controllers.",
+  "tells": [
+   "buffer network",
+   "no traffic passes straight"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "remote-access",
+   "it-spillover",
+   "ot-asset-inventory"
+  ],
+  "why": "An industrial DMZ holds shared services so IT and OT never talk directly.",
+  "trap": "It reduces IT-to-OT spread, but the control described is the network design."
+ },
+ {
+  "id": "data-diode",
+  "difficulty": 3,
+  "prompt": "A power plant sends live readings to its corporate network through a device that physically cannot carry traffic back.",
+  "tells": [
+   "physically cannot carry traffic back"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "no-auth-protocol",
+   "removable-media",
+   "remote-access"
+  ],
+  "why": "A data diode enforces one-way flow in hardware, so data leaves OT without opening a path in.",
+  "trap": "It blocks remote access too, but it is a conduit design choice."
+ },
+ {
+  "id": "firewall-any",
+  "difficulty": 2,
+  "prompt": "The firewall between IT and OT has a rule allowing any traffic from the office range \"to make support easier\".",
+  "tells": [
+   "allowing any traffic from the office range"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "remote-access",
+   "patch-uptime",
+   "ot-asset-inventory"
+  ],
+  "why": "An allow-any rule erases the zone boundary. Conduits should allow only the specific flows needed.",
+  "trap": "It was added for support, but the weakness is the conduit rule."
+ },
+ {
+  "id": "safety-zone",
+  "difficulty": 2,
+  "prompt": "The safety controllers share a switch and subnet with the HMIs and the engineering workstations.",
+  "tells": [
+   "share a switch and subnet with the HMIs"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "sis-attack",
+   "no-auth-protocol",
+   "ot-asset-inventory"
+  ],
+  "why": "Safety systems belong in their own zone. Sharing a network with control and engineering widens the paths to them.",
+  "trap": "An attack on the SIS is the risk, but the weakness named is zoning."
+ },
+ {
+  "id": "purdue-level",
+  "difficulty": 1,
+  "prompt": "An architect maps devices into levels: sensors at the bottom, controllers above, supervisory systems above that, then business IT.",
+  "tells": [
+   "maps devices into levels"
+  ],
+  "answer": "ot-segmentation",
+  "decoys": [
+   "ot-asset-inventory",
+   "no-auth-protocol",
+   "it-spillover"
+  ],
+  "why": "That is the Purdue model, used to decide where boundaries and conduits go.",
+  "trap": "Mapping devices also helps the inventory, but the model is about network layering."
+ }
+]

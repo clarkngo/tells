@@ -1,0 +1,86 @@
+[
+ {
+  "id": "k-largest",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "heap-top-k",
+  "prompt": "Return the k largest numbers from a long stream without sorting all of it.",
+  "tells": [
+   "k largest",
+   "without sorting all of it"
+  ],
+  "code": [
+   {
+    "src": "import heapq\n\ndef k_largest(stream, k):\n    heap = []\n    for x in stream:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return sorted(heap, reverse=True)",
+    "mark": [
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "heap-top-k",
+  "decoys": [
+   "binary-search",
+   "monotonic-stack",
+   "greedy"
+  ],
+  "why": "Keep a min-heap of size k; any bigger number replaces the smallest of the kept ones.",
+  "trap": "Sorting works but is O(n log n); the size-k heap is O(n log k)."
+ },
+ {
+  "id": "merge-sorted-lists",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "heap-top-k",
+  "prompt": "Merge several already sorted lists into one sorted list.",
+  "tells": [
+   "several already sorted lists"
+  ],
+  "code": [
+   {
+    "src": "import heapq\n\ndef merge_all(lists):\n    heap = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(heap)\n    out = []\n    while heap:\n        v, i, j = heapq.heappop(heap)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(heap, (lists[i][j + 1], i, j + 1))\n    return out",
+    "mark": [
+     4,
+     8,
+     11
+    ]
+   }
+  ],
+  "answer": "heap-top-k",
+  "decoys": [
+   "two-pointers",
+   "intervals",
+   "greedy"
+  ],
+  "why": "Put the head of each list in a heap; pop the smallest and push the next item from that list.",
+  "trap": "Two lists would be two pointers; many lists need a heap to choose the smallest head fast."
+ },
+ {
+  "id": "running-median",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "heap-top-k",
+  "prompt": "Numbers arrive one at a time. After each, report the median of everything so far.",
+  "tells": [
+   "After each, report the median"
+  ],
+  "code": [
+   {
+    "src": "import heapq\n\ndef medians(stream):\n    low, high, out = [], [], []\n    for x in stream:\n        heapq.heappush(low, -x)\n        heapq.heappush(high, -heapq.heappop(low))\n        if len(high) > len(low):\n            heapq.heappush(low, -heapq.heappop(high))\n        if len(low) > len(high):\n            out.append(-low[0])\n        else:\n            out.append((-low[0] + high[0]) / 2)\n    return out",
+    "mark": [
+     4,
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "heap-top-k",
+  "decoys": [
+   "binary-search",
+   "monotonic-stack",
+   "prefix-sum"
+  ],
+  "why": "Two heaps: a max-heap for the lower half and a min-heap for the upper half, kept balanced. The median sits at their tops.",
+  "trap": "Binary search with insort also works but each insert is O(n); two heaps make it O(log n)."
+ }
+]

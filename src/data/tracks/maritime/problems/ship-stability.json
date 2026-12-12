@@ -1,0 +1,102 @@
+[
+ {
+  "id": "slack-tanks",
+  "difficulty": 2,
+  "prompt": "Several ballast tanks are left half full, and the ship rolls further and recovers more slowly than expected.",
+  "tells": [
+   "left half full",
+   "recovers more slowly"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "under-keel",
+   "pollution-rules",
+   "cargo-papers"
+  ],
+  "why": "Free surface effect: liquid shifting in part-full tanks reduces effective GM. Keep tanks pressed full or empty where you can.",
+  "trap": "The tanks hold ballast water, but the issue is stability, not discharge."
+ },
+ {
+  "id": "ice-on-deck",
+  "difficulty": 2,
+  "prompt": "A fishing boat in freezing spray builds up thick ice on its masts and rails over several hours.",
+  "tells": [
+   "thick ice on its masts and rails"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "under-keel",
+   "distress-comms",
+   "lights-shapes"
+  ],
+  "why": "Ice adds weight high up, raising the centre of gravity and reducing GM. Crews knock ice off to keep the boat stable.",
+  "trap": "It may become a distress situation, but the cause is weight added high."
+ },
+ {
+  "id": "stiff-ship",
+  "difficulty": 3,
+  "prompt": "With heavy steel loaded deep in the holds, the ship rolls with short, violent jerks that damage lashings.",
+  "tells": [
+   "heavy steel loaded deep",
+   "short, violent jerks"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "cargo-papers",
+   "under-keel",
+   "passage-plan"
+  ],
+  "why": "Very low weight means a large GM: the ship is \"stiff\" and snaps back hard. Too much GM is uncomfortable and hard on cargo.",
+  "trap": "Lashings fail, but the cause is the stability the loading created."
+ },
+ {
+  "id": "tender-ship",
+  "difficulty": 2,
+  "prompt": "The ship rolls slowly and lazily, hanging at the end of each roll before coming back.",
+  "tells": [
+   "rolls slowly and lazily",
+   "hanging at the end"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "under-keel",
+   "lights-shapes",
+   "give-way"
+  ],
+  "why": "A long, slow roll is the sign of a small GM: a \"tender\" ship close to losing its righting ability.",
+  "trap": "Slow rolling feels comfortable; that is why it is easy to miss as a warning."
+ },
+ {
+  "id": "plimsoll",
+  "difficulty": 1,
+  "prompt": "At the loading port the mate checks that the marks on the ship’s side are not under water before signing off.",
+  "tells": [
+   "marks on the ship’s side"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "under-keel",
+   "cargo-papers",
+   "pollution-rules"
+  ],
+  "why": "Load line (Plimsoll) marks show the maximum safe loading for the season and water type, keeping enough freeboard and reserve buoyancy.",
+  "trap": "The mark is about how deep the ship may be loaded, not how much water is under it."
+ },
+ {
+  "id": "deck-cargo-high",
+  "difficulty": 2,
+  "prompt": "A feeder ship takes extra containers on the top tier of deck stacks, and the stability calculation shows GM falling below the minimum.",
+  "tells": [
+   "extra containers on the top tier",
+   "GM falling below the minimum"
+  ],
+  "answer": "ship-stability",
+  "decoys": [
+   "cargo-papers",
+   "passage-plan",
+   "under-keel"
+  ],
+  "why": "Weight on top raises G and lowers GM. Move heavy boxes lower or take ballast to restore stability.",
+  "trap": "Container paperwork matters too, but this is about where weight sits."
+ }
+]

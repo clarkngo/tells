@@ -1,0 +1,87 @@
+[
+ {
+  "id": "friend-circles",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "union-find",
+  "prompt": "People become friends in pairs over time. After all pairs, how many separate friend groups are there?",
+  "tells": [
+   "separate friend groups"
+  ],
+  "code": [
+   {
+    "src": "def groups(n, pairs):\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    for a, b in pairs:\n        parent[find(a)] = find(b)\n    return len({find(x) for x in range(n)})",
+    "mark": [
+     4,
+     11,
+     12
+    ]
+   }
+  ],
+  "answer": "union-find",
+  "decoys": [
+   "dfs",
+   "bfs",
+   "topo-sort"
+  ],
+  "why": "Each pair merges two groups; count the roots at the end.",
+  "trap": "DFS works on a fixed graph too, but the find/union structure is the giveaway in this code."
+ },
+ {
+  "id": "redundant-cable",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "union-find",
+  "prompt": "Cables are added one by one between servers. Return the first cable that connects two servers that were already connected.",
+  "tells": [
+   "already connected"
+  ],
+  "code": [
+   {
+    "src": "def first_extra(n, cables):\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            x = parent[x]\n        return x\n\n    for a, b in cables:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return (a, b)\n        parent[ra] = rb\n    return None",
+    "mark": [
+     10,
+     11,
+     13
+    ]
+   }
+  ],
+  "answer": "union-find",
+  "decoys": [
+   "topo-sort",
+   "dfs",
+   "greedy"
+  ],
+  "why": "Before each union, check whether both ends already share a root. If they do, this cable closes a loop.",
+  "trap": "Topological sort is for directed dependencies; these cables are undirected."
+ },
+ {
+  "id": "cheapest-network",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "union-find",
+  "prompt": "Connect every town with roads at the lowest total cost, given the cost of each possible road.",
+  "tells": [
+   "Connect every town",
+   "lowest total cost"
+  ],
+  "code": [
+   {
+    "src": "def min_cost(n, roads):\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            x = parent[x]\n        return x\n\n    total = used = 0\n    for cost, a, b in sorted(roads):\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n            total += cost\n            used += 1\n    return total if used == n - 1 else -1",
+    "mark": [
+     11,
+     12,
+     13
+    ]
+   }
+  ],
+  "answer": "union-find",
+  "decoys": [
+   "heap-top-k",
+   "greedy",
+   "bfs"
+  ],
+  "why": "Kruskal’s algorithm: take roads cheapest first and skip any that join towns already connected, which union-find checks.",
+  "trap": "Picking the cheapest first is greedy, but the line that decides each road is the union-find check."
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "remote-stations",
+  "difficulty": 1,
+  "prompt": "A water utility watches 40 unmanned pump stations from one control room and can start or stop pumps remotely.",
+  "tells": [
+   "40 unmanned pump stations",
+   "start or stop pumps remotely"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "plc-logic",
+   "field-protocols",
+   "historian"
+  ],
+  "why": "Supervisory control across remote sites from a central room is SCADA, usually talking to RTUs or PLCs at each site.",
+  "trap": "Protocols carry the commands, but the system described is SCADA."
+ },
+ {
+  "id": "hmi-mimic",
+  "difficulty": 1,
+  "prompt": "The operator’s screen shows a drawing of the tanks with live levels and lets them change a valve to open.",
+  "tells": [
+   "operator’s screen",
+   "live levels"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "historian",
+   "plc-logic",
+   "alarm-management"
+  ],
+  "why": "The operator display is the HMI.",
+  "trap": "It shows values, but it is not the historian: that stores them over time."
+ },
+ {
+  "id": "stale-data",
+  "difficulty": 2,
+  "prompt": "A screen shows a tank at 62% for an hour. The comms link to that site had dropped, but the value was not marked as old.",
+  "tells": [
+   "comms link to that site had dropped",
+   "not marked as old"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "field-protocols",
+   "historian",
+   "field-devices"
+  ],
+  "why": "SCADA must flag stale or bad-quality data. Showing the last value as if live misleads operators.",
+  "trap": "The link failure is the trigger, but the design flaw is in how SCADA displays it."
+ },
+ {
+  "id": "operator-command",
+  "difficulty": 2,
+  "prompt": "An operator changes a temperature setpoint on the screen, and the new value is written down to the controller.",
+  "tells": [
+   "changes a temperature setpoint on the screen"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "control-loop",
+   "plc-logic",
+   "historian"
+  ],
+  "why": "The HMI/SCADA layer sends operator commands to the controller; the loop then acts on the new target.",
+  "trap": "The control loop uses the setpoint, but the change is made through the HMI."
+ },
+ {
+  "id": "high-performance",
+  "difficulty": 3,
+  "prompt": "A new display design uses grey backgrounds and reserves bright colour only for abnormal conditions.",
+  "tells": [
+   "reserves bright colour only for abnormal conditions"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "alarm-management",
+   "historian",
+   "plc-logic"
+  ],
+  "why": "High-performance HMI design keeps screens calm so abnormal states stand out.",
+  "trap": "It helps with alarms, but this is about the display design itself."
+ },
+ {
+  "id": "rtu-poll",
+  "difficulty": 2,
+  "prompt": "Each remote site has a small box that gathers local readings and answers the central system when asked.",
+  "tells": [
+   "small box that gathers local readings"
+  ],
+  "answer": "scada-hmi",
+  "decoys": [
+   "field-protocols",
+   "field-devices",
+   "plc-logic"
+  ],
+  "why": "An RTU at each site gathers data for SCADA.",
+  "trap": "Polling is a protocol behaviour, but the device described is part of the SCADA architecture."
+ }
+]

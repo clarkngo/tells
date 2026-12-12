@@ -1,0 +1,86 @@
+[
+ {
+  "id": "prefix-count",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "trie",
+  "prompt": "Store a dictionary of words so you can quickly count how many start with a given prefix.",
+  "tells": [
+   "start with a given prefix"
+  ],
+  "code": [
+   {
+    "src": "class Trie:\n    def __init__(self):\n        self.root = {}\n\n    def add(self, word):\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {'#': 0})\n            node['#'] += 1\n\n    def count(self, prefix):\n        node = self.root\n        for ch in prefix:\n            if ch not in node:\n                return 0\n            node = node[ch]\n        return node['#'] if prefix else -1",
+    "mark": [
+     3,
+     8,
+     16
+    ]
+   }
+  ],
+  "answer": "trie",
+  "decoys": [
+   "binary-search",
+   "prefix-sum",
+   "dfs"
+  ],
+  "why": "Each node is a letter; storing a count at every node answers prefix queries in the prefix’s length.",
+  "trap": "A sorted list with binary search also works, but this code builds a letter tree."
+ },
+ {
+  "id": "autocomplete",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "trie",
+  "prompt": "As a user types, suggest stored words that begin with what they have typed so far.",
+  "tells": [
+   "begin with what they have typed"
+  ],
+  "code": [
+   {
+    "src": "def build(words):\n    root = {}\n    for w in words:\n        node = root\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node['$'] = w\n    return root\n\ndef suggest(root, typed):\n    node = root\n    for ch in typed:\n        node = node.get(ch)\n        if node is None:\n            return []\n    out, stack = [], [node]\n    while stack:\n        n = stack.pop()\n        out += [v for k, v in n.items() if k == '$']\n        stack += [v for k, v in n.items() if k != '$']\n    return sorted(out)",
+    "mark": [
+     6,
+     13,
+     20
+    ]
+   }
+  ],
+  "answer": "trie",
+  "decoys": [
+   "heap-top-k",
+   "bfs",
+   "binary-search"
+  ],
+  "why": "Walk the letter tree to the typed prefix, then collect words below it.",
+  "trap": "Ranking suggestions might use a heap, but finding them is the trie walk."
+ },
+ {
+  "id": "max-xor",
+  "kind": "pattern",
+  "difficulty": 3,
+  "uses": "trie",
+  "prompt": "Find the largest XOR of any two numbers in a list, faster than checking every pair.",
+  "tells": [
+   "largest XOR of any two numbers"
+  ],
+  "code": [
+   {
+    "src": "def max_xor(nums, bits=16):\n    root, best = {}, 0\n    for x in nums:\n        node = root\n        for b in range(bits - 1, -1, -1):\n            node = node.setdefault((x >> b) & 1, {})\n    for x in nums:\n        node, cur = root, 0\n        for b in range(bits - 1, -1, -1):\n            want = 1 - ((x >> b) & 1)\n            if want in node:\n                cur |= 1 << b\n                node = node[want]\n            else:\n                node = node[1 - want]\n        best = max(best, cur)\n    return best",
+    "mark": [
+     6,
+     10,
+     13
+    ]
+   }
+  ],
+  "answer": "trie",
+  "decoys": [
+   "greedy",
+   "binary-search",
+   "heap-top-k"
+  ],
+  "why": "Store numbers bit by bit from the top in a binary tree of 0/1 branches; for each number, walk toward the opposite bit at each level.",
+  "trap": "Choosing the opposite bit is greedy, but it is only possible because of the bit trie."
+ }
+]

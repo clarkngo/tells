@@ -1,0 +1,87 @@
+[
+ {
+  "id": "merge-meetings",
+  "kind": "pattern",
+  "difficulty": 1,
+  "uses": "intervals",
+  "prompt": "Given meeting times as start and end pairs, combine any that overlap.",
+  "tells": [
+   "combine any that overlap"
+  ],
+  "code": [
+   {
+    "src": "def merge(meetings):\n    out = []\n    for s, e in sorted(meetings):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out",
+    "mark": [
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "intervals",
+  "decoys": [
+   "greedy",
+   "heap-top-k",
+   "two-pointers"
+  ],
+  "why": "Sort by start; each meeting either extends the last merged one or starts a new one.",
+  "trap": "Sorting then one pass is the interval-merging signature."
+ },
+ {
+  "id": "rooms-needed",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "intervals",
+  "prompt": "Given meeting times, find the fewest rooms so no two overlapping meetings share one.",
+  "tells": [
+   "fewest rooms"
+  ],
+  "code": [
+   {
+    "src": "def rooms(meetings):\n    events = []\n    for s, e in meetings:\n        events += [(s, 1), (e, -1)]\n    cur = best = 0\n    for _, d in sorted(events):\n        cur += d\n        best = max(best, cur)\n    return best",
+    "mark": [
+     4,
+     6,
+     8
+    ]
+   }
+  ],
+  "answer": "intervals",
+  "decoys": [
+   "greedy",
+   "dp-1d",
+   "union-find"
+  ],
+  "why": "Sweep start and end times in order; the most meetings running at once is the room count.",
+  "trap": "A heap of end times is another common version; both are interval sweeps."
+ },
+ {
+  "id": "insert-interval",
+  "kind": "pattern",
+  "difficulty": 2,
+  "uses": "intervals",
+  "prompt": "Insert a new time range into a sorted list of non-overlapping ranges, merging where needed.",
+  "tells": [
+   "non-overlapping ranges",
+   "merging where needed"
+  ],
+  "code": [
+   {
+    "src": "def insert(ranges, new):\n    s, e = new\n    out, i = [], 0\n    while i < len(ranges) and ranges[i][1] < s:\n        out.append(ranges[i]); i += 1\n    while i < len(ranges) and ranges[i][0] <= e:\n        s = min(s, ranges[i][0])\n        e = max(e, ranges[i][1])\n        i += 1\n    return out + [[s, e]] + ranges[i:]",
+    "mark": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "intervals",
+  "decoys": [
+   "binary-search",
+   "two-pointers",
+   "greedy"
+  ],
+  "why": "Copy ranges ending before the new one, absorb the ones that overlap it, then copy the rest.",
+  "trap": "You could binary search for the spot, but the merge logic is the interval pattern."
+ }
+]

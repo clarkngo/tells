@@ -1,0 +1,66 @@
+[
+ {
+  "id": "leap-second-2012",
+  "difficulty": 2,
+  "prompt": "When a leap second was added on 30 June 2012, many Linux servers suddenly ran at full CPU, and sites including Reddit and Mozilla had trouble.",
+  "tells": [
+   "a leap second was added"
+  ],
+  "answer": "time-bug",
+  "decoys": [
+   "counter-limit",
+   "global-push",
+   "runaway-regex"
+  ],
+  "why": "A kernel timing bug misbehaved on the extra second. Many companies now \"smear\" leap seconds across hours instead.",
+  "trap": "The CPU spike looks like a runaway regex, but the trigger was the leap second."
+ },
+ {
+  "id": "cloudflare-2017",
+  "difficulty": 3,
+  "prompt": "At midnight on 1 January 2017, a leap second made time appear to go backwards on Cloudflare’s servers. Code computing a duration got a negative number and panicked, breaking some DNS lookups.",
+  "tells": [
+   "time appear to go backwards"
+  ],
+  "answer": "time-bug",
+  "decoys": [
+   "counter-limit",
+   "cert-expired",
+   "global-push"
+  ],
+  "why": "The code assumed time never decreases. Use monotonic clocks for durations.",
+  "trap": "A negative number looks like an overflow, but it came from wall-clock time."
+ },
+ {
+  "id": "azure-leap-day",
+  "difficulty": 2,
+  "prompt": "On 29 February 2012, Microsoft Azure software created certificates valid until \"the same date next year\". There is no 29 February 2013, so creation failed and an outage followed.",
+  "tells": [
+   "the same date next year"
+  ],
+  "answer": "time-bug",
+  "decoys": [
+   "cert-expired",
+   "counter-limit",
+   "old-code-new-context"
+  ],
+  "why": "Leap-day date arithmetic produced an invalid date. Test date code on 29 February and year ends.",
+  "trap": "Certificates were involved, but none expired; the date maths was wrong."
+ },
+ {
+  "id": "zune-2008",
+  "difficulty": 1,
+  "prompt": "On 31 December 2008, many Microsoft Zune 30GB music players froze for the whole day. A loop in the clock code could not handle day 366 of a leap year.",
+  "tells": [
+   "day 366 of a leap year"
+  ],
+  "answer": "time-bug",
+  "decoys": [
+   "counter-limit",
+   "old-code-new-context",
+   "cert-expired"
+  ],
+  "why": "The loop never exited on the last day of a leap year. The players worked again the next day.",
+  "trap": "It looks like a counter limit, but the cause is a leap-year edge case."
+ }
+]

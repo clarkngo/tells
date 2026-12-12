@@ -1,0 +1,50 @@
+[
+ {
+  "id": "gitlab-2017-backups",
+  "difficulty": 1,
+  "prompt": "After GitLab lost its production database in 2017, it found that none of its five backup and replication methods worked reliably. It restored from a staging copy about six hours old.",
+  "tells": [
+   "none of its five backup and replication methods worked reliably"
+  ],
+  "answer": "untested-backups",
+  "decoys": [
+   "manual-blast-radius",
+   "hidden-dependency",
+   "cascading-overload"
+  ],
+  "why": "Nightly database dumps had been failing silently, and the failure emails were being rejected. Untested backups are not backups.",
+  "trap": "A command started it, but the data loss came from backups never being restored in practice."
+ },
+ {
+  "id": "toy-story-2",
+  "difficulty": 2,
+  "prompt": "In 1998, a stray delete command wiped most of the files for Toy Story 2 at Pixar. The backups had been failing, and the film was saved by a copy on an employee’s home computer.",
+  "tells": [
+   "The backups had been failing"
+  ],
+  "answer": "untested-backups",
+  "decoys": [
+   "manual-blast-radius",
+   "hidden-dependency",
+   "old-code-new-context"
+  ],
+  "why": "Nobody had tried a full restore, so the failing backups were not noticed until they were needed.",
+  "trap": "The delete was manual, but the near-loss was because the backups did not work."
+ },
+ {
+  "id": "magnolia-2009",
+  "difficulty": 3,
+  "prompt": "In January 2009, the bookmarking site Ma.gnolia suffered database corruption and found its backups could not bring the data back. The site shut down.",
+  "tells": [
+   "found its backups could not bring the data back"
+  ],
+  "answer": "untested-backups",
+  "decoys": [
+   "hidden-dependency",
+   "cascading-overload",
+   "counter-limit"
+  ],
+  "why": "The backup process had never been proved by restoring from it. A regular restore test would have shown the gap.",
+  "trap": "Corruption started it, but the end of the company came from backups that did not restore."
+ }
+]

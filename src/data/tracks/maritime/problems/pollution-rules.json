@@ -1,0 +1,101 @@
+[
+ {
+  "id": "ows-15",
+  "difficulty": 2,
+  "prompt": "The engineer runs bilge water through the separator, and an alarm stops the discharge when oil content rises above 15 parts per million.",
+  "tells": [
+   "above 15 parts per million"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "ship-stability",
+   "cargo-papers",
+   "distress-comms"
+  ],
+  "why": "MARPOL Annex I limits oily bilge discharge to 15 ppm through approved equipment, and every operation goes in the Oil Record Book.",
+  "trap": "Tank levels affect stability, but this is what may go over the side."
+ },
+ {
+  "id": "plastics",
+  "difficulty": 1,
+  "prompt": "A crew member asks whether old plastic rope can go over the side far out at sea.",
+  "tells": [
+   "plastic rope can go over the side"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "cargo-papers",
+   "passage-plan",
+   "distress-comms"
+  ],
+  "why": "MARPOL Annex V bans discharging plastics anywhere at sea. They go ashore to port reception facilities.",
+  "trap": "Distance from land matters for some garbage, never for plastics."
+ },
+ {
+  "id": "eca-fuel",
+  "difficulty": 2,
+  "prompt": "Before entering the North Sea, the ship changes over to fuel with no more than 0.10% sulphur.",
+  "tells": [
+   "0.10% sulphur"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "passage-plan",
+   "cargo-papers",
+   "under-keel"
+  ],
+  "why": "Emission control areas require 0.10% sulphur fuel (or a scrubber). The global limit since 2020 is 0.50%.",
+  "trap": "The changeover is planned into the voyage, but the rule is an air pollution rule."
+ },
+ {
+  "id": "ballast-species",
+  "difficulty": 2,
+  "prompt": "Port officials ask how the ship treated its ballast water, worried about species carried from another ocean.",
+  "tells": [
+   "treated its ballast water",
+   "species carried from another ocean"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "ship-stability",
+   "cargo-papers",
+   "passage-plan"
+  ],
+  "why": "Ballast water management rules exist to stop invasive species spreading. Ships treat or exchange ballast and keep records.",
+  "trap": "Ballast affects stability too, but the concern here is what is in the water."
+ },
+ {
+  "id": "oil-record",
+  "difficulty": 2,
+  "prompt": "An inspector compares the Oil Record Book entries with the sludge tank levels and finds they do not add up.",
+  "tells": [
+   "Oil Record Book",
+   "do not add up"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "cargo-papers",
+   "ship-stability",
+   "distress-comms"
+  ],
+  "why": "Missing or false entries suggest illegal discharge, often through a bypass (\"magic pipe\"), which brings heavy fines.",
+  "trap": "It is a records check, but what it proves is pollution."
+ },
+ {
+  "id": "sewage-distance",
+  "difficulty": 3,
+  "prompt": "The ship wants to discharge untreated sewage and checks how far it is from the nearest land and its speed.",
+  "tells": [
+   "untreated sewage",
+   "how far it is from the nearest land"
+  ],
+  "answer": "pollution-rules",
+  "decoys": [
+   "passage-plan",
+   "distress-comms",
+   "lights-shapes"
+  ],
+  "why": "MARPOL Annex IV allows untreated sewage only far from land (12 nautical miles) while under way at a minimum speed, with stricter rules in special areas.",
+  "trap": "The position comes from navigation, but the rule is a discharge rule."
+ }
+]
