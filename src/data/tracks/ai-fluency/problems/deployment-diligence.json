@@ -1,0 +1,82 @@
+[
+ {
+  "id": "verify-before-post",
+  "difficulty": 1,
+  "prompt": "Before publishing an AI-assisted article, an editor checks every figure and quote against the original sources.",
+  "tells": [
+   "checks every figure and quote"
+  ],
+  "answer": "deployment-diligence",
+  "decoys": [
+   "product-discernment",
+   "transparency-diligence",
+   "process-description"
+  ],
+  "why": "Taking responsibility for what you publish by verifying it is deployment diligence.",
+  "trap": "The checks use discernment, but the duty to do them before shipping is diligence."
+ },
+ {
+  "id": "own-it",
+  "difficulty": 2,
+  "prompt": "A developer refuses to merge AI-generated code they do not understand, because they will be the one supporting it.",
+  "tells": [
+   "they will be the one supporting it"
+  ],
+  "answer": "deployment-diligence",
+  "decoys": [
+   "product-discernment",
+   "task-delegation",
+   "creation-diligence"
+  ],
+  "why": "You are accountable for what you deploy, whoever drafted it.",
+  "trap": "Reading the code is discernment; refusing to ship it unverified is diligence."
+ },
+ {
+  "id": "legal-review",
+  "difficulty": 3,
+  "prompt": "An AI-drafted contract is sent to a lawyer for review before it is signed with a supplier.",
+  "tells": [
+   "sent to a lawyer for review before it is signed"
+  ],
+  "answer": "deployment-diligence",
+  "decoys": [
+   "creation-diligence",
+   "transparency-diligence",
+   "product-discernment"
+  ],
+  "why": "Getting the right checks before AI-assisted work goes into the world is deployment diligence.",
+  "trap": "It is not disclosure; it is making sure what you deploy is sound."
+ },
+ {
+  "id": "stand-behind",
+  "difficulty": 2,
+  "prompt": "When a client questions a statistic in a report, the analyst says \"the AI wrote it\" instead of checking it.",
+  "tells": [
+   "the AI wrote it"
+  ],
+  "answer": "deployment-diligence",
+  "decoys": [
+   "transparency-diligence",
+   "product-discernment",
+   "creation-diligence"
+  ],
+  "why": "A failure of deployment diligence: once you share work, you are responsible for it.",
+  "trap": "Being open about AI use is fine; using it to dodge responsibility is not."
+ },
+ {
+  "id": "pilot-first",
+  "difficulty": 3,
+  "prompt": "A school tests an AI feedback tool with one class and reviews the comments before rolling it out to all students.",
+  "tells": [
+   "before rolling it out to all students"
+  ],
+  "answer": "deployment-diligence",
+  "decoys": [
+   "creation-diligence",
+   "task-delegation",
+   "platform-awareness"
+  ],
+  "why": "Checking results in a small setting before wide use is responsible deployment.",
+  "trap": "Choosing the tool was creation; rolling it out carefully is deployment."
+ }
+]

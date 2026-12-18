@@ -1,0 +1,82 @@
+[
+ {
+  "id": "automate-format",
+  "difficulty": 1,
+  "prompt": "A researcher hands the AI 200 references to reformat into a citation style, and checks a sample.",
+  "tells": [
+   "hands the AI 200 references to reformat"
+  ],
+  "answer": "task-delegation",
+  "decoys": [
+   "problem-awareness",
+   "product-description",
+   "deployment-diligence"
+  ],
+  "why": "A well-defined, repetitive task is a good fit for automation mode.",
+  "trap": "Checking a sample is discernment; the choice to hand it over is delegation."
+ },
+ {
+  "id": "augment-ideas",
+  "difficulty": 2,
+  "prompt": "A writer keeps the plot decisions but uses AI as a sparring partner to test ideas back and forth.",
+  "tells": [
+   "keeps the plot decisions"
+  ],
+  "answer": "task-delegation",
+  "decoys": [
+   "performance-description",
+   "platform-awareness",
+   "problem-awareness"
+  ],
+  "why": "Splitting who decides and who suggests, and working together, is augmentation mode.",
+  "trap": "Asking AI to act as a sparring partner is performance description; deciding the split is delegation."
+ },
+ {
+  "id": "agent-limits",
+  "difficulty": 3,
+  "prompt": "A team lets an AI agent triage incoming support tickets on its own, but only to label them, never to reply to customers.",
+  "tells": [
+   "never to reply to customers"
+  ],
+  "answer": "task-delegation",
+  "decoys": [
+   "creation-diligence",
+   "deployment-diligence",
+   "platform-awareness"
+  ],
+  "why": "Agency mode: AI acts independently within limits you set. Setting the boundary is part of delegation.",
+  "trap": "Limits can feel like diligence, but here they define what is delegated."
+ },
+ {
+  "id": "keep-judgment",
+  "difficulty": 2,
+  "prompt": "A hiring manager uses AI to summarise CVs but makes every shortlist decision personally.",
+  "tells": [
+   "makes every shortlist decision personally"
+  ],
+  "answer": "task-delegation",
+  "decoys": [
+   "creation-diligence",
+   "transparency-diligence",
+   "problem-awareness"
+  ],
+  "why": "Choosing which parts stay human is task delegation.",
+  "trap": "There are ethics concerns too, but the act described is dividing the work."
+ },
+ {
+  "id": "right-split",
+  "difficulty": 1,
+  "prompt": "For a grant application, a scientist writes the core idea themselves and asks AI to tighten the wording and check the word count.",
+  "tells": [
+   "writes the core idea themselves"
+  ],
+  "answer": "task-delegation",
+  "decoys": [
+   "product-description",
+   "problem-awareness",
+   "deployment-diligence"
+  ],
+  "why": "Deciding what you do and what AI does, based on where each adds value, is task delegation.",
+  "trap": "It is not yet describing the output; it is deciding the split."
+ }
+]

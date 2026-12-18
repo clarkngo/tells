@@ -1,0 +1,82 @@
+[
+ {
+  "id": "skipped-step",
+  "difficulty": 2,
+  "prompt": "The final answer is right, but the explanation jumps from the data to the conclusion without the comparison it claims to have made.",
+  "tells": [
+   "without the comparison it claims to have made"
+  ],
+  "answer": "process-discernment",
+  "decoys": [
+   "product-discernment",
+   "performance-discernment",
+   "process-description"
+  ],
+  "why": "Evaluating the reasoning, even when the result looks right, is process discernment.",
+  "trap": "The product is correct; the path to it is not trustworthy."
+ },
+ {
+  "id": "hidden-assumption",
+  "difficulty": 2,
+  "prompt": "You notice the AI’s forecast assumed prices stay flat, which it never stated.",
+  "tells": [
+   "assumed prices stay flat, which it never stated"
+  ],
+  "answer": "process-discernment",
+  "decoys": [
+   "product-discernment",
+   "process-description",
+   "platform-awareness"
+  ],
+  "why": "Spotting an unstated assumption in how it worked is process discernment.",
+  "trap": "The forecast may look reasonable; the method hides a weak assumption."
+ },
+ {
+  "id": "circular",
+  "difficulty": 3,
+  "prompt": "Asked why a policy works, the AI explains that it works because it is effective.",
+  "tells": [
+   "because it is effective"
+  ],
+  "answer": "process-discernment",
+  "decoys": [
+   "product-discernment",
+   "performance-discernment",
+   "process-description"
+  ],
+  "why": "Circular reasoning is a flaw in the process, not just a weak answer.",
+  "trap": "You are judging how it reasoned, not the wording."
+ },
+ {
+  "id": "right-wrong-method",
+  "difficulty": 1,
+  "prompt": "A maths answer is correct, but the working uses a formula that only applies to a different kind of problem.",
+  "tells": [
+   "only applies to a different kind of problem"
+  ],
+  "answer": "process-discernment",
+  "decoys": [
+   "product-discernment",
+   "platform-awareness",
+   "performance-discernment"
+  ],
+  "why": "Right answer, wrong method: process discernment catches luck before it fails next time.",
+  "trap": "Checking only the answer would miss it."
+ },
+ {
+  "id": "sources-claimed",
+  "difficulty": 3,
+  "prompt": "The AI says it compared all three documents, but its points only ever come from the first one.",
+  "tells": [
+   "only ever come from the first one"
+  ],
+  "answer": "process-discernment",
+  "decoys": [
+   "product-discernment",
+   "performance-discernment",
+   "deployment-diligence"
+  ],
+  "why": "Checking whether the AI really followed the process it claims is process discernment.",
+  "trap": "The summary could still read well; the method fell short."
+ }
+]

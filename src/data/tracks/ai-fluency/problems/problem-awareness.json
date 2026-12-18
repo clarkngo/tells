@@ -1,0 +1,82 @@
+[
+ {
+  "id": "goal-first",
+  "difficulty": 1,
+  "prompt": "Before opening the chat, a manager writes down that the real goal is to cut onboarding time, not to \"make a nicer handbook\".",
+  "tells": [
+   "the real goal is"
+  ],
+  "answer": "problem-awareness",
+  "decoys": [
+   "task-delegation",
+   "product-description",
+   "platform-awareness"
+  ],
+  "why": "Being clear about the actual goal and what success looks like comes before deciding what AI should do.",
+  "trap": "It will shape the prompt later, but right now it is about understanding the problem."
+ },
+ {
+  "id": "what-done",
+  "difficulty": 2,
+  "prompt": "A student realises they cannot say what a finished literature review should contain, so they read the assignment brief again before asking AI anything.",
+  "tells": [
+   "cannot say what a finished literature review should contain"
+  ],
+  "answer": "problem-awareness",
+  "decoys": [
+   "product-description",
+   "platform-awareness",
+   "task-delegation"
+  ],
+  "why": "You cannot delegate work you do not understand. Knowing what done looks like is problem awareness.",
+  "trap": "It is not describing the output to AI yet; it is understanding it yourself."
+ },
+ {
+  "id": "wrong-problem",
+  "difficulty": 2,
+  "prompt": "After an hour of polishing AI-written ad copy, a founder notices sales are low because of pricing, not the ads.",
+  "tells": [
+   "because of pricing, not the ads"
+  ],
+  "answer": "problem-awareness",
+  "decoys": [
+   "product-discernment",
+   "task-delegation",
+   "deployment-diligence"
+  ],
+  "why": "The effort went into the wrong problem. Problem awareness asks what is actually going on before reaching for AI.",
+  "trap": "The copy may be fine; the issue is upstream."
+ },
+ {
+  "id": "break-down",
+  "difficulty": 3,
+  "prompt": "An analyst lists the parts of a quarterly report: gathering data, checking it, finding the story, writing, and getting sign-off.",
+  "tells": [
+   "lists the parts of a quarterly report"
+  ],
+  "answer": "problem-awareness",
+  "decoys": [
+   "task-delegation",
+   "process-description",
+   "product-description"
+  ],
+  "why": "Mapping the work before assigning any of it is problem awareness. The next step, choosing who does each part, is task delegation.",
+  "trap": "Listing parts looks like process description, but it is for your own understanding, not instructions to the AI."
+ },
+ {
+  "id": "need-ai",
+  "difficulty": 1,
+  "prompt": "Asked to use AI for a two-line thank-you note, someone notices they already know exactly what to say.",
+  "tells": [
+   "already know exactly what to say"
+  ],
+  "answer": "problem-awareness",
+  "decoys": [
+   "platform-awareness",
+   "creation-diligence",
+   "task-delegation"
+  ],
+  "why": "Understanding the task shows AI adds little here. Problem awareness includes knowing when not to involve it.",
+  "trap": "It is not an ethics question; it is about what the work needs."
+ }
+]

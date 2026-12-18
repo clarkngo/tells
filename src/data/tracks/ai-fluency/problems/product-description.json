@@ -1,0 +1,82 @@
+[
+ {
+  "id": "audience",
+  "difficulty": 1,
+  "prompt": "A prompt says: \"Write it for parents with no technical background, in under 200 words, as three short paragraphs.\"",
+  "tells": [
+   "for parents with no technical background"
+  ],
+  "answer": "product-description",
+  "decoys": [
+   "process-description",
+   "performance-description",
+   "problem-awareness"
+  ],
+  "why": "Audience, length and format describe the product you want.",
+  "trap": "Nothing here says how to work or behave; it is all about the output."
+ },
+ {
+  "id": "table-format",
+  "difficulty": 1,
+  "prompt": "An analyst asks for the comparison as a table with columns for cost, setup time and risk.",
+  "tells": [
+   "as a table with columns"
+  ],
+  "answer": "product-description",
+  "decoys": [
+   "process-description",
+   "performance-description",
+   "product-discernment"
+  ],
+  "why": "Specifying the shape of the output is product description.",
+  "trap": "Columns are criteria, but they describe the result, not the steps."
+ },
+ {
+  "id": "example-output",
+  "difficulty": 2,
+  "prompt": "A marketer pastes a past newsletter and says the new one should match its tone and structure.",
+  "tells": [
+   "should match its tone and structure"
+  ],
+  "answer": "product-description",
+  "decoys": [
+   "performance-description",
+   "process-description",
+   "transparency-diligence"
+  ],
+  "why": "Giving an example of the output you want is a strong way to describe the product.",
+  "trap": "Tone of the newsletter is the product; how the AI talks to you would be performance."
+ },
+ {
+  "id": "must-include",
+  "difficulty": 2,
+  "prompt": "A request lists what the meeting summary must include: decisions, owners, deadlines and open questions.",
+  "tells": [
+   "must include: decisions, owners, deadlines"
+  ],
+  "answer": "product-description",
+  "decoys": [
+   "process-description",
+   "product-discernment",
+   "problem-awareness"
+  ],
+  "why": "Listing required contents is describing the product.",
+  "trap": "It is not a process, because it says nothing about how to produce it."
+ },
+ {
+  "id": "vague-prompt",
+  "difficulty": 3,
+  "prompt": "A first prompt, \"make a presentation about our results\", gives a generic deck; the second names the audience, length and key message.",
+  "tells": [
+   "names the audience, length and key message"
+  ],
+  "answer": "product-description",
+  "decoys": [
+   "process-description",
+   "performance-discernment",
+   "problem-awareness"
+  ],
+  "why": "The fix was a clearer description of the output.",
+  "trap": "Noticing the first deck was generic is discernment; the rewrite is description."
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "confidential",
+  "difficulty": 1,
+  "prompt": "Before pasting a client’s financial records into a public chatbot, an accountant stops to check whether that is allowed.",
+  "tells": [
+   "stops to check whether that is allowed"
+  ],
+  "answer": "creation-diligence",
+  "decoys": [
+   "platform-awareness",
+   "transparency-diligence",
+   "deployment-diligence"
+  ],
+  "why": "Thinking about privacy and appropriate use when choosing how to work with AI is creation diligence.",
+  "trap": "Knowing the tool’s terms is platform awareness; acting responsibly on it is diligence."
+ },
+ {
+  "id": "should-ai",
+  "difficulty": 2,
+  "prompt": "A counsellor decides not to use AI to write personal messages to grieving clients, even though it would save time.",
+  "tells": [
+   "even though it would save time"
+  ],
+  "answer": "creation-diligence",
+  "decoys": [
+   "task-delegation",
+   "problem-awareness",
+   "transparency-diligence"
+  ],
+  "why": "Deciding whether AI is appropriate for this work at all is creation diligence.",
+  "trap": "It looks like delegation, but the reason is ethical, not practical."
+ },
+ {
+  "id": "likeness",
+  "difficulty": 3,
+  "prompt": "A video team refuses to generate a real colleague’s voice without their consent.",
+  "tells": [
+   "without their consent"
+  ],
+  "answer": "creation-diligence",
+  "decoys": [
+   "transparency-diligence",
+   "deployment-diligence",
+   "platform-awareness"
+  ],
+  "why": "Consent and potential harm are considered while creating: creation diligence.",
+  "trap": "It is not about disclosing AI use; it is about whether to create this at all."
+ },
+ {
+  "id": "bias-check",
+  "difficulty": 2,
+  "prompt": "Before using AI to screen loan applications, a bank reviews whether the tool could treat some groups unfairly.",
+  "tells": [
+   "could treat some groups unfairly"
+  ],
+  "answer": "creation-diligence",
+  "decoys": [
+   "product-discernment",
+   "task-delegation",
+   "deployment-diligence"
+  ],
+  "why": "Weighing fairness and harm before using AI is creation diligence.",
+  "trap": "Checking individual outputs later is discernment."
+ },
+ {
+  "id": "approved-only",
+  "difficulty": 1,
+  "prompt": "An engineer uses only the company-approved AI tool for proprietary code, even though another is faster.",
+  "tells": [
+   "only the company-approved AI tool"
+  ],
+  "answer": "creation-diligence",
+  "decoys": [
+   "platform-awareness",
+   "transparency-diligence",
+   "task-delegation"
+  ],
+  "why": "Choosing AI systems responsibly for the data involved is creation diligence.",
+  "trap": "Knowing which tools are approved is platform awareness; following it is diligence."
+ }
+]

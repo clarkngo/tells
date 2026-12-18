@@ -1,0 +1,82 @@
+[
+ {
+  "id": "be-critic",
+  "difficulty": 1,
+  "prompt": "A writer says: \"Act as a tough editor. Point out weak arguments bluntly and do not praise anything.\"",
+  "tells": [
+   "Act as a tough editor"
+  ],
+  "answer": "performance-description",
+  "decoys": [
+   "product-description",
+   "process-description",
+   "performance-discernment"
+  ],
+  "why": "Setting the AI’s role and how it should engage with you is performance description.",
+  "trap": "It changes the feedback you get, but the instruction is about behaviour."
+ },
+ {
+  "id": "ask-first",
+  "difficulty": 2,
+  "prompt": "A user tells the AI to ask up to three clarifying questions before starting, rather than guessing.",
+  "tells": [
+   "ask up to three clarifying questions before starting"
+  ],
+  "answer": "performance-description",
+  "decoys": [
+   "process-description",
+   "product-description",
+   "task-delegation"
+  ],
+  "why": "How the AI should interact during the collaboration is performance description.",
+  "trap": "It looks like a step in a process, but it is about how the AI engages with you."
+ },
+ {
+  "id": "tutor-mode",
+  "difficulty": 2,
+  "prompt": "A learner asks the AI to act as a tutor: give hints, not answers, and wait for their attempt.",
+  "tells": [
+   "give hints, not answers"
+  ],
+  "answer": "performance-description",
+  "decoys": [
+   "product-description",
+   "task-delegation",
+   "process-description"
+  ],
+  "why": "Defining the AI’s role and conversational behaviour is performance description.",
+  "trap": "The goal is learning, but the instruction sets behaviour."
+ },
+ {
+  "id": "push-back",
+  "difficulty": 3,
+  "prompt": "A strategist adds: \"If my plan has a flaw, say so directly even if I seem confident.\"",
+  "tells": [
+   "say so directly even if I seem confident"
+  ],
+  "answer": "performance-description",
+  "decoys": [
+   "performance-discernment",
+   "process-description",
+   "product-discernment"
+  ],
+  "why": "Asking for candid disagreement sets the AI’s performance and guards against sycophancy.",
+  "trap": "Noticing sycophancy after the fact would be performance discernment."
+ },
+ {
+  "id": "concise",
+  "difficulty": 1,
+  "prompt": "A busy engineer tells the assistant to keep replies short and skip the preamble for the rest of the chat.",
+  "tells": [
+   "keep replies short and skip the preamble"
+  ],
+  "answer": "performance-description",
+  "decoys": [
+   "product-description",
+   "process-description",
+   "platform-awareness"
+  ],
+  "why": "How the AI communicates with you throughout is performance description.",
+  "trap": "A one-page report limit would be product; this is the AI’s conversational style."
+ }
+]

@@ -66,6 +66,8 @@ import { patterns as otPatterns } from '../data/tracks/ot/patterns';
 import { glossary as otGlossary } from '../data/tracks/ot/glossary';
 import { patterns as otsPatterns } from '../data/tracks/ot-security/patterns';
 import { glossary as otsGlossary } from '../data/tracks/ot-security/glossary';
+import { patterns as aifPatterns } from '../data/tracks/ai-fluency/patterns';
+import { glossary as aifGlossary } from '../data/tracks/ai-fluency/glossary';
 import { patterns as aitPatterns } from '../data/tracks/ai-tools/patterns';
 import { glossary as aitGlossary } from '../data/tracks/ai-tools/glossary';
 import { patterns as qcPatterns } from '../data/tracks/quantum/patterns';
@@ -481,6 +483,14 @@ export const aiTools = makeTrack(
   aitGlossary,
 );
 
+export const aiFluency = makeTrack(
+  { slug: 'ai-fluency', name: '4D AI Fluency', short: 'AI fluency',
+    tagline: 'Name the competency in a moment of working with AI, using the 4D AI Fluency Framework (Dakan & Feller): Delegation, Description, Discernment and Diligence.' },
+  aifPatterns,
+  import.meta.glob('../data/tracks/ai-fluency/problems/*.json', { eager: true, import: 'default' }),
+  aifGlossary,
+);
+
 export const quantum = makeTrack(
   { slug: 'quantum', name: 'Quantum computing', short: 'Quantum',
     tagline: 'Read a claim or experiment and name the quantum idea behind it: superposition, entanglement, measurement, noise, and what Shor and Grover really do.' },
@@ -541,7 +551,7 @@ export const tracks: Track[] = [
   dsa, codeReview, pythonDsa, systemDesign, outages, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
   dataScience, garch, ai901, disc, gameDesign, playerPsychology, engineeringJudgment, hardConversations, sociomateriality, debugging, firstPrinciples,
   security, databases, cloudDevops, productThinking, negotiation,
-  ot, otSecurity, maritime, quantum, aiTools,
+  ot, otSecurity, maritime, quantum, aiTools, aiFluency,
   dsaBasics, statsBasics, mlBasics, devWorkflowBasics, techOrgBasics,
   llmBasics, webBasics, webPageBasics, debuggingBasics, thinkingBasics, requirementsBasics, timeSeriesBasics, listeningBasics, playBasics,
 ];
