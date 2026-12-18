@@ -1,0 +1,82 @@
+[
+ {
+  "id": "yes-man",
+  "difficulty": 1,
+  "prompt": "Every idea you suggest, the AI calls \"excellent\", even the one you added as a test.",
+  "tells": [
+   "even the one you added as a test"
+  ],
+  "answer": "performance-discernment",
+  "decoys": [
+   "product-discernment",
+   "process-discernment",
+   "performance-description"
+  ],
+  "why": "Noticing the AI is agreeing too easily is performance discernment. Then adjust how you ask.",
+  "trap": "Asking it to push back next is performance description."
+ },
+ {
+  "id": "role-drift",
+  "difficulty": 2,
+  "prompt": "You asked for a tutor who gives hints, but ten messages later it is just writing the answers.",
+  "tells": [
+   "ten messages later it is just writing the answers"
+  ],
+  "answer": "performance-discernment",
+  "decoys": [
+   "product-discernment",
+   "performance-description",
+   "task-delegation"
+  ],
+  "why": "Noticing the AI has drifted from the behaviour you set is performance discernment.",
+  "trap": "Your original instruction was fine; the behaviour changed."
+ },
+ {
+  "id": "stopped-asking",
+  "difficulty": 2,
+  "prompt": "Early on the assistant asked good clarifying questions; now it guesses at everything you leave out.",
+  "tells": [
+   "now it guesses"
+  ],
+  "answer": "performance-discernment",
+  "decoys": [
+   "process-discernment",
+   "performance-description",
+   "product-discernment"
+  ],
+  "why": "Evaluating how the AI is engaging with you over the conversation is performance discernment.",
+  "trap": "The outputs may be okay; the collaboration got worse."
+ },
+ {
+  "id": "over-hedge",
+  "difficulty": 3,
+  "prompt": "The assistant wraps every answer in so many caveats that you cannot find the actual advice.",
+  "tells": [
+   "so many caveats"
+  ],
+  "answer": "performance-discernment",
+  "decoys": [
+   "product-discernment",
+   "product-description",
+   "transparency-diligence"
+  ],
+  "why": "Judging whether the AI’s manner helps you is performance discernment; then tell it what you need.",
+  "trap": "It is less about one output than a pattern of behaviour."
+ },
+ {
+  "id": "notice-and-adjust",
+  "difficulty": 1,
+  "prompt": "Noticing the AI keeps lecturing instead of collaborating, you tell it to switch to quick back-and-forth.",
+  "tells": [
+   "keeps lecturing instead of collaborating"
+  ],
+  "answer": "performance-discernment",
+  "decoys": [
+   "performance-description",
+   "product-discernment",
+   "task-delegation"
+  ],
+  "why": "Spotting the behaviour problem is performance discernment; the fix that follows is performance description.",
+  "trap": "Both happen here, but the trigger is noticing the behaviour."
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "steps-first",
+  "difficulty": 1,
+  "prompt": "A prompt says: \"First list the assumptions, then check each one against the data, then write the conclusion.\"",
+  "tells": [
+   "First list the assumptions"
+  ],
+  "answer": "process-description",
+  "decoys": [
+   "product-description",
+   "performance-description",
+   "process-discernment"
+  ],
+  "why": "Telling the AI how to approach the work, step by step, is process description.",
+  "trap": "It shapes the result, but it is about the method."
+ },
+ {
+  "id": "sources-only",
+  "difficulty": 2,
+  "prompt": "A lawyer instructs the AI to answer only from the three attached documents and quote the clause it relies on.",
+  "tells": [
+   "answer only from the three attached documents"
+  ],
+  "answer": "process-description",
+  "decoys": [
+   "product-description",
+   "creation-diligence",
+   "platform-awareness"
+  ],
+  "why": "Specifying which sources to use and how to support claims describes the process.",
+  "trap": "Quoting clauses affects the output, but the instruction is about method."
+ },
+ {
+  "id": "consider-options",
+  "difficulty": 2,
+  "prompt": "Before recommending a plan, the AI is asked to lay out three options with pros and cons, then choose.",
+  "tells": [
+   "lay out three options with pros and cons, then choose"
+  ],
+  "answer": "process-description",
+  "decoys": [
+   "performance-description",
+   "product-description",
+   "task-delegation"
+  ],
+  "why": "Asking for a particular reasoning path is process description.",
+  "trap": "It does not set a role or tone; it sets the method."
+ },
+ {
+  "id": "self-check",
+  "difficulty": 3,
+  "prompt": "A developer asks the AI to write the function, then write tests, run through them mentally, and fix anything that fails.",
+  "tells": [
+   "then write tests"
+  ],
+  "answer": "process-description",
+  "decoys": [
+   "product-description",
+   "process-discernment",
+   "deployment-diligence"
+  ],
+  "why": "Building a self-check into the approach is process description.",
+  "trap": "Checking the output yourself later would be discernment."
+ },
+ {
+  "id": "ask-clarify-vs-steps",
+  "difficulty": 2,
+  "prompt": "A teacher asks the AI to outline the lesson plan before writing any activities, so the structure can be agreed first.",
+  "tells": [
+   "outline the lesson plan before writing any activities"
+  ],
+  "answer": "process-description",
+  "decoys": [
+   "performance-description",
+   "product-description",
+   "problem-awareness"
+  ],
+  "why": "Ordering the work (outline first, details later) is process description.",
+  "trap": "It is not about the AI’s manner; it is about sequence."
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "cutoff",
+  "difficulty": 1,
+  "prompt": "A reporter knows the chatbot they use has no information after its training date, so they check recent events elsewhere.",
+  "tells": [
+   "no information after its training date"
+  ],
+  "answer": "platform-awareness",
+  "decoys": [
+   "product-discernment",
+   "problem-awareness",
+   "deployment-diligence"
+  ],
+  "why": "Knowing a system’s knowledge limits is platform awareness.",
+  "trap": "Checking facts later is discernment; knowing the limit ahead of time is awareness."
+ },
+ {
+  "id": "which-tool",
+  "difficulty": 2,
+  "prompt": "A team compares which of their available assistants can read spreadsheets, browse the web and keep company data private.",
+  "tells": [
+   "which of their available assistants can"
+  ],
+  "answer": "platform-awareness",
+  "decoys": [
+   "task-delegation",
+   "creation-diligence",
+   "problem-awareness"
+  ],
+  "why": "Understanding what different AI systems can and cannot do is platform awareness.",
+  "trap": "Privacy matters for diligence, but here they are surveying capabilities."
+ },
+ {
+  "id": "maths-weakness",
+  "difficulty": 2,
+  "prompt": "Knowing the model sometimes slips on long arithmetic, a planner asks it to use a calculator tool for the totals.",
+  "tells": [
+   "sometimes slips on long arithmetic"
+  ],
+  "answer": "platform-awareness",
+  "decoys": [
+   "process-description",
+   "product-discernment",
+   "task-delegation"
+  ],
+  "why": "Knowing a model’s typical weaknesses lets you route around them.",
+  "trap": "Asking for a tool is in the prompt, but the insight comes from knowing the platform."
+ },
+ {
+  "id": "approved-tools",
+  "difficulty": 3,
+  "prompt": "A nurse learns which AI tools the hospital has approved for patient information and which it has not.",
+  "tells": [
+   "which AI tools the hospital has approved"
+  ],
+  "answer": "platform-awareness",
+  "decoys": [
+   "creation-diligence",
+   "transparency-diligence",
+   "deployment-diligence"
+  ],
+  "why": "Knowing what is available and permitted in your setting is platform awareness. Choosing responsibly among them is creation diligence.",
+  "trap": "It is close to diligence; the act here is learning the landscape."
+ },
+ {
+  "id": "image-vs-text",
+  "difficulty": 1,
+  "prompt": "A designer remembers that their chat assistant cannot generate images, so they plan to use a separate image tool.",
+  "tells": [
+   "cannot generate images"
+  ],
+  "answer": "platform-awareness",
+  "decoys": [
+   "task-delegation",
+   "product-description",
+   "problem-awareness"
+  ],
+  "why": "Knowing what each tool can do shapes which one you use.",
+  "trap": "It affects delegation, but the knowledge itself is platform awareness."
+ }
+]

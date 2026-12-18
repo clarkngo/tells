@@ -1,0 +1,82 @@
+[
+ {
+  "id": "class-disclose",
+  "difficulty": 1,
+  "prompt": "A student notes in their essay that AI helped outline it, as the course policy requires.",
+  "tells": [
+   "as the course policy requires"
+  ],
+  "answer": "transparency-diligence",
+  "decoys": [
+   "deployment-diligence",
+   "creation-diligence",
+   "task-delegation"
+  ],
+  "why": "Being honest with people who need to know about AI’s role is transparency diligence.",
+  "trap": "Verifying the essay is deployment; telling the teacher is transparency."
+ },
+ {
+  "id": "client-told",
+  "difficulty": 2,
+  "prompt": "A consultant tells the client which parts of the report were drafted with AI and how they were checked.",
+  "tells": [
+   "which parts of the report were drafted with AI"
+  ],
+  "answer": "transparency-diligence",
+  "decoys": [
+   "deployment-diligence",
+   "product-discernment",
+   "creation-diligence"
+  ],
+  "why": "Openness about AI’s role builds trust: transparency diligence.",
+  "trap": "Mentioning the checking supports trust, but the act is disclosure."
+ },
+ {
+  "id": "bot-label",
+  "difficulty": 2,
+  "prompt": "A company labels its support chat clearly as an AI assistant, with a way to reach a human.",
+  "tells": [
+   "labels its support chat clearly as an AI assistant"
+  ],
+  "answer": "transparency-diligence",
+  "decoys": [
+   "creation-diligence",
+   "deployment-diligence",
+   "platform-awareness"
+  ],
+  "why": "Letting people know they are dealing with AI is transparency diligence.",
+  "trap": "It is designed responsibly too, but the point is honesty with users."
+ },
+ {
+  "id": "journal-policy",
+  "difficulty": 3,
+  "prompt": "Submitting a paper, a researcher reads the journal’s rules on AI use and describes their use in the methods section.",
+  "tells": [
+   "describes their use in the methods section"
+  ],
+  "answer": "transparency-diligence",
+  "decoys": [
+   "deployment-diligence",
+   "creation-diligence",
+   "platform-awareness"
+  ],
+  "why": "Following disclosure norms of the community you share work with is transparency diligence.",
+  "trap": "Reading the rules is awareness; describing your use is transparency."
+ },
+ {
+  "id": "hidden-ghost",
+  "difficulty": 1,
+  "prompt": "A manager presents an AI-written strategy memo as entirely their own work to a board that asked about AI use.",
+  "tells": [
+   "a board that asked about AI use"
+  ],
+  "answer": "transparency-diligence",
+  "decoys": [
+   "deployment-diligence",
+   "creation-diligence",
+   "product-discernment"
+  ],
+  "why": "This is a failure of transparency diligence: the people who asked were not told.",
+  "trap": "Whether the memo is good is a separate question."
+ }
+]

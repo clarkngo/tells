@@ -1,0 +1,82 @@
+[
+ {
+  "id": "fake-citation",
+  "difficulty": 1,
+  "prompt": "A summary cites a 2019 study that you cannot find in any database.",
+  "tells": [
+   "cannot find in any database"
+  ],
+  "answer": "product-discernment",
+  "decoys": [
+   "process-discernment",
+   "deployment-diligence",
+   "performance-discernment"
+  ],
+  "why": "Spotting a fabricated source is evaluating the output’s accuracy.",
+  "trap": "Fixing it before you publish is deployment diligence; noticing it is discernment."
+ },
+ {
+  "id": "totals-off",
+  "difficulty": 1,
+  "prompt": "In an AI-drafted budget, the line items add up to $48,200 but the total says $52,000.",
+  "tells": [
+   "the total says $52,000"
+  ],
+  "answer": "product-discernment",
+  "decoys": [
+   "process-discernment",
+   "deployment-diligence",
+   "product-description"
+  ],
+  "why": "Checking the output for internal consistency is product discernment.",
+  "trap": "You found it in the result itself, not in the reasoning."
+ },
+ {
+  "id": "wrong-tone",
+  "difficulty": 2,
+  "prompt": "A condolence email drafted by AI is accurate but reads like a sales pitch.",
+  "tells": [
+   "reads like a sales pitch"
+  ],
+  "answer": "product-discernment",
+  "decoys": [
+   "performance-discernment",
+   "product-description",
+   "transparency-diligence"
+  ],
+  "why": "Judging whether the output fits its audience and purpose is product discernment.",
+  "trap": "It is the email that is off, not the AI’s behaviour toward you."
+ },
+ {
+  "id": "missing-risk",
+  "difficulty": 2,
+  "prompt": "A project plan from AI looks polished but leaves out the data migration entirely.",
+  "tells": [
+   "leaves out the data migration entirely"
+  ],
+  "answer": "product-discernment",
+  "decoys": [
+   "process-discernment",
+   "problem-awareness",
+   "deployment-diligence"
+  ],
+  "why": "Checking completeness is part of evaluating the product.",
+  "trap": "Polish is not quality; that gap is what discernment catches."
+ },
+ {
+  "id": "code-works",
+  "difficulty": 3,
+  "prompt": "Generated code passes the example you gave but crashes on an empty list.",
+  "tells": [
+   "crashes on an empty list"
+  ],
+  "answer": "product-discernment",
+  "decoys": [
+   "process-discernment",
+   "process-description",
+   "deployment-diligence"
+  ],
+  "why": "Testing the output beyond the happy path is product discernment.",
+  "trap": "The reasoning may be fine; the artefact fails."
+ }
+]
