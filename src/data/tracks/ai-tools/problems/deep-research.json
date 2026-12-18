@@ -1,0 +1,68 @@
+[
+ {
+  "id": "market-scan",
+  "difficulty": 1,
+  "prompt": "You need a report comparing fifteen vendors’ pricing, features and security certifications, with sources.",
+  "tells": [
+   "comparing fifteen vendors",
+   "with sources"
+  ],
+  "answer": "deep-research",
+  "decoys": [
+   "quick-search",
+   "thinking-mode",
+   "build-artifact"
+  ],
+  "why": "Many sources, combined into one cited report: that is what deep research is for.",
+  "trap": "A quick search would answer one vendor at a time and leave the combining to you."
+ },
+ {
+  "id": "literature",
+  "difficulty": 2,
+  "prompt": "Before a project, you want a summary of what recent studies say about a teaching method, citing each.",
+  "tells": [
+   "what recent studies say",
+   "citing each"
+  ],
+  "answer": "deep-research",
+  "decoys": [
+   "just-ask",
+   "quick-search",
+   "bring-files"
+  ],
+  "why": "A wide, current question across many papers suits deep research. Still open the key sources.",
+  "trap": "Plain chat may invent citations; research grounds them."
+ },
+ {
+  "id": "policy-compare",
+  "difficulty": 3,
+  "prompt": "You must brief a manager on how five countries regulate drones, with links to each rule.",
+  "tells": [
+   "how five countries regulate drones"
+  ],
+  "answer": "deep-research",
+  "decoys": [
+   "quick-search",
+   "saved-context",
+   "app-connector"
+  ],
+  "why": "Several jurisdictions, each with its own sources, combined into a brief.",
+  "trap": "A project would help store the result, but first you need the research."
+ },
+ {
+  "id": "competitor-history",
+  "difficulty": 2,
+  "prompt": "You want a timeline of a competitor’s product launches over five years, pulled from news, blogs and filings.",
+  "tells": [
+   "pulled from news, blogs and filings"
+  ],
+  "answer": "deep-research",
+  "decoys": [
+   "quick-search",
+   "app-connector",
+   "bring-files"
+  ],
+  "why": "Many sources over a long period, stitched into one timeline.",
+  "trap": "Your CRM will not have public launches; this needs the open web."
+ }
+]

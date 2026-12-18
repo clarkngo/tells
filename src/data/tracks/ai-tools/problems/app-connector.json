@@ -1,0 +1,82 @@
+[
+ {
+  "id": "inbox-summary",
+  "difficulty": 1,
+  "prompt": "You want a summary of everything in your inbox about the Q3 audit.",
+  "tells": [
+   "your inbox"
+  ],
+  "answer": "app-connector",
+  "decoys": [
+   "bring-files",
+   "quick-search",
+   "deep-research"
+  ],
+  "why": "Live, private data lives in your apps. Connect email so the assistant can read it.",
+  "trap": "Pasting dozens of emails by hand is the slow version of a connector."
+ },
+ {
+  "id": "calendar-find",
+  "difficulty": 1,
+  "prompt": "You want a free hour next week when you and two colleagues are all available.",
+  "tells": [
+   "all available"
+  ],
+  "answer": "app-connector",
+  "decoys": [
+   "just-ask",
+   "computer-agent",
+   "quick-search"
+  ],
+  "why": "Calendars are live data; a calendar connector checks real availability.",
+  "trap": "An agent clicking through the calendar app could, but a connector is the direct route."
+ },
+ {
+  "id": "crm-deals",
+  "difficulty": 2,
+  "prompt": "You want the five largest open deals in your CRM that have had no activity for a month.",
+  "tells": [
+   "in your CRM"
+  ],
+  "answer": "app-connector",
+  "decoys": [
+   "bring-files",
+   "deep-research",
+   "computer-agent"
+  ],
+  "why": "Connect the CRM so the assistant queries current records.",
+  "trap": "An exported file would be stale tomorrow."
+ },
+ {
+  "id": "drive-search",
+  "difficulty": 2,
+  "prompt": "You remember a design doc somewhere in your company drive that mentions rate limits, but not its name.",
+  "tells": [
+   "somewhere in your company drive"
+  ],
+  "answer": "app-connector",
+  "decoys": [
+   "quick-search",
+   "bring-files",
+   "deep-research"
+  ],
+  "why": "A drive connector searches your private files; web search cannot see them.",
+  "trap": "Bring your files works when you already have the file in hand."
+ },
+ {
+  "id": "ticket-status",
+  "difficulty": 3,
+  "prompt": "Before stand-up, you want which of your team’s tickets changed status since yesterday.",
+  "tells": [
+   "changed status since yesterday"
+  ],
+  "answer": "app-connector",
+  "decoys": [
+   "saved-context",
+   "bring-files",
+   "reusable-skill"
+  ],
+  "why": "Status changes are live data in the tracker. Connect it.",
+  "trap": "A project would hold yesterday’s snapshot, not today’s changes."
+ }
+]

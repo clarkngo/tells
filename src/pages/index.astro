@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Drill from '../components/Drill';
-import Progress from '../components/Progress';
 import Today from '../components/Today';
 import SkyCard from '../components/SkyCard';
 import PatternOfDay from '../components/PatternOfDay';
 import { dsa, tracks } from '../lib/tracks';
 import { cousinsFor } from '../lib/cousins';
+import { groupByArea } from '../lib/areas';
 const base = import.meta.env.BASE_URL;
+const areas = groupByArea(tracks);
+const total = tracks.reduce((n, t) => n + t.problems.length, 0);
 const dayPatterns = tracks.flatMap((t) => t.patterns.filter((p) => p.live).map((p) => ({
   track: t.slug, short: t.short, slug: p.slug, name: p.name, hue: p.hue, blurb: p.blurb, signals: p.signals,
 })));
@@ -17,16 +19,14 @@ const dayPatterns = tracks.flatMap((t) => t.patterns.filter((p) => p.live).map((
     <p class="eyebrow">Pattern recognition for engineers</p>
     <h1>Every problem has a <span class="hl">tell</span>.</h1>
     <p class="lede">
-      Algorithms, system design, frontend and backend, AI engineering, prompts and agents, specs, data science, production debugging,
-      and the laws underneath them all: read a short scenario, catch the signal, and name the pattern in under 20 seconds.
-      Tells trains the first 30 seconds, so you spend the rest actually solving.
+      Read a short scenario, catch the signal, and name the pattern in under 20 seconds.
+      Tells trains the first 30 seconds of a problem, so you spend the rest actually solving.
     </p>
     <div class="row">
-      {tracks.map((t, i) => (
-        <a class={`btn ${i === 0 ? 'primary' : ''}`} href={`${base}${t.slug}/drill/`}>{t.short} drill →</a>
-      ))}
+      <a class="btn primary" href={`${base}dsa/drill/`}>Start with DSA →</a>
+      <a class="btn" href="#tracks">Browse {tracks.length} tracks</a>
     </div>
-    <p class="gallery-link"><a href={`${base}gallery/`}>See every pattern in motion →</a></p>
+    <p class="muted hero-count">{total.toLocaleString('en')} questions across {areas.map((a) => a.name).join(', ')}.</p>
   </section>
 
   <section class="today-wrap">
@@ -34,7 +34,6 @@ const dayPatterns = tracks.flatMap((t) => t.patterns.filter((p) => p.live).map((
     <SkyCard client:only="preact" href={`${base}map/`}
       tracks={tracks.map((t) => ({ slug: t.slug, short: t.short, patterns: t.patterns.filter((p) => p.live).map((p) => p.slug) }))} />
     <PatternOfDay client:only="preact" patterns={dayPatterns} base={base} />
-    <p class="gallery-link"><a href={`${base}sync/`}>Practice on another device? Sync your progress →</a></p>
   </section>
 
   <section class="demo">
@@ -51,29 +50,28 @@ const dayPatterns = tracks.flatMap((t) => t.patterns.filter((p) => p.live).map((
     <div><span class="step mono">03</span><h3>Reveal</h3><p>The tells light up, the pattern animates, and the look-alike trap is named.</p></div>
   </section>
 
-  <section>
+  <section id="tracks">
     <h2 class="section-title">Tracks</h2>
-    <div class="tracks">
-      {tracks.map((t) => {
-        const live = t.patterns.filter((p) => p.live);
-        return (
-          <article class="track">
-            <div class="track-head">
-              <h3>{t.name}</h3>
-              <span class="mono muted">{t.problems.length} · {live.length}/{t.patterns.length} live</span>
-            </div>
-            <p class="muted">{t.tagline}</p>
-            <div class="pill-row">
-              {live.map((p) => <a class="pill" style={`--h:${p.hue}`} href={`${base}${t.slug}/drill/?focus=${p.slug}`}><span class="dot" />{p.name}</a>)}
-            </div>
-            <Progress client:only="preact" track={t.slug} patterns={t.patterns} />
-            <div class="row">
-              <a class="btn primary" href={`${base}${t.slug}/drill/`}>Drill</a>
-              <a class="btn" href={`${base}${t.slug}/patterns/`}>{t.slug === 'dsa' ? 'Patterns' : 'Building blocks'}</a>
-            </div>
-          </article>
-        );
-      })}
-    </div>
+    <nav class="area-jump" aria-label="Areas">
+      {areas.map((a) => <a class="pill" href={`#area-${a.id}`}>{a.name} <span class="muted">{a.tracks.length}</span></a>)}
+    </nav>
+    {areas.map((a) => (
+      <section class="area" id={`area-${a.id}`}>
+        <h3 class="area-title">{a.name}</h3>
+        <div class="track-grid">
+          {a.tracks.map((t) => (
+            <article class="track-card">
+              <a class="track-name" href={`${base}${t.slug}/drill/`}>{t.name}</a>
+              <p class="muted">{t.tagline}</p>
+              <div class="track-foot">
+                <span class="mono muted">{t.problems.length} questions</span>
+                <a href={`${base}${t.slug}/patterns/`}>{t.slug === 'dsa' ? 'Patterns' : 'Building blocks'}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="gallery-link"><a href={`${base}gallery/`}>See every pattern in motion →</a> · <a href={`${base}sync/`}>Sync progress to another device →</a></p>
   </section>
 </Base>

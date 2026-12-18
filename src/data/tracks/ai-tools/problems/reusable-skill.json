@@ -1,0 +1,67 @@
+[
+ {
+  "id": "weekly-report",
+  "difficulty": 1,
+  "prompt": "Every Friday you turn raw numbers into a status report with the same sections, charts and tone.",
+  "tells": [
+   "Every Friday",
+   "same sections"
+  ],
+  "answer": "reusable-skill",
+  "decoys": [
+   "saved-context",
+   "bring-files",
+   "build-artifact"
+  ],
+  "why": "A repeatable procedure with a fixed format is what skills or custom assistants are for.",
+  "trap": "A project holds background; a skill holds the steps."
+ },
+ {
+  "id": "brand-voice",
+  "difficulty": 2,
+  "prompt": "Your marketing team wants every draft to follow the same brand guide, checklist and banned words.",
+  "tells": [
+   "same brand guide, checklist"
+  ],
+  "answer": "reusable-skill",
+  "decoys": [
+   "saved-context",
+   "just-ask",
+   "app-connector"
+  ],
+  "why": "Package the guide and checklist once as a skill the team can reuse.",
+  "trap": "Custom instructions are personal; this must be shared and applied the same way."
+ },
+ {
+  "id": "triage-steps",
+  "difficulty": 2,
+  "prompt": "Support leads want new agents to sort tickets with the same five steps and labels.",
+  "tells": [
+   "the same five steps and labels"
+  ],
+  "answer": "reusable-skill",
+  "decoys": [
+   "app-connector",
+   "saved-context",
+   "computer-agent"
+  ],
+  "why": "Reusable steps belong in a skill or custom assistant.",
+  "trap": "A connector would bring tickets in, but the steps are the reusable part."
+ },
+ {
+  "id": "slide-template",
+  "difficulty": 2,
+  "prompt": "Your company’s decks must use one layout and colour scheme, and several people make them weekly.",
+  "tells": [
+   "several people make them weekly"
+  ],
+  "answer": "reusable-skill",
+  "decoys": [
+   "build-artifact",
+   "saved-context",
+   "bring-files"
+  ],
+  "why": "Shared, repeated, rule-bound output: a reusable skill.",
+  "trap": "Each deck is an artifact, but the reusable rules are the point."
+ }
+]

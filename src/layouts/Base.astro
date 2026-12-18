@@ -1,13 +1,21 @@
 ---
 import '../styles/global.css';
 import { tracks } from '../lib/tracks';
+import { groupByArea } from '../lib/areas';
 import Player from '../components/Player';
 import MapLink from '../components/MapLink';
 interface Props { title?: string; description?: string }
 const { title, description = 'Train the first 30 seconds of any problem, from algorithms, system design, frontend and backend to AI, prompts, specs, data science, production debugging and first principles: spot the tell, name the pattern.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const path = Astro.url.pathname;
-const nav = tracks.map((t) => ({ prefix: `${base}${t.slug}/`, label: t.short }));
+// Header nav: inside a track, its area's tracks; elsewhere, one link per area.
+// Listing all 45 tracks made the header a long sideways scroll.
+const areas = groupByArea(tracks);
+const here = areas.find((a) => a.tracks.some((t) => path.startsWith(`${base}${t.slug}/`)));
+const nav = here
+  ? [{ href: `${base}#tracks`, label: 'All tracks', current: false },
+     ...here.tracks.map((t) => ({ href: `${base}${t.slug}/drill/`, label: t.short, current: path.startsWith(`${base}${t.slug}/`) }))]
+  : areas.map((a) => ({ href: `${base}#area-${a.id}`, label: a.name, current: false }));
 ---
 <!doctype html>
 <html lang="en">
@@ -36,7 +44,7 @@ const nav = tracks.map((t) => ({ prefix: `${base}${t.slug}/`, label: t.short }))
       <a class="logo" href={base}><span class="logo-dot" />tells</a>
       <div class="head-right">
         <nav>
-          {nav.map((n) => <a href={`${n.prefix}drill/`} aria-current={path.startsWith(n.prefix) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <MapLink client:load href={`${base}map/`} current={path.startsWith(`${base}map`)} />
         <Player client:only="preact" />

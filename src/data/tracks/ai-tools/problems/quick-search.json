@@ -1,0 +1,82 @@
+[
+ {
+  "id": "release-notes",
+  "difficulty": 1,
+  "prompt": "You want to know what changed in a library’s release that came out this week.",
+  "tells": [
+   "came out this week"
+  ],
+  "answer": "quick-search",
+  "decoys": [
+   "just-ask",
+   "deep-research",
+   "thinking-mode"
+  ],
+  "why": "Anything after the model’s knowledge cutoff needs a search. One or two lookups will do.",
+  "trap": "Plain chat will guess or describe an older version with confidence."
+ },
+ {
+  "id": "opening-hours",
+  "difficulty": 1,
+  "prompt": "You need today’s opening hours for a museum you plan to visit this afternoon.",
+  "tells": [
+   "today’s opening hours"
+  ],
+  "answer": "quick-search",
+  "decoys": [
+   "deep-research",
+   "just-ask",
+   "computer-agent"
+  ],
+  "why": "A single current fact: a quick search with a source you can click.",
+  "trap": "An agent that browses for you is far more than you need to read one page."
+ },
+ {
+  "id": "price-now",
+  "difficulty": 2,
+  "prompt": "Before replying to a client, you want the current price of a cloud GPU instance type.",
+  "tells": [
+   "current price"
+  ],
+  "answer": "quick-search",
+  "decoys": [
+   "just-ask",
+   "deep-research",
+   "app-connector"
+  ],
+  "why": "Prices change often. Search and check the provider’s own page.",
+  "trap": "Deep research is for comparing many options, not one number."
+ },
+ {
+  "id": "who-won",
+  "difficulty": 1,
+  "prompt": "You want to know who won last night’s match.",
+  "tells": [
+   "last night’s match"
+  ],
+  "answer": "quick-search",
+  "decoys": [
+   "just-ask",
+   "deep-research",
+   "thinking-mode"
+  ],
+  "why": "Fresh news needs search; the model cannot know it from training.",
+  "trap": "Thinking harder does not help with facts it has never seen."
+ },
+ {
+  "id": "error-message",
+  "difficulty": 2,
+  "prompt": "An error message mentions a setting that was renamed in a version released last month, and you want the new name.",
+  "tells": [
+   "released last month"
+  ],
+  "answer": "quick-search",
+  "decoys": [
+   "just-ask",
+   "coding-agent",
+   "thinking-mode"
+  ],
+  "why": "Recent API changes are a classic search case: the model’s memory may describe the old name.",
+  "trap": "A coding agent could search too, but the question is one lookup."
+ }
+]

@@ -13,7 +13,7 @@ export const AREAS: Area[] = [
   { id: 'web', name: 'Web', tracks: ['system-design', 'outages', 'web-basics', 'backend', 'frontend', 'web-page-basics'] },
   { id: 'systems', name: 'Systems', tracks: ['cloud-devops', 'security', 'databases', 'quantum'] },
   { id: 'industry', name: 'Industry', tracks: ['ot', 'ot-security', 'maritime'] },
-  { id: 'ai', name: 'AI', tracks: ['ai-engineering', 'llm-basics', 'context-engineering', 'ai-agents', 'ai-901', 'ml-basics'] },
+  { id: 'ai', name: 'AI', tracks: ['ai-tools', 'ai-engineering', 'llm-basics', 'context-engineering', 'ai-agents', 'ai-901', 'ml-basics'] },
   { id: 'data', name: 'Data', tracks: ['data-science', 'stats-basics', 'garch', 'time-series-basics'] },
   { id: 'thinking', name: 'Thinking', tracks: ['first-principles', 'thinking-basics', 'spec-driven', 'requirements-basics', 'product-thinking'] },
   { id: 'people', name: 'People', tracks: ['disc', 'listening-basics', 'hard-conversations', 'negotiation', 'sociomateriality', 'tech-org-basics'] },
