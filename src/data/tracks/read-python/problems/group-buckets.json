@@ -1,0 +1,92 @@
+[
+ {
+  "id": "topk-buckets",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the k most frequent words, most frequent first. What do the highlighted lines 9–11 do?",
+  "tells": [
+   "most frequent first"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef top_k_words(words, k):\n    if not words or k <= 0:\n        return []\n\n    counts = Counter(words)\n\n    buckets = [[] for _ in range(len(words) + 1)]\n    for word, c in counts.items():\n        buckets[c].append(word)\n\n    res = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for word in sorted(buckets[c]):\n            res.append(word)\n            if len(res) == k:\n                return res\n    return res",
+    "mark": [
+     11
+    ],
+    "focus": [
+     9,
+     10,
+     11
+    ]
+   }
+  ],
+  "answer": "group-buckets",
+  "decoys": [
+   "count-freq",
+   "fill-table",
+   "stack-push-pop"
+  ],
+  "why": "A list of lists indexed by count, filled with append: words grouped by how often they appear (bucket sort).",
+  "trap": "It is a table, but nothing is computed from smaller cells; it is grouping."
+ },
+ {
+  "id": "an-group",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This groups words that are anagrams of each other. What do the highlighted lines 3–5 do?",
+  "tells": [
+   "anagrams of each other"
+  ],
+  "code": [
+   {
+    "src": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n\n    res = [sorted(g) for g in groups.values()]\n    res.sort(key=lambda g: (-len(g), g[0]))\n    return res",
+    "mark": [
+     5
+    ],
+    "focus": [
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "group-buckets",
+  "decoys": [
+   "count-freq",
+   "seen-set",
+   "build-adjacency"
+  ],
+  "why": "A shared key (the sorted letters) and setdefault(...).append: grouping.",
+  "trap": "A count would add 1; this collects the words themselves."
+ },
+ {
+  "id": "rp-group",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This turns (name, day, hours) tasks into a per-day list of names, longest task first. What do the highlighted lines 7–9 do?",
+  "tells": [
+   "per-day list"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef tasks_by_day(tasks):\n    if not tasks:\n        return {}\n\n    by_day = defaultdict(list)\n    for name, day, hours in tasks:\n        by_day[day].append((hours, name))\n\n    report = {}\n    for day, items in by_day.items():\n        items.sort(key=lambda x: (-x[0], x[1]))\n        report[day] = [name for _, name in items]\n    return report",
+    "mark": [
+     9
+    ],
+    "focus": [
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "answer": "group-buckets",
+  "decoys": [
+   "build-adjacency",
+   "count-freq",
+   "assemble-answer"
+  ],
+  "why": "defaultdict(list) plus append under a key: tasks grouped by day.",
+  "trap": "defaultdict(list) also builds graphs, but here the keys are days, not nodes with neighbours."
+ }
+]

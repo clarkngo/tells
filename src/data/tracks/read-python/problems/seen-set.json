@@ -1,0 +1,153 @@
+[
+ {
+  "id": "grid-seen",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This finds the fewest moves from the top-left to the bottom-right of a grid with walls (1s). What do the highlighted lines 18–20 do?",
+  "tells": [
+   "fewest moves"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:\n        return -1\n\n    q = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while q:\n        r, c, d = q.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            if grid[nr][nc] == 1 or (nr, nc) in seen:\n                continue\n            seen.add((nr, nc))\n            q.append((nr, nc, d + 1))\n    return -1",
+    "mark": [
+     18,
+     20
+    ],
+    "focus": [
+     18,
+     19,
+     20
+    ]
+   }
+  ],
+  "answer": "seen-set",
+  "decoys": [
+   "grid-neighbours",
+   "memo-cache",
+   "count-freq"
+  ],
+  "why": "Check the set before using a cell and add it straight away, so no cell joins the queue twice.",
+  "trap": "A memo stores answers; seen only remembers that a cell was visited."
+ },
+ {
+  "id": "nd-seen",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns how long a signal from start takes to reach all n nodes, or -1. What do the highlighted lines 13–15 do?",
+  "tells": [
+   "how long a signal"
+  ],
+  "code": [
+   {
+    "src": "import heapq\nfrom collections import defaultdict\n\ndef network_delay(times, n, start):\n    graph = defaultdict(list)\n    for u, v, w in times:\n        graph[u].append((v, w))\n\n    dist = {}\n    heap = [(0, start)]\n    while heap:\n        d, node = heapq.heappop(heap)\n        if node in dist:\n            continue\n        dist[node] = d\n        for nxt, w in graph[node]:\n            if nxt not in dist:\n                heapq.heappush(heap, (d + w, nxt))\n\n    if len(dist) < n:\n        return -1\n    return max(dist.values())",
+    "mark": [
+     13,
+     15
+    ],
+    "focus": [
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "answer": "seen-set",
+  "decoys": [
+   "memo-cache",
+   "running-best",
+   "guard-exit"
+  ],
+  "why": "The first time a node is popped is its shortest distance; later pops are skipped. dist doubles as the seen-set.",
+  "trap": "It stores a value like a memo, but it exists to skip repeats."
+ },
+ {
+  "id": "is-seen",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the area of the largest island of 1s in a grid. What do the highlighted lines 8–10 do?",
+  "tells": [
+   "island of 1s"
+  ],
+  "code": [
+   {
+    "src": "def largest_island(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n\n    def area(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols:\n            return 0\n        if grid[r][c] == 0 or (r, c) in seen:\n            return 0\n        seen.add((r, c))\n        return (1 + area(r + 1, c) + area(r - 1, c)\n                  + area(r, c + 1) + area(r, c - 1))\n\n    best = 0\n    for r in range(rows):\n        for c in range(cols):\n            best = max(best, area(r, c))\n    return best",
+    "mark": [
+     8,
+     10
+    ],
+    "focus": [
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "answer": "seen-set",
+  "decoys": [
+   "base-case",
+   "memo-cache",
+   "grid-neighbours"
+  ],
+  "why": "Skip water and cells already counted, then mark this one.",
+  "trap": "The return 0 makes it look like a base case; the set is what makes it a seen check."
+ },
+ {
+  "id": "pm-used",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This lists every ordering of nums. What do the highlighted lines 10–11 do?",
+  "tells": [
+   "every ordering"
+  ],
+  "code": [
+   {
+    "src": "def permutations(nums):\n    res, path = [], []\n    used = [False] * len(nums)\n\n    def go():\n        if len(path) == len(nums):\n            res.append(path[:])\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            go()\n            path.pop()\n            used[i] = False\n\n    go()\n    return res",
+    "mark": [
+     10
+    ],
+    "focus": [
+     10,
+     11
+    ]
+   }
+  ],
+  "answer": "seen-set",
+  "decoys": [
+   "guard-exit",
+   "base-case",
+   "memo-cache"
+  ],
+  "why": "Skip numbers already in the current path. used[] is a seen-list scoped to this branch.",
+  "trap": "It continues like a guard, but the job is not repeating an item."
+ },
+ {
+  "id": "cc-skip",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This counts the connected groups in an undirected graph of n nodes. What do the highlighted lines 12–13 do?",
+  "tells": [
+   "connected groups"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef count_components(n, edges):\n    graph = defaultdict(list)\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n\n    seen = set()\n    groups = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        groups += 1\n        stack = [start]\n        seen.add(start)\n        while stack:\n            node = stack.pop()\n            for nxt in graph[node]:\n                if nxt not in seen:\n                    seen.add(nxt)\n                    stack.append(nxt)\n    return groups",
+    "mark": [
+     12
+    ],
+    "focus": [
+     12,
+     13
+    ]
+   }
+  ],
+  "answer": "seen-set",
+  "decoys": [
+   "guard-exit",
+   "base-case",
+   "count-freq"
+  ],
+  "why": "Nodes already reached belong to a group that was counted; skip them.",
+  "trap": "continue looks like a guard, but it is the seen check that makes the count right."
+ }
+]

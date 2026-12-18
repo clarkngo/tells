@@ -1,0 +1,109 @@
+[
+ {
+  "id": "grid-queue",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This finds the fewest moves from the top-left to the bottom-right of a grid with walls (1s). What do the highlighted lines 8–13 do?",
+  "tells": [
+   "fewest moves"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:\n        return -1\n\n    q = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while q:\n        r, c, d = q.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            if grid[nr][nc] == 1 or (nr, nc) in seen:\n                continue\n            seen.add((nr, nc))\n            q.append((nr, nc, d + 1))\n    return -1",
+    "mark": [
+     8,
+     11
+    ],
+    "focus": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  ],
+  "answer": "queue-loop",
+  "decoys": [
+   "stack-push-pop",
+   "grid-neighbours",
+   "seen-set"
+  ],
+  "why": "deque, while q, popleft: a queue processed in order, which is BFS. The distance travels with each cell.",
+  "trap": "A stack would pop from the end; popleft is the queue signal."
+ },
+ {
+  "id": "courses-queue",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns an order to take n courses given prerequisite pairs, or [] if impossible. What do the highlighted lines 10–18 do?",
+  "tells": [
+   "an order to take n courses"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict, deque\n\ndef course_order(n, prereqs):\n    graph = defaultdict(list)\n    need = [0] * n\n    for course, pre in prereqs:\n        graph[pre].append(course)\n        need[course] += 1\n\n    q = deque(c for c in range(n) if need[c] == 0)\n    order = []\n    while q:\n        c = q.popleft()\n        order.append(c)\n        for nxt in graph[c]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                q.append(nxt)\n\n    if len(order) < n:\n        return []\n    return order",
+    "mark": [
+     13,
+     18
+    ],
+    "focus": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   }
+  ],
+  "answer": "queue-loop",
+  "decoys": [
+   "stack-push-pop",
+   "build-adjacency",
+   "seen-set"
+  ],
+  "why": "Start with courses that need nothing, pop one, unlock its followers: Kahn’s algorithm is a queue loop.",
+  "trap": "need[nxt] -= 1 is a count, but the chunk’s job is processing the queue."
+ },
+ {
+  "id": "rot-queue",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns minutes until all fresh fruit (1) is rotten, as rot (2) spreads each minute, or -1. What do the highlighted lines 15–23 do?",
+  "tells": [
+   "spreads each minute"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef minutes_to_rot(grid):\n    rows, cols = len(grid), len(grid[0])\n    q = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 2:\n                q.append((r, c, 0))\n            elif grid[r][c] == 1:\n                fresh += 1\n\n    minutes = 0\n    while q:\n        r, c, minutes = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                if grid[nr][nc] == 1:\n                    grid[nr][nc] = 2\n                    fresh -= 1\n                    q.append((nr, nc, minutes + 1))\n\n    return minutes if fresh == 0 else -1",
+    "mark": [
+     16
+    ],
+    "focus": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   }
+  ],
+  "answer": "queue-loop",
+  "decoys": [
+   "grid-neighbours",
+   "stack-push-pop",
+   "count-freq"
+  ],
+  "why": "Pop from the front, spread, push to the back: multi-source BFS where each layer is a minute.",
+  "trap": "The four-direction loop is inside, but the chunk as a whole processes the queue."
+ }
+]

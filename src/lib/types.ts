@@ -28,13 +28,15 @@ export interface Problem {
   uses?: string;
 }
 
-export type ProblemKind = 'bug' | 'complexity' | 'better' | 'comment' | 'pattern';
+export type ProblemKind = 'bug' | 'complexity' | 'better' | 'comment' | 'pattern' | 'chunk';
 
 export interface CodeBlock {
   label?: string;
   src: string;
   /** 1-based lines to highlight on the reveal. */
   mark?: number[];
+  /** 1-based lines to highlight before answering (the chunk being asked about); other lines are dimmed. */
+  focus?: number[];
 }
 
 // A glossary entry: tapping the term (or an alias) in a prompt shows the definition.

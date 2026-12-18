@@ -1,0 +1,104 @@
+[
+ {
+  "id": "br-stack",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This checks whether every bracket in the text is closed in the right order. What do the highlighted lines 5–10 do?",
+  "tells": [
+   "closed in the right order"
+  ],
+  "code": [
+   {
+    "src": "def is_balanced(text):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in text:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack[-1] != pairs[ch]:\n                return False\n            stack.pop()\n    return not stack",
+    "mark": [
+     6,
+     10
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "answer": "stack-push-pop",
+  "decoys": [
+   "group-buckets",
+   "seen-set",
+   "queue-loop"
+  ],
+  "why": "Push openers, and on a closer check stack[-1] and pop: the most recent opener must match.",
+  "trap": "A queue would take the oldest; brackets need the newest."
+ },
+ {
+  "id": "wm-stack",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "For each day, this returns how many days until a warmer temperature (0 if none). What do the highlighted lines 5–8 do?",
+  "tells": [
+   "until a warmer temperature"
+  ],
+  "code": [
+   {
+    "src": "def days_until_warmer(temps):\n    res = [0] * len(temps)\n    stack = []\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            res[j] = i - j\n        stack.append(i)\n    return res",
+    "mark": [
+     6,
+     8
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "stack-push-pop",
+  "decoys": [
+   "queue-loop",
+   "shrink-window",
+   "running-best"
+  ],
+  "why": "A stack of days still waiting; a warmer day pops them and fills in their answers. Monotonic stack.",
+  "trap": "The while inside a for looks like a shrinking window, but it pops from the end of a list."
+ },
+ {
+  "id": "cc-stack",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This counts the connected groups in an undirected graph of n nodes. What do the highlighted lines 15–22 do?",
+  "tells": [
+   "connected groups"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef count_components(n, edges):\n    graph = defaultdict(list)\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n\n    seen = set()\n    groups = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        groups += 1\n        stack = [start]\n        seen.add(start)\n        while stack:\n            node = stack.pop()\n            for nxt in graph[node]:\n                if nxt not in seen:\n                    seen.add(nxt)\n                    stack.append(nxt)\n    return groups",
+    "mark": [
+     18,
+     22
+    ],
+    "focus": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   }
+  ],
+  "answer": "stack-push-pop",
+  "decoys": [
+   "queue-loop",
+   "choose-undo",
+   "seen-set"
+  ],
+  "why": "An explicit stack: pop the newest node, push its unseen neighbours. Iterative DFS.",
+  "trap": "popleft would make it BFS; pop() from the end is a stack."
+ }
+]

@@ -1,0 +1,96 @@
+[
+ {
+  "id": "courses-graph",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns an order to take n courses given prerequisite pairs, or [] if impossible. What do the highlighted lines 4–8 do?",
+  "tells": [
+   "prerequisite pairs"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict, deque\n\ndef course_order(n, prereqs):\n    graph = defaultdict(list)\n    need = [0] * n\n    for course, pre in prereqs:\n        graph[pre].append(course)\n        need[course] += 1\n\n    q = deque(c for c in range(n) if need[c] == 0)\n    order = []\n    while q:\n        c = q.popleft()\n        order.append(c)\n        for nxt in graph[c]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                q.append(nxt)\n\n    if len(order) < n:\n        return []\n    return order",
+    "mark": [
+     7
+    ],
+    "focus": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "build-adjacency",
+  "decoys": [
+   "group-buckets",
+   "count-freq",
+   "queue-loop"
+  ],
+  "why": "Edge list in, neighbour lists out, plus a count of prerequisites per course: graph setup before the search.",
+  "trap": "It also counts (need[course] += 1), but the chunk as a whole builds the graph."
+ },
+ {
+  "id": "nd-graph",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns how long a signal from start takes to reach all n nodes, or -1. What do the highlighted lines 5–7 do?",
+  "tells": [
+   "reach all n nodes"
+  ],
+  "code": [
+   {
+    "src": "import heapq\nfrom collections import defaultdict\n\ndef network_delay(times, n, start):\n    graph = defaultdict(list)\n    for u, v, w in times:\n        graph[u].append((v, w))\n\n    dist = {}\n    heap = [(0, start)]\n    while heap:\n        d, node = heapq.heappop(heap)\n        if node in dist:\n            continue\n        dist[node] = d\n        for nxt, w in graph[node]:\n            if nxt not in dist:\n                heapq.heappush(heap, (d + w, nxt))\n\n    if len(dist) < n:\n        return -1\n    return max(dist.values())",
+    "mark": [
+     7
+    ],
+    "focus": [
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "build-adjacency",
+  "decoys": [
+   "group-buckets",
+   "count-freq",
+   "queue-loop"
+  ],
+  "why": "Each edge (u, v, w) goes into u’s neighbour list with its weight.",
+  "trap": "defaultdict(list) is also the grouping tool; here the groups are neighbours."
+ },
+ {
+  "id": "cc-graph",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This counts the connected groups in an undirected graph of n nodes. What do the highlighted lines 4–7 do?",
+  "tells": [
+   "undirected graph"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef count_components(n, edges):\n    graph = defaultdict(list)\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n\n    seen = set()\n    groups = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        groups += 1\n        stack = [start]\n        seen.add(start)\n        while stack:\n            node = stack.pop()\n            for nxt in graph[node]:\n                if nxt not in seen:\n                    seen.add(nxt)\n                    stack.append(nxt)\n    return groups",
+    "mark": [
+     6,
+     7
+    ],
+    "focus": [
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "build-adjacency",
+  "decoys": [
+   "group-buckets",
+   "count-freq",
+   "seen-set"
+  ],
+  "why": "Both directions are added because edges are undirected.",
+  "trap": "Two appends is the undirected signal; one append would be directed."
+ }
+]

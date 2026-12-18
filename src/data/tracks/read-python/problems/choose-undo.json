@@ -1,0 +1,100 @@
+[
+ {
+  "id": "wb-try",
+  "kind": "chunk",
+  "difficulty": 3,
+  "prompt": "This checks whether s can be split into words from the list. What do the highlighted lines 11–15 do?",
+  "tells": [
+   "split into words"
+  ],
+  "code": [
+   {
+    "src": "def can_split(s, words):\n    words = set(words)\n    memo = {}\n\n    def go(i):\n        if i == len(s):\n            return True\n        if i in memo:\n            return memo[i]\n\n        ok = False\n        for j in range(i + 1, len(s) + 1):\n            if s[i:j] in words and go(j):\n                ok = True\n                break\n\n        memo[i] = ok\n        return ok\n\n    return go(0)",
+    "mark": [
+     12,
+     13
+    ],
+    "focus": [
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "answer": "choose-undo",
+  "decoys": [
+   "fill-table",
+   "shrink-window",
+   "memo-cache"
+  ],
+  "why": "Try each prefix that is a word and recurse on the rest. With nothing to undo, this is the \"choose and recurse\" half of backtracking.",
+  "trap": "It loops over end positions like a window, but each choice launches a recursion."
+ },
+ {
+  "id": "cs-choose",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This lists every combination of the numbers (reusable) that adds up to target. What do the highlighted lines 13–15 do?",
+  "tells": [
+   "every combination"
+  ],
+  "code": [
+   {
+    "src": "def combination_sum(nums, target):\n    nums = sorted(set(nums))\n    res, path = [], []\n\n    def go(start, remaining):\n        if remaining == 0:\n            res.append(path[:])\n            return\n\n        for i in range(start, len(nums)):\n            if nums[i] > remaining:\n                break\n            path.append(nums[i])\n            go(i, remaining - nums[i])\n            path.pop()\n\n    go(0, target)\n    return res",
+    "mark": [
+     13,
+     15
+    ],
+    "focus": [
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "answer": "choose-undo",
+  "decoys": [
+   "stack-push-pop",
+   "assemble-answer",
+   "memo-cache"
+  ],
+  "why": "append, recurse, pop: choose a number, explore, undo.",
+  "trap": "It pushes and pops a list, but the recursion between them makes it backtracking, not a stack algorithm."
+ },
+ {
+  "id": "pm-choose",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This lists every ordering of nums. What do the highlighted lines 12–16 do?",
+  "tells": [
+   "every ordering"
+  ],
+  "code": [
+   {
+    "src": "def permutations(nums):\n    res, path = [], []\n    used = [False] * len(nums)\n\n    def go():\n        if len(path) == len(nums):\n            res.append(path[:])\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            go()\n            path.pop()\n            used[i] = False\n\n    go()\n    return res",
+    "mark": [
+     13,
+     15,
+     16
+    ],
+    "focus": [
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  ],
+  "answer": "choose-undo",
+  "decoys": [
+   "stack-push-pop",
+   "seen-set",
+   "memo-cache"
+  ],
+  "why": "Mark and add, recurse, then unmark and remove: choose, recurse, undo.",
+  "trap": "It touches used[], but the shape around go() is backtracking."
+ }
+]

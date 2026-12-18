@@ -1,0 +1,88 @@
+[
+ {
+  "id": "wb-memo-read",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This checks whether s can be split into words from the list. What do the highlighted lines 8–9 do?",
+  "tells": [
+   "can be split"
+  ],
+  "code": [
+   {
+    "src": "def can_split(s, words):\n    words = set(words)\n    memo = {}\n\n    def go(i):\n        if i == len(s):\n            return True\n        if i in memo:\n            return memo[i]\n\n        ok = False\n        for j in range(i + 1, len(s) + 1):\n            if s[i:j] in words and go(j):\n                ok = True\n                break\n\n        memo[i] = ok\n        return ok\n\n    return go(0)",
+    "mark": [
+     8
+    ],
+    "focus": [
+     8,
+     9
+    ]
+   }
+  ],
+  "answer": "memo-cache",
+  "decoys": [
+   "seen-set",
+   "base-case",
+   "guard-exit"
+  ],
+  "why": "Look up a stored answer before redoing the work.",
+  "trap": "It uses \"in\" like a seen-set, but it returns a stored result."
+ },
+ {
+  "id": "wb-memo-write",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This checks whether s can be split into words from the list. What do the highlighted lines 17–18 do?",
+  "tells": [
+   "words from the list"
+  ],
+  "code": [
+   {
+    "src": "def can_split(s, words):\n    words = set(words)\n    memo = {}\n\n    def go(i):\n        if i == len(s):\n            return True\n        if i in memo:\n            return memo[i]\n\n        ok = False\n        for j in range(i + 1, len(s) + 1):\n            if s[i:j] in words and go(j):\n                ok = True\n                break\n\n        memo[i] = ok\n        return ok\n\n    return go(0)",
+    "mark": [
+     17
+    ],
+    "focus": [
+     17,
+     18
+    ]
+   }
+  ],
+  "answer": "memo-cache",
+  "decoys": [
+   "assemble-answer",
+   "seen-set",
+   "base-case"
+  ],
+  "why": "Store the result before returning, so the next call with the same i is instant.",
+  "trap": "It returns, but the point is caching."
+ },
+ {
+  "id": "cn-memo",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the fewest coins that make amount, or -1. What does the highlighted line 4 do?",
+  "tells": [
+   "fewest coins"
+  ],
+  "code": [
+   {
+    "src": "from functools import lru_cache\n\ndef fewest_coins(coins, amount):\n    @lru_cache(maxsize=None)\n    def best(left):\n        if left == 0:\n            return 0\n        if left < 0:\n            return float('inf')\n        fewest = float('inf')\n        for c in coins:\n            fewest = min(fewest, best(left - c) + 1)\n        return fewest\n\n    ans = best(amount)\n    return -1 if ans == float('inf') else ans",
+    "mark": [
+     4
+    ],
+    "focus": [
+     4
+    ]
+   }
+  ],
+  "answer": "memo-cache",
+  "decoys": [
+   "seen-set",
+   "guard-exit",
+   "base-case"
+  ],
+  "why": "One decorator line caches best(left) for every left: memoisation without a dict.",
+  "trap": "Easy to skip when reading, and it changes the running time completely."
+ }
+]

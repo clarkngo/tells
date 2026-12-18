@@ -1,0 +1,152 @@
+[
+ {
+  "id": "wb-base",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This checks whether s can be split into words from the list. What do the highlighted lines 6–7 do?",
+  "tells": [
+   "can be split into words"
+  ],
+  "code": [
+   {
+    "src": "def can_split(s, words):\n    words = set(words)\n    memo = {}\n\n    def go(i):\n        if i == len(s):\n            return True\n        if i in memo:\n            return memo[i]\n\n        ok = False\n        for j in range(i + 1, len(s) + 1):\n            if s[i:j] in words and go(j):\n                ok = True\n                break\n\n        memo[i] = ok\n        return ok\n\n    return go(0)",
+    "mark": [
+     6
+    ],
+    "focus": [
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "base-case",
+  "decoys": [
+   "guard-exit",
+   "memo-cache",
+   "assemble-answer"
+  ],
+  "why": "Reaching the end of the string means every piece matched: the recursion stops with success.",
+  "trap": "It is inside a recursive function, so it is a base case, not a guard."
+ },
+ {
+  "id": "cs-base",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This lists every combination of the numbers (reusable) that adds up to target. What do the highlighted lines 6–8 do?",
+  "tells": [
+   "adds up to target"
+  ],
+  "code": [
+   {
+    "src": "def combination_sum(nums, target):\n    nums = sorted(set(nums))\n    res, path = [], []\n\n    def go(start, remaining):\n        if remaining == 0:\n            res.append(path[:])\n            return\n\n        for i in range(start, len(nums)):\n            if nums[i] > remaining:\n                break\n            path.append(nums[i])\n            go(i, remaining - nums[i])\n            path.pop()\n\n    go(0, target)\n    return res",
+    "mark": [
+     6
+    ],
+    "focus": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "base-case",
+  "decoys": [
+   "guard-exit",
+   "assemble-answer",
+   "choose-undo"
+  ],
+  "why": "Hitting exactly zero ends this branch with a solution.",
+  "trap": "It records a copy, but the chunk’s role is stopping the recursion."
+ },
+ {
+  "id": "is-base",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the area of the largest island of 1s in a grid. What do the highlighted lines 6–7 do?",
+  "tells": [
+   "largest island"
+  ],
+  "code": [
+   {
+    "src": "def largest_island(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n\n    def area(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols:\n            return 0\n        if grid[r][c] == 0 or (r, c) in seen:\n            return 0\n        seen.add((r, c))\n        return (1 + area(r + 1, c) + area(r - 1, c)\n                  + area(r, c + 1) + area(r, c - 1))\n\n    best = 0\n    for r in range(rows):\n        for c in range(cols):\n            best = max(best, area(r, c))\n    return best",
+    "mark": [
+     6
+    ],
+    "focus": [
+     6,
+     7
+    ]
+   }
+  ],
+  "answer": "base-case",
+  "decoys": [
+   "grid-neighbours",
+   "guard-exit",
+   "seen-set"
+  ],
+  "why": "Off the grid contributes 0 and stops the recursion.",
+  "trap": "It checks bounds like a neighbour loop, but it is the stop condition of a recursive function."
+ },
+ {
+  "id": "pm-base",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This lists every ordering of nums. What do the highlighted lines 6–8 do?",
+  "tells": [
+   "every ordering"
+  ],
+  "code": [
+   {
+    "src": "def permutations(nums):\n    res, path = [], []\n    used = [False] * len(nums)\n\n    def go():\n        if len(path) == len(nums):\n            res.append(path[:])\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            go()\n            path.pop()\n            used[i] = False\n\n    go()\n    return res",
+    "mark": [
+     6
+    ],
+    "focus": [
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "base-case",
+  "decoys": [
+   "guard-exit",
+   "assemble-answer",
+   "seen-set"
+  ],
+  "why": "A full-length path ends this branch.",
+  "trap": "It is the stop of a recursion, not a guard on input."
+ },
+ {
+  "id": "cn-base",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the fewest coins that make amount, or -1. What do the highlighted lines 6–9 do?",
+  "tells": [
+   "make amount"
+  ],
+  "code": [
+   {
+    "src": "from functools import lru_cache\n\ndef fewest_coins(coins, amount):\n    @lru_cache(maxsize=None)\n    def best(left):\n        if left == 0:\n            return 0\n        if left < 0:\n            return float('inf')\n        fewest = float('inf')\n        for c in coins:\n            fewest = min(fewest, best(left - c) + 1)\n        return fewest\n\n    ans = best(amount)\n    return -1 if ans == float('inf') else ans",
+    "mark": [
+     6,
+     8
+    ],
+    "focus": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "answer": "base-case",
+  "decoys": [
+   "guard-exit",
+   "running-best",
+   "memo-cache"
+  ],
+  "why": "Exactly zero needs no coins; below zero is impossible (infinity). Two stops for the recursion.",
+  "trap": "Not a guard on the input: these run on every recursive call."
+ }
+]

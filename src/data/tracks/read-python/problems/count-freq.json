@@ -1,0 +1,186 @@
+[
+ {
+  "id": "topk-count",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the k most frequent words, most frequent first. What does the highlighted line 7 do?",
+  "tells": [
+   "most frequent"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef top_k_words(words, k):\n    if not words or k <= 0:\n        return []\n\n    counts = Counter(words)\n\n    buckets = [[] for _ in range(len(words) + 1)]\n    for word, c in counts.items():\n        buckets[c].append(word)\n\n    res = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for word in sorted(buckets[c]):\n            res.append(word)\n            if len(res) == k:\n                return res\n    return res",
+    "mark": [
+     7
+    ],
+    "focus": [
+     7
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "group-buckets",
+   "seen-set",
+   "running-best"
+  ],
+  "why": "Counter builds a word → count dict in one line.",
+  "trap": "Grouping comes next; this line only counts."
+ },
+ {
+  "id": "kd-count",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds the longest stretch of s with at most k distinct characters. What does the highlighted line 9 do?",
+  "tells": [
+   "at most k distinct characters"
+  ],
+  "code": [
+   {
+    "src": "def longest_k_distinct(s, k):\n    if k == 0:\n        return 0\n\n    counts = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n\n        while len(counts) > k:\n            out = s[left]\n            counts[out] -= 1\n            if counts[out] == 0:\n                del counts[out]\n            left += 1\n\n        best = max(best, right - left + 1)\n    return best",
+    "mark": [
+     9
+    ],
+    "focus": [
+     9
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "seen-set",
+   "group-buckets",
+   "running-best"
+  ],
+  "why": "d.get(x, 0) + 1 is the counting idiom: it adds the new character to the window’s counts.",
+  "trap": "A set would only know presence; the window needs counts to know when a character fully leaves."
+ },
+ {
+  "id": "ship-helper",
+  "kind": "chunk",
+  "difficulty": 3,
+  "prompt": "This finds the smallest truck capacity that ships all packages in order within the given days. What do the highlighted lines 5–12 do?",
+  "tells": [
+   "within the given days"
+  ],
+  "code": [
+   {
+    "src": "def min_capacity(weights, days):\n    if not weights:\n        return 0\n\n    def days_needed(cap):\n        used, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                used += 1\n                load = 0\n            load += w\n        return used\n\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days_needed(mid) <= days:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "mark": [
+     8
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "running-best",
+   "shrink-window",
+   "guard-exit"
+  ],
+  "why": "The helper counts how many days a capacity needs: a counter that bumps when a load would overflow.",
+  "trap": "It walks the list once like a window, but it only counts days."
+ },
+ {
+  "id": "mw-need",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the shortest part of s that contains every character of t (with repeats). What do the highlighted lines 7–8 do?",
+  "tells": [
+   "with repeats"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef min_window(s, t):\n    if not t or len(t) > len(s):\n        return ''\n\n    need = Counter(t)\n    missing = len(t)\n    left = 0\n    best = (float('inf'), 0, 0)\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n\n        while missing == 0:\n            if right - left + 1 < best[0]:\n                best = (right - left + 1, left, right + 1)\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n\n    return s[best[1]:best[2]] if best[0] != float('inf') else ''",
+    "mark": [
+     7
+    ],
+    "focus": [
+     7,
+     8
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "group-buckets",
+   "seen-set",
+   "running-best"
+  ],
+  "why": "Counter(t) says how many of each character are still needed.",
+  "trap": "A set would lose the repeats that the problem cares about."
+ },
+ {
+  "id": "rot-setup",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns minutes until all fresh fruit (1) is rotten, as rot (2) spreads each minute, or -1. What do the highlighted lines 5–12 do?",
+  "tells": [
+   "all fresh fruit"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef minutes_to_rot(grid):\n    rows, cols = len(grid), len(grid[0])\n    q = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 2:\n                q.append((r, c, 0))\n            elif grid[r][c] == 1:\n                fresh += 1\n\n    minutes = 0\n    while q:\n        r, c, minutes = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                if grid[nr][nc] == 1:\n                    grid[nr][nc] = 2\n                    fresh -= 1\n                    q.append((nr, nc, minutes + 1))\n\n    return minutes if fresh == 0 else -1",
+    "mark": [
+     10,
+     12
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "queue-loop",
+   "group-buckets",
+   "grid-neighbours"
+  ],
+  "why": "One pass that queues every rotten cell and counts the fresh ones. The count is what decides -1 at the end.",
+  "trap": "It fills the queue, but the loop body is a scan with a counter; the queue is processed later."
+ },
+ {
+  "id": "cc-count",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This counts the connected groups in an undirected graph of n nodes. What does the highlighted line 14 do?",
+  "tells": [
+   "counts the connected groups"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef count_components(n, edges):\n    graph = defaultdict(list)\n    for a, b in edges:\n        graph[a].append(b)\n        graph[b].append(a)\n\n    seen = set()\n    groups = 0\n    for start in range(n):\n        if start in seen:\n            continue\n        groups += 1\n        stack = [start]\n        seen.add(start)\n        while stack:\n            node = stack.pop()\n            for nxt in graph[node]:\n                if nxt not in seen:\n                    seen.add(nxt)\n                    stack.append(nxt)\n    return groups",
+    "mark": [
+     14
+    ],
+    "focus": [
+     14
+    ]
+   }
+  ],
+  "answer": "count-freq",
+  "decoys": [
+   "running-best",
+   "seen-set",
+   "assemble-answer"
+  ],
+  "why": "Each new unseen start is a new group: bump the counter.",
+  "trap": "It is a single counter rather than a dict, but the job is counting."
+ }
+]

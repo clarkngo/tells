@@ -1,0 +1,114 @@
+[
+ {
+  "id": "ship-halve",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This finds the smallest truck capacity that ships all packages in order within the given days. What do the highlighted lines 14–21 do?",
+  "tells": [
+   "smallest truck capacity"
+  ],
+  "code": [
+   {
+    "src": "def min_capacity(weights, days):\n    if not weights:\n        return 0\n\n    def days_needed(cap):\n        used, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                used += 1\n                load = 0\n            load += w\n        return used\n\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days_needed(mid) <= days:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "mark": [
+     16,
+     18,
+     20
+    ],
+    "focus": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   }
+  ],
+  "answer": "halve-range",
+  "decoys": [
+   "running-best",
+   "shrink-window",
+   "guard-exit"
+  ],
+  "why": "lo, hi, mid and moving one side each round: binary search on the answer.",
+  "trap": "Two moving bounds look like a window, but they jump by halves."
+ },
+ {
+  "id": "sr-halve",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the first and last index of target in a sorted list, or [-1, -1]. What do the highlighted lines 3–10 do?",
+  "tells": [
+   "sorted list"
+  ],
+  "code": [
+   {
+    "src": "def search_range(nums, target):\n    def first_at_least(x):\n        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] < x:\n                lo = mid + 1\n            else:\n                hi = mid\n        return lo\n\n    start = first_at_least(target)\n    if start == len(nums) or nums[start] != target:\n        return [-1, -1]\n    end = first_at_least(target + 1) - 1\n    return [start, end]",
+    "mark": [
+     5,
+     7,
+     9
+    ],
+    "focus": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "answer": "halve-range",
+  "decoys": [
+   "shrink-window",
+   "running-best",
+   "guard-exit"
+  ],
+  "why": "The helper is a lower-bound binary search: first index with value at least x.",
+  "trap": "lo and hi move like a window, but by halves."
+ },
+ {
+  "id": "rt-halve",
+  "kind": "chunk",
+  "difficulty": 3,
+  "prompt": "This finds target in a sorted list that was rotated at an unknown point, or returns -1. What do the highlighted lines 8–17 do?",
+  "tells": [
+   "sorted list that was rotated"
+  ],
+  "code": [
+   {
+    "src": "def search_rotated(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1",
+    "mark": [
+     10,
+     12
+    ],
+    "focus": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ],
+  "answer": "halve-range",
+  "decoys": [
+   "shrink-window",
+   "guard-exit",
+   "choose-undo"
+  ],
+  "why": "Work out which half is sorted, then keep the half that could hold target. Still binary search.",
+  "trap": "The extra ifs hide it, but lo/hi move past mid every round."
+ }
+]

@@ -957,6 +957,7 @@ const KIND_LABEL: Record<ProblemKind, string> = {
   better: 'Pick the better solution',
   comment: 'Review comment',
   pattern: 'Name the pattern',
+  chunk: 'Name the chunk',
 };
 const DSA = new Map(dsaPatterns.map((p) => [p.slug, p]));
 
@@ -967,13 +968,14 @@ function Code({ blocks, revealed }: { blocks: CodeBlock[]; revealed: boolean }) 
     <div class={`code-set ${blocks.length > 1 ? 'pair' : ''}`}>
       {blocks.map((b) => {
         const marks = new Set(revealed ? b.mark ?? [] : []);
+        const focus = new Set(b.focus ?? []);
         const lines = b.src.split('\n');
         return (
-          <figure class="code">
+          <figure class={`code ${focus.size ? 'has-focus' : ''}`}>
             {b.label && <figcaption>{b.label}</figcaption>}
             <pre tabIndex={0} aria-label={b.label ? `Solution ${b.label}` : 'Code'}><code>
               {lines.map((l, i) => (
-                <span class={`ln ${marks.has(i + 1) ? 'hit' : ''}`}><span class="ln-no" aria-hidden="true">{i + 1}</span>{l || ' '}{'\n'}</span>
+                <span class={`ln ${focus.has(i + 1) ? 'focus' : ''} ${marks.has(i + 1) ? 'hit' : ''}`}><span class="ln-no" aria-hidden="true">{i + 1}</span>{l || ' '}{'\n'}</span>
               ))}
             </code></pre>
           </figure>

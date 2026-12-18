@@ -1,0 +1,379 @@
+[
+ {
+  "id": "topk-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the k most frequent words, most frequent first. What do the highlighted lines 4–5 do?",
+  "tells": [
+   "k most frequent"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef top_k_words(words, k):\n    if not words or k <= 0:\n        return []\n\n    counts = Counter(words)\n\n    buckets = [[] for _ in range(len(words) + 1)]\n    for word, c in counts.items():\n        buckets[c].append(word)\n\n    res = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for word in sorted(buckets[c]):\n            res.append(word)\n            if len(res) == k:\n                return res\n    return res",
+    "mark": [
+     4
+    ],
+    "focus": [
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "count-freq",
+   "assemble-answer"
+  ],
+  "why": "Two lines at the top that return immediately for empty input or a useless k. Read them as \"edge cases handled, move on\".",
+  "trap": "It is not a recursion base case: the function is not recursive."
+ },
+ {
+  "id": "grid-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds the fewest moves from the top-left to the bottom-right of a grid with walls (1s). What do the highlighted lines 5–6 do?",
+  "tells": [
+   "fewest moves"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:\n        return -1\n\n    q = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while q:\n        r, c, d = q.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            if grid[nr][nc] == 1 or (nr, nc) in seen:\n                continue\n            seen.add((nr, nc))\n            q.append((nr, nc, d + 1))\n    return -1",
+    "mark": [
+     5
+    ],
+    "focus": [
+     5,
+     6
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "grid-neighbours",
+   "seen-set",
+   "base-case"
+  ],
+  "why": "If the start or end is a wall there is no path: return before doing any work.",
+  "trap": "It checks cells, but it is not exploring neighbours."
+ },
+ {
+  "id": "courses-guard",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns an order to take n courses given prerequisite pairs, or [] if impossible. What do the highlighted lines 20–21 do?",
+  "tells": [
+   "or [] if impossible"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict, deque\n\ndef course_order(n, prereqs):\n    graph = defaultdict(list)\n    need = [0] * n\n    for course, pre in prereqs:\n        graph[pre].append(course)\n        need[course] += 1\n\n    q = deque(c for c in range(n) if need[c] == 0)\n    order = []\n    while q:\n        c = q.popleft()\n        order.append(c)\n        for nxt in graph[c]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                q.append(nxt)\n\n    if len(order) < n:\n        return []\n    return order",
+    "mark": [
+     20
+    ],
+    "focus": [
+     20,
+     21
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "assemble-answer",
+   "base-case",
+   "seen-set"
+  ],
+  "why": "If not every course made it into the order, there was a cycle: bail out with the \"impossible\" answer.",
+  "trap": "It sits at the end, but it is still a guard that exits early on failure."
+ },
+ {
+  "id": "ship-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds the smallest truck capacity that ships all packages in order within the given days. What do the highlighted lines 2–3 do?",
+  "tells": [
+   "smallest truck capacity"
+  ],
+  "code": [
+   {
+    "src": "def min_capacity(weights, days):\n    if not weights:\n        return 0\n\n    def days_needed(cap):\n        used, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                used += 1\n                load = 0\n            load += w\n        return used\n\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if days_needed(mid) <= days:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "mark": [
+     2
+    ],
+    "focus": [
+     2,
+     3
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "halve-range",
+   "running-best"
+  ],
+  "why": "Empty input handled up front so max(weights) below never fails.",
+  "trap": "days_needed is a helper, not recursion, so this is not a base case."
+ },
+ {
+  "id": "br-guard",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This checks whether every bracket in the text is closed in the right order. What do the highlighted lines 8–9 do?",
+  "tells": [
+   "closed in the right order"
+  ],
+  "code": [
+   {
+    "src": "def is_balanced(text):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in text:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack[-1] != pairs[ch]:\n                return False\n            stack.pop()\n    return not stack",
+    "mark": [
+     8
+    ],
+    "focus": [
+     8,
+     9
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "stack-push-pop",
+   "base-case",
+   "assemble-answer"
+  ],
+  "why": "An early return the moment a closer has nothing, or the wrong thing, to match.",
+  "trap": "It reads the stack, but its job is to bail out."
+ },
+ {
+  "id": "cs-prune",
+  "kind": "chunk",
+  "difficulty": 3,
+  "prompt": "This lists every combination of the numbers (reusable) that adds up to target. What do the highlighted lines 11–12 do?",
+  "tells": [
+   "adds up to target"
+  ],
+  "code": [
+   {
+    "src": "def combination_sum(nums, target):\n    nums = sorted(set(nums))\n    res, path = [], []\n\n    def go(start, remaining):\n        if remaining == 0:\n            res.append(path[:])\n            return\n\n        for i in range(start, len(nums)):\n            if nums[i] > remaining:\n                break\n            path.append(nums[i])\n            go(i, remaining - nums[i])\n            path.pop()\n\n    go(0, target)\n    return res",
+    "mark": [
+     11
+    ],
+    "focus": [
+     11,
+     12
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "halve-range",
+   "shrink-window"
+  ],
+  "why": "Numbers are sorted, so once one is too big, all later ones are too: stop the loop early.",
+  "trap": "It is not a base case: it cuts the loop, not the recursion."
+ },
+ {
+  "id": "mw-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the shortest part of s that contains every character of t (with repeats). What do the highlighted lines 4–5 do?",
+  "tells": [
+   "shortest part of s"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef min_window(s, t):\n    if not t or len(t) > len(s):\n        return ''\n\n    need = Counter(t)\n    missing = len(t)\n    left = 0\n    best = (float('inf'), 0, 0)\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n\n        while missing == 0:\n            if right - left + 1 < best[0]:\n                best = (right - left + 1, left, right + 1)\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n\n    return s[best[1]:best[2]] if best[0] != float('inf') else ''",
+    "mark": [
+     4
+    ],
+    "focus": [
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "count-freq",
+   "assemble-answer"
+  ],
+  "why": "Impossible or trivial inputs return straight away.",
+  "trap": "Not recursive, so not a base case."
+ },
+ {
+  "id": "st-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the most profit from one buy and a later sell. What do the highlighted lines 2–3 do?",
+  "tells": [
+   "one buy and a later sell"
+  ],
+  "code": [
+   {
+    "src": "def best_trade(prices):\n    if len(prices) < 2:\n        return 0\n\n    lowest = prices[0]\n    best = 0\n    for p in prices[1:]:\n        best = max(best, p - lowest)\n        lowest = min(lowest, p)\n    return best",
+    "mark": [
+     2
+    ],
+    "focus": [
+     2,
+     3
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "running-best",
+   "assemble-answer"
+  ],
+  "why": "Fewer than two prices means no trade is possible.",
+  "trap": "Not recursion, so a guard."
+ },
+ {
+  "id": "sr-guard",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the first and last index of target in a sorted list, or [-1, -1]. What do the highlighted lines 13–14 do?",
+  "tells": [
+   "or [-1, -1]"
+  ],
+  "code": [
+   {
+    "src": "def search_range(nums, target):\n    def first_at_least(x):\n        lo, hi = 0, len(nums)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if nums[mid] < x:\n                lo = mid + 1\n            else:\n                hi = mid\n        return lo\n\n    start = first_at_least(target)\n    if start == len(nums) or nums[start] != target:\n        return [-1, -1]\n    end = first_at_least(target + 1) - 1\n    return [start, end]",
+    "mark": [
+     13
+    ],
+    "focus": [
+     13,
+     14
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "assemble-answer",
+   "halve-range",
+   "base-case"
+  ],
+  "why": "If the lower bound is past the end or not the target, it is absent: exit with [-1, -1].",
+  "trap": "It is in the middle of the function, but it is still a guard."
+ },
+ {
+  "id": "pt-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This counts paths from top-left to bottom-right moving only right or down, around walls (1s). What do the highlighted lines 3–4 do?",
+  "tells": [
+   "around walls"
+  ],
+  "code": [
+   {
+    "src": "def count_paths(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1:\n        return 0\n\n    dp = [[0] * cols for _ in range(rows)]\n    dp[0][0] = 1\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 1 or (r, c) == (0, 0):\n                continue\n            up = dp[r - 1][c] if r > 0 else 0\n            left = dp[r][c - 1] if c > 0 else 0\n            dp[r][c] = up + left\n    return dp[rows - 1][cols - 1]",
+    "mark": [
+     3
+    ],
+    "focus": [
+     3,
+     4
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "fill-table",
+   "grid-neighbours"
+  ],
+  "why": "A blocked start means no paths: return before building the table.",
+  "trap": "Not recursive, so a guard."
+ },
+ {
+  "id": "ss-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "Given positive numbers, this returns the length of the shortest run with sum at least target, or 0. What do the highlighted lines 2–3 do?",
+  "tells": [
+   "or 0"
+  ],
+  "code": [
+   {
+    "src": "def shortest_at_least(nums, target):\n    if not nums:\n        return 0\n\n    left = 0\n    total = 0\n    best = float('inf')\n    for right, x in enumerate(nums):\n        total += x\n        while total >= target:\n            best = min(best, right - left + 1)\n            total -= nums[left]\n            left += 1\n\n    return 0 if best == float('inf') else best",
+    "mark": [
+     2
+    ],
+    "focus": [
+     2,
+     3
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "shrink-window",
+   "assemble-answer"
+  ],
+  "why": "Empty input: nothing to search.",
+  "trap": "Not recursion; a guard."
+ },
+ {
+  "id": "rt-found",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds target in a sorted list that was rotated at an unknown point, or returns -1. What do the highlighted lines 5–6 do?",
+  "tells": [
+   "or returns -1"
+  ],
+  "code": [
+   {
+    "src": "def search_rotated(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1",
+    "mark": [
+     5
+    ],
+    "focus": [
+     5,
+     6
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "assemble-answer",
+   "halve-range"
+  ],
+  "why": "Found it: exit early with the index.",
+  "trap": "Inside a loop, not a recursion, so an early exit rather than a base case."
+ },
+ {
+  "id": "rp-guard",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This turns (name, day, hours) tasks into a per-day list of names, longest task first. What do the highlighted lines 4–5 do?",
+  "tells": [
+   "per-day list"
+  ],
+  "code": [
+   {
+    "src": "from collections import defaultdict\n\ndef tasks_by_day(tasks):\n    if not tasks:\n        return {}\n\n    by_day = defaultdict(list)\n    for name, day, hours in tasks:\n        by_day[day].append((hours, name))\n\n    report = {}\n    for day, items in by_day.items():\n        items.sort(key=lambda x: (-x[0], x[1]))\n        report[day] = [name for _, name in items]\n    return report",
+    "mark": [
+     4
+    ],
+    "focus": [
+     4,
+     5
+    ]
+   }
+  ],
+  "answer": "guard-exit",
+  "decoys": [
+   "base-case",
+   "assemble-answer",
+   "group-buckets"
+  ],
+  "why": "No tasks, empty report: return before doing anything.",
+  "trap": "Not recursive, so not a base case."
+ }
+]
