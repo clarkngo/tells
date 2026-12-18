@@ -1,0 +1,155 @@
+[
+ {
+  "id": "kd-best",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds the longest stretch of s with at most k distinct characters. What does the highlighted line 18 do?",
+  "tells": [
+   "longest stretch"
+  ],
+  "code": [
+   {
+    "src": "def longest_k_distinct(s, k):\n    if k == 0:\n        return 0\n\n    counts = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n\n        while len(counts) > k:\n            out = s[left]\n            counts[out] -= 1\n            if counts[out] == 0:\n                del counts[out]\n            left += 1\n\n        best = max(best, right - left + 1)\n    return best",
+    "mark": [
+     18
+    ],
+    "focus": [
+     18
+    ]
+   }
+  ],
+  "answer": "running-best",
+  "decoys": [
+   "assemble-answer",
+   "shrink-window",
+   "count-freq"
+  ],
+  "why": "best = max(best, ...) after each step keeps the longest valid window seen.",
+  "trap": "It is not assembling the output; it updates a running record."
+ },
+ {
+  "id": "mw-best",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the shortest part of s that contains every character of t (with repeats). What do the highlighted lines 17–18 do?",
+  "tells": [
+   "shortest"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef min_window(s, t):\n    if not t or len(t) > len(s):\n        return ''\n\n    need = Counter(t)\n    missing = len(t)\n    left = 0\n    best = (float('inf'), 0, 0)\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n\n        while missing == 0:\n            if right - left + 1 < best[0]:\n                best = (right - left + 1, left, right + 1)\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n\n    return s[best[1]:best[2]] if best[0] != float('inf') else ''",
+    "mark": [
+     17
+    ],
+    "focus": [
+     17,
+     18
+    ]
+   }
+  ],
+  "answer": "running-best",
+  "decoys": [
+   "shrink-window",
+   "assemble-answer",
+   "count-freq"
+  ],
+  "why": "Keep the shortest window found so far, with where it was. best starts at infinity.",
+  "trap": "It sits inside the shrink loop, but these two lines only keep a record."
+ },
+ {
+  "id": "st-best",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the most profit from one buy and a later sell. What do the highlighted lines 5–9 do?",
+  "tells": [
+   "most profit"
+  ],
+  "code": [
+   {
+    "src": "def best_trade(prices):\n    if len(prices) < 2:\n        return 0\n\n    lowest = prices[0]\n    best = 0\n    for p in prices[1:]:\n        best = max(best, p - lowest)\n        lowest = min(lowest, p)\n    return best",
+    "mark": [
+     8,
+     9
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "answer": "running-best",
+  "decoys": [
+   "shrink-window",
+   "fill-table",
+   "count-freq"
+  ],
+  "why": "Two running records: the lowest price so far and the best profit so far.",
+  "trap": "It looks like a window, but nothing shrinks: just two records updated each step."
+ },
+ {
+  "id": "is-best",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns the area of the largest island of 1s in a grid. What do the highlighted lines 14–18 do?",
+  "tells": [
+   "largest island"
+  ],
+  "code": [
+   {
+    "src": "def largest_island(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n\n    def area(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols:\n            return 0\n        if grid[r][c] == 0 or (r, c) in seen:\n            return 0\n        seen.add((r, c))\n        return (1 + area(r + 1, c) + area(r - 1, c)\n                  + area(r, c + 1) + area(r, c - 1))\n\n    best = 0\n    for r in range(rows):\n        for c in range(cols):\n            best = max(best, area(r, c))\n    return best",
+    "mark": [
+     17
+    ],
+    "focus": [
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   }
+  ],
+  "answer": "running-best",
+  "decoys": [
+   "assemble-answer",
+   "fill-table",
+   "grid-neighbours"
+  ],
+  "why": "Try every cell as a start and keep the largest area.",
+  "trap": "It returns at the end, but the work is the running max."
+ },
+ {
+  "id": "cn-min",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the fewest coins that make amount, or -1. What do the highlighted lines 10–13 do?",
+  "tells": [
+   "fewest coins"
+  ],
+  "code": [
+   {
+    "src": "from functools import lru_cache\n\ndef fewest_coins(coins, amount):\n    @lru_cache(maxsize=None)\n    def best(left):\n        if left == 0:\n            return 0\n        if left < 0:\n            return float('inf')\n        fewest = float('inf')\n        for c in coins:\n            fewest = min(fewest, best(left - c) + 1)\n        return fewest\n\n    ans = best(amount)\n    return -1 if ans == float('inf') else ans",
+    "mark": [
+     12
+    ],
+    "focus": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  ],
+  "answer": "running-best",
+  "decoys": [
+   "fill-table",
+   "choose-undo",
+   "memo-cache"
+  ],
+  "why": "Start at infinity and keep the smallest over every coin choice.",
+  "trap": "It recurses for each coin, but nothing is undone, so it is a running min, not backtracking."
+ }
+]

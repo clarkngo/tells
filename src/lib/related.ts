@@ -116,6 +116,10 @@ export const related: Record<string, Related> = {
     easier: ['dsa-basics'],
     basics: { slug: 'python-basics', title: 'Python basics', about: 'lists, dicts, loops, functions and reading short programs in plain words' },
   },
+  'read-python': {
+    easier: ['python-dsa', 'dsa-basics'],
+    basics: { slug: 'python-basics', title: 'Python basics', about: 'lists, dicts, loops, functions and reading short programs in plain words' },
+  },
   outages: {
     easier: ['system-design', 'web-basics'],
     basics: { slug: 'web-basics', title: 'How the web works', about: 'clients, servers, DNS, HTTP, databases and caches before scaling them' },

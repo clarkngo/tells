@@ -1038,3 +1038,9 @@ body { padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(saf
   .track-card > p { display: none; }
   .track-name { font-size: 0.98rem; }
 }
+
+/* Chunk questions: the lines being asked about stand out; the rest fade back. */
+.code.has-focus .ln:not(.focus) { opacity: 0.45; }
+.code .ln.focus { background: color-mix(in srgb, var(--accent) 7%, transparent); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+.code .ln.focus .ln-no { opacity: 1; }
+.code .ln.focus.hit { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--accent); }

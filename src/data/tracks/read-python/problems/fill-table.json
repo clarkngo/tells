@@ -1,0 +1,98 @@
+[
+ {
+  "id": "lcs-table",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns one longest common subsequence of a and b. What do the highlighted lines 5–10 do?",
+  "tells": [
+   "longest common subsequence"
+  ],
+  "code": [
+   {
+    "src": "def lcs_string(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    out = []\n    i, j = n, m\n    while i > 0 and j > 0:\n        if a[i - 1] == b[j - 1]:\n            out.append(a[i - 1])\n            i, j = i - 1, j - 1\n        elif dp[i - 1][j] >= dp[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return ''.join(reversed(out))",
+    "mark": [
+     8,
+     10
+    ],
+    "focus": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "answer": "fill-table",
+  "decoys": [
+   "running-best",
+   "memo-cache",
+   "group-buckets"
+  ],
+  "why": "Nested loops filling dp[i][j] from the diagonal, above and left: a DP table.",
+  "trap": "max() appears, but it picks between cells, not a running best."
+ },
+ {
+  "id": "lcs-init",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns one longest common subsequence of a and b. What does the highlighted line 3 do?",
+  "tells": [
+   "longest common subsequence"
+  ],
+  "code": [
+   {
+    "src": "def lcs_string(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n\n    out = []\n    i, j = n, m\n    while i > 0 and j > 0:\n        if a[i - 1] == b[j - 1]:\n            out.append(a[i - 1])\n            i, j = i - 1, j - 1\n        elif dp[i - 1][j] >= dp[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return ''.join(reversed(out))",
+    "mark": [
+     3
+    ],
+    "focus": [
+     3
+    ]
+   }
+  ],
+  "answer": "fill-table",
+  "decoys": [
+   "group-buckets",
+   "count-freq",
+   "base-case"
+  ],
+  "why": "An (n+1) by (m+1) grid of zeros: the table the next loops fill, with row and column 0 as the empty-string cases.",
+  "trap": "The zero row and column act like base cases, but this is table setup."
+ },
+ {
+  "id": "pt-table",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This counts paths from top-left to bottom-right moving only right or down, around walls (1s). What do the highlighted lines 8–14 do?",
+  "tells": [
+   "only right or down"
+  ],
+  "code": [
+   {
+    "src": "def count_paths(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1:\n        return 0\n\n    dp = [[0] * cols for _ in range(rows)]\n    dp[0][0] = 1\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 1 or (r, c) == (0, 0):\n                continue\n            up = dp[r - 1][c] if r > 0 else 0\n            left = dp[r][c - 1] if c > 0 else 0\n            dp[r][c] = up + left\n    return dp[rows - 1][cols - 1]",
+    "mark": [
+     14
+    ],
+    "focus": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  ],
+  "answer": "fill-table",
+  "decoys": [
+   "grid-neighbours",
+   "running-best",
+   "base-case"
+  ],
+  "why": "Each cell is the sum of the cell above and the cell to the left, already filled: a DP table.",
+  "trap": "up and left look like neighbours, but only already-computed cells are read."
+ }
+]

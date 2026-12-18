@@ -1,0 +1,93 @@
+[
+ {
+  "id": "grid-nbrs",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This finds the fewest moves from the top-left to the bottom-right of a grid with walls (1s). What do the highlighted lines 14–17 do?",
+  "tells": [
+   "grid with walls"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef shortest_path(grid):\n    rows, cols = len(grid), len(grid[0])\n    if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:\n        return -1\n\n    q = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while q:\n        r, c, d = q.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            if grid[nr][nc] == 1 or (nr, nc) in seen:\n                continue\n            seen.add((nr, nc))\n            q.append((nr, nc, d + 1))\n    return -1",
+    "mark": [
+     14,
+     16
+    ],
+    "focus": [
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ],
+  "answer": "grid-neighbours",
+  "decoys": [
+   "queue-loop",
+   "seen-set",
+   "guard-exit"
+  ],
+  "why": "Four direction pairs, the next cell, and a bounds check that skips it: the neighbour loop.",
+  "trap": "The continue looks like a guard, but it is part of the neighbour loop."
+ },
+ {
+  "id": "is-nbrs",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This returns the area of the largest island of 1s in a grid. What do the highlighted lines 11–12 do?",
+  "tells": [
+   "largest island"
+  ],
+  "code": [
+   {
+    "src": "def largest_island(grid):\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n\n    def area(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols:\n            return 0\n        if grid[r][c] == 0 or (r, c) in seen:\n            return 0\n        seen.add((r, c))\n        return (1 + area(r + 1, c) + area(r - 1, c)\n                  + area(r, c + 1) + area(r, c - 1))\n\n    best = 0\n    for r in range(rows):\n        for c in range(cols):\n            best = max(best, area(r, c))\n    return best",
+    "mark": [
+     11
+    ],
+    "focus": [
+     11,
+     12
+    ]
+   }
+  ],
+  "answer": "grid-neighbours",
+  "decoys": [
+   "choose-undo",
+   "fill-table",
+   "queue-loop"
+  ],
+  "why": "Recurse into the four neighbours and add their areas: the neighbour step, written out instead of a loop.",
+  "trap": "Recursion without undo is not backtracking."
+ },
+ {
+  "id": "rot-nbrs",
+  "kind": "chunk",
+  "difficulty": 1,
+  "prompt": "This returns minutes until all fresh fruit (1) is rotten, as rot (2) spreads each minute, or -1. What do the highlighted lines 17–19 do?",
+  "tells": [
+   "rot (2) spreads"
+  ],
+  "code": [
+   {
+    "src": "from collections import deque\n\ndef minutes_to_rot(grid):\n    rows, cols = len(grid), len(grid[0])\n    q = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 2:\n                q.append((r, c, 0))\n            elif grid[r][c] == 1:\n                fresh += 1\n\n    minutes = 0\n    while q:\n        r, c, minutes = q.popleft()\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                if grid[nr][nc] == 1:\n                    grid[nr][nc] = 2\n                    fresh -= 1\n                    q.append((nr, nc, minutes + 1))\n\n    return minutes if fresh == 0 else -1",
+    "mark": [
+     17
+    ],
+    "focus": [
+     17,
+     18,
+     19
+    ]
+   }
+  ],
+  "answer": "grid-neighbours",
+  "decoys": [
+   "queue-loop",
+   "seen-set",
+   "guard-exit"
+  ],
+  "why": "Directions, next cell, bounds check.",
+  "trap": "Same shape every time you see it; learn to skim it."
+ }
+]

@@ -1,0 +1,103 @@
+[
+ {
+  "id": "kd-shrink",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "This finds the longest stretch of s with at most k distinct characters. What do the highlighted lines 11–16 do?",
+  "tells": [
+   "longest stretch"
+  ],
+  "code": [
+   {
+    "src": "def longest_k_distinct(s, k):\n    if k == 0:\n        return 0\n\n    counts = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n\n        while len(counts) > k:\n            out = s[left]\n            counts[out] -= 1\n            if counts[out] == 0:\n                del counts[out]\n            left += 1\n\n        best = max(best, right - left + 1)\n    return best",
+    "mark": [
+     11,
+     16
+    ],
+    "focus": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  ],
+  "answer": "shrink-window",
+  "decoys": [
+   "count-freq",
+   "guard-exit",
+   "stack-push-pop"
+  ],
+  "why": "A while inside the for, moving left until the window is valid again.",
+  "trap": "It decrements counts, but the purpose is shrinking the window."
+ },
+ {
+  "id": "mw-shrink",
+  "kind": "chunk",
+  "difficulty": 3,
+  "prompt": "This returns the shortest part of s that contains every character of t (with repeats). What do the highlighted lines 16–22 do?",
+  "tells": [
+   "shortest part of s"
+  ],
+  "code": [
+   {
+    "src": "from collections import Counter\n\ndef min_window(s, t):\n    if not t or len(t) > len(s):\n        return ''\n\n    need = Counter(t)\n    missing = len(t)\n    left = 0\n    best = (float('inf'), 0, 0)\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n\n        while missing == 0:\n            if right - left + 1 < best[0]:\n                best = (right - left + 1, left, right + 1)\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n\n    return s[best[1]:best[2]] if best[0] != float('inf') else ''",
+    "mark": [
+     16,
+     22
+    ],
+    "focus": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   }
+  ],
+  "answer": "shrink-window",
+  "decoys": [
+   "running-best",
+   "count-freq",
+   "halve-range"
+  ],
+  "why": "While the window still covers t, record it and pull left in.",
+  "trap": "It records a best inside, but the loop’s job is shrinking."
+ },
+ {
+  "id": "ss-shrink",
+  "kind": "chunk",
+  "difficulty": 2,
+  "prompt": "Given positive numbers, this returns the length of the shortest run with sum at least target, or 0. What do the highlighted lines 10–13 do?",
+  "tells": [
+   "shortest run"
+  ],
+  "code": [
+   {
+    "src": "def shortest_at_least(nums, target):\n    if not nums:\n        return 0\n\n    left = 0\n    total = 0\n    best = float('inf')\n    for right, x in enumerate(nums):\n        total += x\n        while total >= target:\n            best = min(best, right - left + 1)\n            total -= nums[left]\n            left += 1\n\n    return 0 if best == float('inf') else best",
+    "mark": [
+     10,
+     13
+    ],
+    "focus": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  ],
+  "answer": "shrink-window",
+  "decoys": [
+   "running-best",
+   "halve-range",
+   "count-freq"
+  ],
+  "why": "While the window is good enough, shrink it from the left to find the shortest.",
+  "trap": "It updates a best inside, but the while loop exists to move left."
+ }
+]

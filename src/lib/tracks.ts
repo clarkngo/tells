@@ -58,6 +58,8 @@ import { glossary as plbGlossary } from '../data/tracks/play-basics/glossary';
 import { patterns as crPatterns } from '../data/tracks/code-review/patterns';
 import { glossary as crGlossary } from '../data/tracks/code-review/glossary';
 import { glossary as pydsaGlossary } from '../data/tracks/python-dsa/glossary';
+import { patterns as rpyPatterns } from '../data/tracks/read-python/patterns';
+import { glossary as rpyGlossary } from '../data/tracks/read-python/glossary';
 import { patterns as outPatterns } from '../data/tracks/outages/patterns';
 import { glossary as outGlossary } from '../data/tracks/outages/glossary';
 import { patterns as marPatterns } from '../data/tracks/maritime/patterns';
@@ -96,11 +98,12 @@ const problemSchema = z.object({
   trap: z.string(),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   leetcode: z.string().url().optional(),
-  kind: z.enum(['bug', 'complexity', 'better', 'comment', 'pattern']).optional(),
+  kind: z.enum(['bug', 'complexity', 'better', 'comment', 'pattern', 'chunk']).optional(),
   code: z.array(z.object({
     label: z.string().optional(),
     src: z.string().min(1),
     mark: z.array(z.number().int().positive()).optional(),
+    focus: z.array(z.number().int().positive()).optional(),
   })).min(1).max(2).optional(),
   labels: z.record(z.string(), z.string().min(1)).optional(),
   uses: z.string().optional(),
@@ -141,9 +144,12 @@ function checkCode(where: string, p: Problem, errors: string[]) {
     p.code.forEach((b, i) => {
       const n = b.src.split('\n').length;
       for (const m of b.mark ?? []) if (m > n) errors.push(`${where} code block ${i + 1} marks line ${m}, but has only ${n} lines`);
+      for (const f of b.focus ?? []) if (f > n) errors.push(`${where} code block ${i + 1} focuses line ${f}, but has only ${n} lines`);
+      if (b.focus && b.mark?.some((m) => !b.focus!.includes(m))) errors.push(`${where} code block ${i + 1} marks a line outside its focus`);
       if (b.src.includes('\t')) errors.push(`${where} code block ${i + 1} uses tabs; use spaces`);
     });
     if (!p.code.some((b) => b.mark?.length)) errors.push(`${where} code marks no lines to highlight`);
+    if (p.kind === 'chunk' && !p.code.some((b) => b.focus?.length)) errors.push(`${where} kind "chunk" needs focus lines`);
   }
   if (p.labels) {
     const keys = Object.keys(p.labels);
@@ -443,6 +449,14 @@ export const pythonDsa = makeTrack(
   pydsaGlossary,
 );
 
+export const readPython = makeTrack(
+  { slug: 'read-python', name: 'Read Python fast', short: 'Read Python',
+    tagline: 'See a medium-sized Python solution as a few chunks, not 25 lines: name what the highlighted chunk does (count, guard, shrink the window, choose and undo).' },
+  rpyPatterns,
+  import.meta.glob('../data/tracks/read-python/problems/*.json', { eager: true, import: 'default' }),
+  rpyGlossary,
+);
+
 export const outages = makeTrack(
   { slug: 'outages', name: 'Real outages', short: 'Outages',
     tagline: 'Read what really went wrong at a real company and name the failure pattern behind it.' },
@@ -548,7 +562,7 @@ export const negotiation = makeTrack(
 );
 
 export const tracks: Track[] = [
-  dsa, codeReview, pythonDsa, systemDesign, outages, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
+  dsa, codeReview, pythonDsa, readPython, systemDesign, outages, frontend, backend, aiEngineering, contextEngineering, aiAgents, specDriven,
   dataScience, garch, ai901, disc, gameDesign, playerPsychology, engineeringJudgment, hardConversations, sociomateriality, debugging, firstPrinciples,
   security, databases, cloudDevops, productThinking, negotiation,
   ot, otSecurity, maritime, quantum, aiTools, aiFluency,
