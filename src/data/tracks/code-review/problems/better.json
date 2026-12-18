@@ -299,7 +299,7 @@
     "kind": "better",
     "difficulty": 1,
     "uses": "prefix-sum",
-    "prompt": "Both check whether two words use exactly the same letters the same number of times, both are correct, and both are O(n). Which would you approve?",
+    "prompt": "Both check whether two words use exactly the same letters the same number of times. Both are correct, and both are O(n) in the worst case. Which is easier to maintain?",
     "tells": [
       "the same number of times",
       "both are O(n)"
@@ -328,12 +328,12 @@
       "sort-cost"
     ],
     "labels": {
-      "clearer-wins": "A: same O(n) cost, and Counter says exactly what is being compared, in one line that’s hard to get wrong.",
+      "clearer-wins": "A: both take linear time in the worst case, and Counter makes the letter-count comparison explicit.",
       "right-structure": "B: a hand-built dict is the right structure; Counter is a slower kind of dict.",
       "stop-early": "B: its length check stops early, so it’s much faster.",
       "sort-cost": "B: Counter sorts the letters first, so A is O(n log n)."
     },
-    "why": "Both build letter counts in O(n). B’s length check and early return save only a constant amount, and its twelve lines leave room for mistakes. A reads like the problem statement.",
+    "why": "B can reject words of different lengths without reading any letters. A counts every letter in both words. For anagrams, both have to read both words, and A expresses the comparison in one line.",
     "trap": "Counter is a dict subclass that counts in one pass. It doesn’t sort anything."
   },
   {
