@@ -132,6 +132,10 @@ export const related: Record<string, Related> = {
     easier: ['ot', 'security'],
     basics: { slug: 'security-basics', title: 'Security basics', about: 'passwords, HTTPS, permissions and the most common attacks in plain words' },
   },
+  'ai-tools': {
+    easier: ['llm-basics'],
+    basics: { slug: 'llm-basics', title: 'How LLMs work', about: 'tokens, context windows, temperature, embeddings and why models hallucinate' },
+  },
   quantum: {
     easier: [],
     basics: { slug: 'quantum-basics', title: 'Quantum basics', about: 'bits vs qubits, probability, vectors and the few bits of maths quantum computing uses' },

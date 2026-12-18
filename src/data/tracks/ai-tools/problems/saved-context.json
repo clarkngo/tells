@@ -1,0 +1,82 @@
+[
+ {
+  "id": "novel-project",
+  "difficulty": 1,
+  "prompt": "You are writing a novel and keep re-pasting the character list and style notes every time you start a chat.",
+  "tells": [
+   "every time you start a chat"
+  ],
+  "answer": "saved-context",
+  "decoys": [
+   "reusable-skill",
+   "bring-files",
+   "just-ask"
+  ],
+  "why": "Put recurring background in a project or saved instructions, so every chat starts with it.",
+  "trap": "A skill packages a procedure; this is background context for one ongoing piece of work."
+ },
+ {
+  "id": "course-materials",
+  "difficulty": 2,
+  "prompt": "For a semester-long course, you want every chat to know the syllabus and lecture notes.",
+  "tells": [
+   "semester-long course"
+  ],
+  "answer": "saved-context",
+  "decoys": [
+   "bring-files",
+   "reusable-skill",
+   "app-connector"
+  ],
+  "why": "Long-running work with the same files belongs in a project.",
+  "trap": "Attaching files to each chat works once, but you would repeat it all semester."
+ },
+ {
+  "id": "tone-pref",
+  "difficulty": 1,
+  "prompt": "You are tired of telling the assistant in every chat to use British spelling and skip the pleasantries.",
+  "tells": [
+   "in every chat"
+  ],
+  "answer": "saved-context",
+  "decoys": [
+   "reusable-skill",
+   "just-ask",
+   "build-artifact"
+  ],
+  "why": "Standing preferences go into custom instructions.",
+  "trap": "It is not a task procedure; it is how you always want answers."
+ },
+ {
+  "id": "client-workspace",
+  "difficulty": 2,
+  "prompt": "A consultant handles one client for months and wants their background, past decisions and glossary always on hand.",
+  "tells": [
+   "always on hand"
+  ],
+  "answer": "saved-context",
+  "decoys": [
+   "app-connector",
+   "deep-research",
+   "reusable-skill"
+  ],
+  "why": "A project per client keeps context separate and ready.",
+  "trap": "Connectors pull live data; this is stable background you curate."
+ },
+ {
+  "id": "team-space",
+  "difficulty": 3,
+  "prompt": "A team wants a shared space where everyone’s chats about the launch use the same brief and FAQs.",
+  "tells": [
+   "same brief and FAQs"
+  ],
+  "answer": "saved-context",
+  "decoys": [
+   "reusable-skill",
+   "app-connector",
+   "build-artifact"
+  ],
+  "why": "A shared project gives everyone the same context.",
+  "trap": "A skill is a how-to; this is shared knowledge about one launch."
+ }
+]

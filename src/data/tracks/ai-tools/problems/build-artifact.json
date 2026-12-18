@@ -1,0 +1,83 @@
+[
+ {
+  "id": "loan-calc",
+  "difficulty": 1,
+  "prompt": "You want an interactive loan calculator you can send to your sister.",
+  "tells": [
+   "interactive loan calculator",
+   "send to your sister"
+  ],
+  "answer": "build-artifact",
+  "decoys": [
+   "just-ask",
+   "coding-agent",
+   "reusable-skill"
+  ],
+  "why": "Ask for an artifact: something you can use and share, not just text.",
+  "trap": "A coding agent is for an existing codebase; this is a small standalone tool."
+ },
+ {
+  "id": "chart-data",
+  "difficulty": 2,
+  "prompt": "You have survey results and want a chart you can drop into a slide.",
+  "tells": [
+   "a chart you can drop into a slide"
+  ],
+  "answer": "build-artifact",
+  "decoys": [
+   "bring-files",
+   "deep-research",
+   "just-ask"
+  ],
+  "why": "The output is a visual you will use, so ask for it as an artifact.",
+  "trap": "You do need to bring the data, but the ask is the chart itself."
+ },
+ {
+  "id": "study-quiz",
+  "difficulty": 1,
+  "prompt": "You want a clickable quiz from your notes to test yourself before the exam.",
+  "tells": [
+   "clickable quiz"
+  ],
+  "answer": "build-artifact",
+  "decoys": [
+   "saved-context",
+   "reusable-skill",
+   "just-ask"
+  ],
+  "why": "An interactive artifact turns notes into something you can use.",
+  "trap": "A list of questions in chat works, but you asked for something to click."
+ },
+ {
+  "id": "one-pager",
+  "difficulty": 2,
+  "prompt": "You want a one-page plan your team can read, comment on and edit.",
+  "tells": [
+   "read, comment on and edit"
+  ],
+  "answer": "build-artifact",
+  "decoys": [
+   "saved-context",
+   "reusable-skill",
+   "app-connector"
+  ],
+  "why": "A shared document artifact fits work meant for others to use.",
+  "trap": "A project is your private workspace; this is a deliverable."
+ },
+ {
+  "id": "prototype",
+  "difficulty": 3,
+  "prompt": "A product manager wants a clickable mock-up of a sign-up flow to show in tomorrow’s meeting.",
+  "tells": [
+   "clickable mock-up"
+  ],
+  "answer": "build-artifact",
+  "decoys": [
+   "coding-agent",
+   "computer-agent",
+   "thinking-mode"
+  ],
+  "why": "Quick prototypes are artifacts. A coding agent is for production code.",
+  "trap": "No repo or tests are involved, so a coding agent is too much."
+ }
+]

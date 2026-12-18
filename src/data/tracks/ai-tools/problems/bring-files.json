@@ -1,0 +1,82 @@
+[
+ {
+  "id": "contract-clause",
+  "difficulty": 1,
+  "prompt": "You want to know whether this contract lets you cancel early, and you have the PDF.",
+  "tells": [
+   "you have the PDF"
+  ],
+  "answer": "bring-files",
+  "decoys": [
+   "just-ask",
+   "quick-search",
+   "deep-research"
+  ],
+  "why": "Answer from the actual document. Upload it, and ask the model to quote the clause.",
+  "trap": "Asking from memory gets general advice, not what your contract says."
+ },
+ {
+  "id": "spreadsheet-q",
+  "difficulty": 1,
+  "prompt": "You want the three months with the highest sales from a spreadsheet on your laptop.",
+  "tells": [
+   "a spreadsheet on your laptop"
+  ],
+  "answer": "bring-files",
+  "decoys": [
+   "app-connector",
+   "quick-search",
+   "just-ask"
+  ],
+  "why": "Upload the file so the assistant computes from real numbers.",
+  "trap": "A connector helps for live systems; a local file just needs uploading."
+ },
+ {
+  "id": "meeting-notes",
+  "difficulty": 2,
+  "prompt": "You paste a two-hour meeting transcript and ask for decisions and owners.",
+  "tells": [
+   "paste a two-hour meeting transcript"
+  ],
+  "answer": "bring-files",
+  "decoys": [
+   "reusable-skill",
+   "saved-context",
+   "just-ask"
+  ],
+  "why": "The source is the transcript you provide. Long context lets the model read it all.",
+  "trap": "If you did this every week the same way, a skill would help; this is one transcript."
+ },
+ {
+  "id": "quote-it",
+  "difficulty": 3,
+  "prompt": "An answer about your company’s leave policy sounded right but was wrong. The policy is in the handbook you have.",
+  "tells": [
+   "the handbook you have"
+  ],
+  "answer": "bring-files",
+  "decoys": [
+   "quick-search",
+   "deep-research",
+   "thinking-mode"
+  ],
+  "why": "The model answered from general knowledge. Give it the handbook and ask it to quote.",
+  "trap": "Thinking harder will not fix missing information."
+ },
+ {
+  "id": "paper-summary",
+  "difficulty": 2,
+  "prompt": "You want a summary of one research paper you downloaded, not of the topic in general.",
+  "tells": [
+   "one research paper you downloaded"
+  ],
+  "answer": "bring-files",
+  "decoys": [
+   "deep-research",
+   "quick-search",
+   "just-ask"
+  ],
+  "why": "One known source: attach it. Deep research would wander across other papers.",
+  "trap": "Research is for the topic; this is about one document."
+ }
+]

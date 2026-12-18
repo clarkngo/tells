@@ -1,0 +1,82 @@
+[
+ {
+  "id": "logic-puzzle",
+  "difficulty": 1,
+  "prompt": "You have a scheduling puzzle: six people, three rooms, and a dozen rules about who cannot meet whom.",
+  "tells": [
+   "a dozen rules"
+  ],
+  "answer": "thinking-mode",
+  "decoys": [
+   "just-ask",
+   "deep-research",
+   "build-artifact"
+  ],
+  "why": "Many interacting constraints reward step-by-step reasoning before answering.",
+  "trap": "No sources are needed; the difficulty is in the logic."
+ },
+ {
+  "id": "proof-check",
+  "difficulty": 2,
+  "prompt": "You want someone to find the flaw in a proof that claims to show all numbers are equal.",
+  "tells": [
+   "find the flaw"
+  ],
+  "answer": "thinking-mode",
+  "decoys": [
+   "just-ask",
+   "quick-search",
+   "deep-research"
+  ],
+  "why": "Finding a subtle error means checking each step. Thinking mode is built for that.",
+  "trap": "Searching might find the famous answer, but the request is to reason it through."
+ },
+ {
+  "id": "tricky-bug",
+  "difficulty": 3,
+  "prompt": "A function gives the wrong answer only for some inputs, and you paste it to work out why the logic fails.",
+  "tells": [
+   "work out why the logic fails"
+  ],
+  "answer": "thinking-mode",
+  "decoys": [
+   "coding-agent",
+   "quick-search",
+   "just-ask"
+  ],
+  "why": "One function, pasted in, with a hard logic question: give the model time to reason.",
+  "trap": "A coding agent helps when the fix spans a repo; this is one function in chat."
+ },
+ {
+  "id": "plan-tradeoffs",
+  "difficulty": 2,
+  "prompt": "You must pick between three database designs and want each weighed against cost, latency and team skills before a recommendation.",
+  "tells": [
+   "weighed against cost, latency and team skills"
+  ],
+  "answer": "thinking-mode",
+  "decoys": [
+   "deep-research",
+   "build-artifact",
+   "saved-context"
+  ],
+  "why": "Weighing several options against several criteria benefits from careful reasoning.",
+  "trap": "If you needed outside facts about many vendors, that would be research."
+ },
+ {
+  "id": "maths-word",
+  "difficulty": 1,
+  "prompt": "A word problem about two trains needs several steps of algebra.",
+  "tells": [
+   "several steps of algebra"
+  ],
+  "answer": "thinking-mode",
+  "decoys": [
+   "just-ask",
+   "quick-search",
+   "build-artifact"
+  ],
+  "why": "Multi-step maths is where reasoning mode most often beats a quick answer.",
+  "trap": "It looks simple, which is why quick answers often slip on it."
+ }
+]

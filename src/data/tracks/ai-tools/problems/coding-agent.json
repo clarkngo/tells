@@ -1,0 +1,83 @@
+[
+ {
+  "id": "rename-api",
+  "difficulty": 1,
+  "prompt": "You need to rename a function used in 60 files across the repo and make sure the tests still pass.",
+  "tells": [
+   "60 files across the repo",
+   "tests still pass"
+  ],
+  "answer": "coding-agent",
+  "decoys": [
+   "just-ask",
+   "build-artifact",
+   "computer-agent"
+  ],
+  "why": "Many files plus running tests: a coding agent working in your codebase.",
+  "trap": "Pasting 60 files into chat is the slow, error-prone version."
+ },
+ {
+  "id": "failing-ci",
+  "difficulty": 2,
+  "prompt": "The build fails on a test, and you want something to read the logs, find the cause in the code and push a fix to a branch.",
+  "tells": [
+   "push a fix to a branch"
+  ],
+  "answer": "coding-agent",
+  "decoys": [
+   "thinking-mode",
+   "computer-agent",
+   "quick-search"
+  ],
+  "why": "Reading code, editing it and running it in a loop is coding agent work.",
+  "trap": "Thinking mode can reason about a pasted function; it cannot run your tests."
+ },
+ {
+  "id": "add-feature",
+  "difficulty": 2,
+  "prompt": "You want dark mode added to your existing web app, following the conventions already in the code.",
+  "tells": [
+   "following the conventions already in the code"
+  ],
+  "answer": "coding-agent",
+  "decoys": [
+   "build-artifact",
+   "reusable-skill",
+   "just-ask"
+  ],
+  "why": "Changing an existing codebase means reading it first. A coding agent does that.",
+  "trap": "An artifact is a fresh standalone thing; this has to fit your app."
+ },
+ {
+  "id": "upgrade-deps",
+  "difficulty": 3,
+  "prompt": "You need to upgrade a framework by two major versions, fixing breakages until everything runs.",
+  "tells": [
+   "fixing breakages until everything runs"
+  ],
+  "answer": "coding-agent",
+  "decoys": [
+   "deep-research",
+   "quick-search",
+   "computer-agent"
+  ],
+  "why": "An iterative fix-and-run loop across a repo is the coding agent’s strength.",
+  "trap": "Search helps for the migration guide, but the job is the changes."
+ },
+ {
+  "id": "review-pr",
+  "difficulty": 2,
+  "prompt": "You want a second pair of eyes on a 40-file pull request, checked against the rest of the codebase.",
+  "tells": [
+   "checked against the rest of the codebase"
+  ],
+  "answer": "coding-agent",
+  "decoys": [
+   "thinking-mode",
+   "bring-files",
+   "reusable-skill"
+  ],
+  "why": "Review that needs the surrounding code is best done by an agent with repo access.",
+  "trap": "Pasting the diff alone loses the context it changes."
+ }
+]

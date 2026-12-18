@@ -1,0 +1,114 @@
+[
+ {
+  "id": "explain-recursion",
+  "difficulty": 1,
+  "prompt": "You want recursion explained with a simple everyday analogy before an exam next week.",
+  "tells": [
+   "explained with a simple everyday analogy"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "quick-search",
+   "deep-research",
+   "thinking-mode"
+  ],
+  "why": "Explaining a well-known idea is what a model already does well. Plain chat is fastest.",
+  "trap": "Searching adds nothing: the concept has not changed in decades."
+ },
+ {
+  "id": "rewrite-email",
+  "difficulty": 1,
+  "prompt": "You paste a blunt email to a colleague and ask for a friendlier version that keeps the same points.",
+  "tells": [
+   "friendlier version that keeps the same points"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "reusable-skill",
+   "build-artifact",
+   "bring-files"
+  ],
+  "why": "Rewriting text you supply is a plain chat task. The email is right there in the message.",
+  "trap": "It is one-off, so packaging it as a reusable skill is overkill."
+ },
+ {
+  "id": "name-ideas",
+  "difficulty": 1,
+  "prompt": "You need twenty possible names for a small bakery, to spark your own ideas.",
+  "tells": [
+   "twenty possible names"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "deep-research",
+   "quick-search",
+   "build-artifact"
+  ],
+  "why": "Brainstorming needs no sources. Ask, then iterate.",
+  "trap": "Deep research would spend minutes gathering sources you do not need."
+ },
+ {
+  "id": "regex-meaning",
+  "difficulty": 2,
+  "prompt": "You found the pattern ^\\d{3}-\\d{4}$ in old code and want to know what it matches.",
+  "tells": [
+   "want to know what it matches"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "coding-agent",
+   "quick-search",
+   "thinking-mode"
+  ],
+  "why": "Reading a short regex is quick for a model in plain chat.",
+  "trap": "A coding agent is for changing a codebase, not explaining one line."
+ },
+ {
+  "id": "stable-fact",
+  "difficulty": 2,
+  "prompt": "You want a quick reminder of the difference between a mean and a median.",
+  "tells": [
+   "difference between a mean and a median"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "quick-search",
+   "deep-research",
+   "bring-files"
+  ],
+  "why": "Stable, textbook facts are safe from memory. Save search for things that change.",
+  "trap": "If it were a current statistic, you would search; definitions do not change."
+ },
+ {
+  "id": "not-research",
+  "difficulty": 2,
+  "prompt": "A coworker starts a deep research run to find the capital of Australia. What should they have used?",
+  "tells": [
+   "the capital of Australia"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "deep-research",
+   "quick-search",
+   "thinking-mode"
+  ],
+  "why": "A single stable fact is already in the model’s knowledge. Just ask; deep research spends minutes for nothing.",
+  "trap": "Heavy tools feel thorough, but matching the tool to the question is the skill."
+ },
+ {
+  "id": "one-off",
+  "difficulty": 3,
+  "prompt": "Someone plans to build a custom assistant to rewrite a single paragraph they will never touch again. What fits better?",
+  "tells": [
+   "a single paragraph they will never touch again"
+  ],
+  "answer": "just-ask",
+  "decoys": [
+   "reusable-skill",
+   "bring-files",
+   "saved-context"
+  ],
+  "why": "Packaging a procedure only pays when you repeat it. For one paragraph, paste it into a plain chat.",
+  "trap": "A skill is the right tool for repeated work, which is why it is tempting here."
+ }
+]
